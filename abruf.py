@@ -44,9 +44,11 @@ INDIZES = [
     ("ibex", "IBEX 35", "Spanien", "^IBEX"),
     ("mib", "FTSE MIB", "Italien", "FTSEMIB.MI"),
     ("smi", "SMI", "Schweiz", "^SSMI"),
+    ("ftse", "FTSE 100", "Grossbritannien", "^FTSE"),
     ("n225", "Nikkei 225", "Japan", "^N225"),
     ("shcomp", "Shanghai Composite", "China", "000001.SS"),
     ("kospi", "KOSPI", "Südkorea", "^KS11"),
+    ("nifty", "Nifty 50", "Indien", "^NSEI"),
 ]
 
 ROHSTOFFE = [
@@ -120,7 +122,7 @@ GSCI_2026 = [
 ]
 
 # Yahoo-Wechselkurse zur Umrechnung der Börsenwerte in US-Dollar
-FX = {"EUR": "EURUSD=X", "CHF": "CHFUSD=X", "JPY": "JPYUSD=X", "CNY": "CNYUSD=X", "KRW": "KRWUSD=X"}
+FX = {"EUR": "EURUSD=X", "CHF": "CHFUSD=X", "JPY": "JPYUSD=X", "CNY": "CNYUSD=X", "KRW": "KRWUSD=X", "GBP": "GBPUSD=X", "INR": "INRUSD=X"}
 
 KRYPTO = [
     # id, Name, Yahoo-Symbol
@@ -149,6 +151,10 @@ KANDIDATEN = {
     "smi": ["RO.SW", "NOVN.SW", "NESN.SW", "ABBN.SW", "UBSG.SW", "ZURN.SW", "CFR.SW", "HOLN.SW"],
     "n225": ["8306.T", "7203.T", "9984.T", "8316.T", "6758.T", "6501.T", "9983.T", "8035.T", "6861.T", "7974.T"],
     "shcomp": ["601939.SS", "601398.SS", "601857.SS", "601988.SS", "600941.SS", "601288.SS", "600519.SS", "600036.SS"],
+    "ftse": ["AZN.L", "HSBA.L", "SHEL.L", "ULVR.L", "RIO.L", "RR.L", "BATS.L", "GSK.L", "LSEG.L", "BP.L", "REL.L", "BARC.L"],
+    # Indien: Kurse von der NSE (.NS); fehlt dort der Börsenwert, gilt der von der Börse Bombay (.BO)
+    "nifty": ["RELIANCE.NS", "HDFCBANK.NS", "TCS.NS", "BHARTIARTL.NS", "ICICIBANK.NS", "SBIN.NS", "INFY.NS", "BAJFINANCE.NS",
+              "LT.NS", "HINDUNILVR.NS", "ITC.NS"],
     "kospi": ["005930.KS", "000660.KS", "373220.KS", "005380.KS", "207940.KS", "012450.KS", "105560.KS", "068270.KS"],
 }
 TOP_N = 5
@@ -326,6 +332,18 @@ def yahoo_kapitalisierung(symbole):
                 aus[q["symbol"]] = {"cap": q.get("marketCap"), "name": q.get("longName") or q.get("shortName")}
         except Exception as e:  # noqa: BLE001
             FEHLER.append(f"Kapitalisierung: {e}")
+    # Indische Titel: Yahoo meldet den Börsenwert an der NSE (.NS) teils nicht, an der Börse Bombay (.BO) schon
+    ersatz = {s[:-3] + ".BO": s for s in liste if s.endswith(".NS") and not (aus.get(s) or {}).get("cap")}
+    if ersatz:
+        try:
+            url = (f"https://query2.finance.yahoo.com/v7/finance/quote?symbols={urllib.parse.quote(','.join(ersatz))}"
+                   f"&crumb={urllib.parse.quote(crumb)}")
+            for q in hole(url)["quoteResponse"]["result"]:
+                if q.get("marketCap"):
+                    ziel = ersatz[q["symbol"]]
+                    aus[ziel] = {"cap": q["marketCap"], "name": (aus.get(ziel) or {}).get("name") or q.get("longName") or q.get("shortName")}
+        except Exception as e:  # noqa: BLE001
+            FEHLER.append(f"Kapitalisierung Indien: {e}")
     return aus
 
 
@@ -999,6 +1017,9 @@ def main(ziel, vorher=None):
         d = sicher(yahoo_reihe, sym)
         if d and d["letzt"]:
             fx[whg] = d["letzt"]
+    if "GBP" in fx:
+        fx["GBp"] = fx["GBP"]  # Londoner Kurse in Pence, Yahoo-Börsenwerte aber in Pfund
+    top5_us = sicher(aktien_markt.anteil_top5_us, hole) or {}
     with ThreadPoolExecutor(max_workers=3) as pool:
         titel_daten = dict(zip(alle, pool.map(lambda s: sicher(yahoo_reihe, s), alle)))
     idx_name = {r[0]: r[1] for r in INDIZES}
@@ -1024,6 +1045,8 @@ def main(ziel, vorher=None):
                 anteil = round(sum(top) / sum(caps) * 100, 1)
             else:
                 anteil = anteil_vorher.get(rid)
+        elif rid in ("spx", "ixic"):
+            anteil = top5_us.get(rid) or anteil_vorher.get(rid)
         rang = 0
         for s in reihenfolge:
             d = titel_daten.get(s)

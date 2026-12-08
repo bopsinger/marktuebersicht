@@ -413,7 +413,7 @@
   <section class="mu-abschnitt" id="titel">
     <div class="mu-h2">
       <h2>Grösste Titel je Index</h2>
-      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Grösste Titel je Index">i<span class="mu-info-text" role="tooltip">Die fünf Titel mit dem höchsten Börsenwert, ausgewählt aus einer Kandidatenliste je Index. Börsenwert in US-Dollar umgerechnet (Yahoo-Wechselkurse), Veränderungen in Lokalwährung. Rechts oben der Anteil der fünf am gesamten Börsenwert des Index; berechnet aus vollständigen Mitgliederlisten für SMI, DAX, IBEX 35 und FTSE MIB (Stand 2025/26, Näherung ohne Streubesitz-Bereinigung). Für die anderen Indizes gibt es keine freie Mitgliederliste. Lange Namen sind gekürzt; der Mauszeiger zeigt Name und Kürzel, ein Klick öffnet die Seite bei Yahoo Finance.</span></span>
+      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Grösste Titel je Index">i<span class="mu-info-text" role="tooltip">Die fünf Titel mit dem höchsten Börsenwert, ausgewählt aus einer Kandidatenliste je Index. Börsenwert in US-Dollar umgerechnet (Yahoo-Wechselkurse), Veränderungen in Lokalwährung. Rechts oben der Anteil der fünf grössten Firmen am Index. SMI, DAX, IBEX 35 und FTSE MIB: aus vollständigen Mitgliederlisten (Stand 2025/26) und den Börsenwerten, ohne Bereinigung um den Streubesitz. S&amp;P 500: aus den täglichen Gewichten des SPDR S&amp;P 500 ETF (State Street), der den Index vollständig nachbildet; Aktienklassen derselben Firma (Alphabet A und C) zusammengezählt. Nasdaq Composite: Näherung aus dem Börsenwert aller an der Nasdaq kotierten Aktien laut nasdaq.com; ausländische Firmen zählen dort mit ihrem ganzen Börsenwert, der Anteil ist deshalb eher etwas zu tief. Für Russell 2000, FTSE 100, Nikkei 225, Shanghai Composite, KOSPI und Nifty 50 gibt es keine frei abrufbare vollständige Liste; die Bestandsliste des Russell-2000-Fonds von iShares lässt sich nicht automatisch abrufen. Der Nikkei 225 wird zudem nach Kurs und nicht nach Börsenwert gewichtet. Nifty 50: Kurse der Nationalen Börse (NSE), Börsenwerte teils von der Börse Bombay (BSE). Lange Namen sind gekürzt; der Mauszeiger zeigt Name und Kürzel, ein Klick öffnet die Seite bei Yahoo Finance.</span></span>
       <span class="mu-schieben" aria-label="Abschnitt verschieben"><button type="button" data-schritt="-1" aria-label="Nach oben">▲</button><button type="button" data-schritt="1" aria-label="Nach unten">▼</button></span>
     </div>
     <details class="mu-mehr" open>
@@ -1123,7 +1123,7 @@
 
 <script>
   // Grösste Titel: je Index eine kleine Tabelle.
-  const INDEXFOLGE = ['spx', 'rut', 'ixic', 'dax', 'ibex', 'mib', 'smi', 'n225', 'shcomp', 'kospi'];
+  const INDEXFOLGE = ['spx', 'rut', 'ixic', 'dax', 'ibex', 'mib', 'smi', 'ftse', 'n225', 'shcomp', 'kospi', 'nifty'];
   dash.draw('titel', (el) => {
     const a = dash.data('aktien');
     if (a.status !== 'ok') { MU.fehler(el, 'aktien'); return; }
@@ -1136,8 +1136,8 @@
       const kk = MU.neu('div', 'mu-karte-kopf');
       const anteil = zeilen[0].anteil_top5;
       const info = MU.neu('span', null, anteil != null ? 'Top 5 = ' + MU.anteil(anteil) + ' des Index' : 'Top 5: Anteil nicht verfügbar');
-      if (anteil == null) info.title = 'Für diesen Index gibt es keine freie, vollständige Mitgliederliste; der Anteil lässt sich deshalb nicht berechnen.';
-      if (anteil != null) { info.dataset.source = 'aktien'; info.dataset.field = 'anteil_top5'; info.dataset.where = 'key=' + zeilen[0].key; info.title = 'Anteil der fünf grössten Titel am Börsenwert aller Indexmitglieder'; }
+      if (anteil == null) info.title = 'Für diesen Index gibt es keine frei abrufbare, vollständige Mitgliederliste; der Anteil lässt sich deshalb nicht berechnen.';
+      if (anteil != null) { info.dataset.source = 'aktien'; info.dataset.field = 'anteil_top5'; info.dataset.where = 'key=' + zeilen[0].key; info.title = id === 'spx' ? 'Summe der Indexgewichte der fünf grössten Firmen laut SPDR S&P 500 ETF' : id === 'ixic' ? 'Näherung: Anteil am Börsenwert aller an der Nasdaq kotierten Aktien (nasdaq.com)' : 'Anteil der fünf grössten Titel am Börsenwert aller Indexmitglieder'; }
       kk.append(MU.neu('h3', null, zeilen[0].indexname), info);
       karte.appendChild(kk);
       const rollen = MU.neu('div', 'mu-rollen');
@@ -1818,13 +1818,13 @@
         abschnitte: ['indizes', 'sektoren', 'breite', 'titel', 'umsatz', 'bewertung', 'stress', 'laender']},
       eurozone: {name: 'Eurozone', indizes: ['dax', 'ibex', 'mib'], bewertung: ['eurozone']},
       japan: {name: 'Japan', indizes: ['n225'], bewertung: ['japan']},
-      grossbritannien: {name: 'Grossbritannien', indizes: [], bewertung: ['grossbritannien']},
+      grossbritannien: {name: 'Grossbritannien', indizes: ['ftse'], bewertung: ['grossbritannien']},
       kanada: {name: 'Kanada', indizes: [], bewertung: ['kanada']},
       taiwan: {name: 'Taiwan', indizes: [], bewertung: ['taiwan']},
       china: {name: 'China', indizes: ['shcomp'], bewertung: ['china']},
       schweiz: {name: 'Schweiz', indizes: ['smi'], bewertung: ['schweiz']},
       suedkorea: {name: 'Südkorea', indizes: ['kospi'], bewertung: ['suedkorea']},
-      indien: {name: 'Indien', indizes: [], bewertung: ['indien']},
+      indien: {name: 'Indien', indizes: ['nifty'], bewertung: ['indien']},
       australien: {name: 'Australien', indizes: [], bewertung: ['australien']},
     };
     Object.entries(REGIONEN).forEach(([k, r]) => {
@@ -2156,7 +2156,7 @@
 
     // Aktienindizes: ein Diagramm über 1, 5 oder 10 Jahre, Indizes per Knopf oder Tabellenzeile ein- und ausblenden
     const IFARBE = {welt: '#e4e9f0', spx: '#5b9cf6', rut: '#a0a8ff', ixic: '#c678dd', dax: '#ffd166', ibex: '#e8a33d', mib: '#98c379',
-      smi: '#f0605d', n225: '#e06c9f', shcomp: '#56b6c2', kospi: '#3fbf7f'};
+      smi: '#f0605d', ftse: '#d19a66', n225: '#e06c9f', shcomp: '#56b6c2', kospi: '#3fbf7f', nifty: '#8ecae6'};
     const ix = {jahre: 10, sichtbar: new Set(['welt']), fuer: null};
     const indexZeilen = () => {
       const t = teil('indizes'); if (!t) return null;

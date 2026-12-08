@@ -145,9 +145,9 @@ def _wochen(reihe, jahre=5, normiert=True):
     return [(d.isoformat(), round(w, 2)) for d, w in punkte]
 
 
-def _ssga_bestand():
+def _ssga_bestand(url=SSGA):
     """Bestandsliste als [(Name, Gewicht in %, Handelswährung)] und Stichtag."""
-    req = urllib.request.Request(SSGA, headers={"User-Agent": UA, "Accept": "*/*"})
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
     with urllib.request.urlopen(req, timeout=60) as r:
         roh = r.read()
     z = zipfile.ZipFile(io.BytesIO(roh))
@@ -171,6 +171,49 @@ def _ssga_bestand():
         except (KeyError, ValueError):
             pass
     return bestand, stand.replace("As of ", "")
+
+
+def _ohne_klasse(name):
+    """Firmenname ohne Aktienklasse, damit z. B. Alphabet A und C als eine Firma zählen."""
+    return re.split(r"\s+(?:CL(?:ASS)?\s+[A-Z]\b|Class [A-Z]\b|Common Stock|Capital Stock|Ordinary Shares|American Depositary)", name, maxsplit=1, flags=re.I)[0].strip().upper()
+
+
+def anteil_top5_us(hole):
+    """Anteil der fünf grössten Firmen am Index: S&P 500 aus den Gewichten des SPY (State Street),
+    Nasdaq Composite aus dem Börsenwert aller an der Nasdaq kotierten Aktien (Aktienliste von nasdaq.com)."""
+    aus = {}
+    try:
+        bestand, _ = _ssga_bestand("https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx")
+        firmen = {}
+        for name, gewicht, _ in bestand:
+            firmen[_ohne_klasse(name)] = firmen.get(_ohne_klasse(name), 0) + gewicht
+        summe = sum(firmen.values())
+        if summe > 90:
+            aus["spx"] = round(sum(sorted(firmen.values(), reverse=True)[:5]) / summe * 100, 1)
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        req = urllib.request.Request("https://api.nasdaq.com/api/screener/stocks?tableonly=true&exchange=nasdaq&download=true",
+                                     headers={"User-Agent": UA, "Accept": "application/json, text/plain, */*"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            import json
+            zeilen = json.loads(r.read())["data"]["rows"]
+        firmen = {}
+        for z in zeilen:
+            if re.search(r"warrant|\bunits?\b|\brights?\b|preferred|depositary shares? each representing a fraction|notes due", z["name"], re.I):
+                continue
+            try:
+                cap = float(z.get("marketCap") or 0)
+            except ValueError:
+                continue
+            if cap > 0:
+                k = _ohne_klasse(z["name"])
+                firmen[k] = max(firmen.get(k, 0), cap)  # jede Aktienklasse meldet den Wert der ganzen Firma
+        if len(firmen) > 2000:
+            aus["ixic"] = round(sum(sorted(firmen.values(), reverse=True)[:5]) / sum(firmen.values()) * 100, 1)
+    except Exception:  # noqa: BLE001
+        pass
+    return aus
 
 
 def maerkte(daten):
@@ -372,7 +415,8 @@ INDEXVERLAUF = [  # key, Name, Region, Yahoo-Symbol, Währung
     ("spx", "S&P 500", "USA", "^GSPC", "USD"), ("rut", "Russell 2000", "USA", "^RUT", "USD"),
     ("ixic", "Nasdaq Composite", "USA", "^IXIC", "USD"), ("dax", "DAX", "Deutschland", "^GDAXI", "EUR"),
     ("ibex", "IBEX 35", "Spanien", "^IBEX", "EUR"), ("mib", "FTSE MIB", "Italien", "FTSEMIB.MI", "EUR"),
-    ("smi", "SMI", "Schweiz", "^SSMI", "CHF"), ("n225", "Nikkei 225", "Japan", "^N225", "JPY"),
+    ("smi", "SMI", "Schweiz", "^SSMI", "CHF"), ("ftse", "FTSE 100", "Grossbritannien", "^FTSE", "GBP"),
+    ("n225", "Nikkei 225", "Japan", "^N225", "JPY"), ("nifty", "Nifty 50", "Indien", "^NSEI", "INR"),
     ("shcomp", "Shanghai Composite", "China", "000001.SS", "CNY"), ("kospi", "KOSPI", "Südkorea", "^KS11", "KRW"),
 ]
 

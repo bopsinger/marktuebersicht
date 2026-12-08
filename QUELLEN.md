@@ -14,8 +14,9 @@ Status:
 |---|---|---|---|---|
 | Yahoo Finance | Kurse aller Indizes, Aktien, Rohstoffe, Krypto, ETF; KGV; Sektorgewichte; meistgehandelt | gesperrt | Bedingungen schränken automatisierten Abruf und kommerzielle Weitergabe ein; Schnittstellen inoffiziell | keiner für Börsenkurse; Lizenz eines Datenanbieters nötig. Für Rohstoffe monatlich: Weltbank Pink Sheet |
 | CNBC, Investing.com (RSS) | Nachrichten | gesperrt | Schlagzeilen in kommerziellem Produkt nur mit Lizenz (Bedingungen der Feeds nicht im Detail geprüft) | Pressemitteilungen von Notenbanken und Statistikämtern (meist offen) |
+| nasdaq.com (Aktienliste) | Anteil der Top 5 am Nasdaq Composite (Näherung) | unklar | Bedingungen noch nicht geprüft; inoffizielle Schnittstelle | Nasdaq-Indexdaten nur mit Lizenz |
 | CoinMarketCap | Krypto gesamt, Krypto-Gewinner | bedingt | Quellen widersprechen sich, ob der Gratisplan kommerziell erlaubt ist; keine Weitergabe als eigenständiger Dienst | prüfen: CoinGecko (Quellenangabe Pflicht) |
-| State Street (SPGM-Bestandsliste) | Anteile der Märkte am Weltaktienmarkt | unklar | Bedingungen nicht geprüft | Weltbank Börsenwert je Land (offen, aber lückenhaft) |
+| State Street (Bestandslisten SPGM und SPY) | Anteile der Märkte am Weltaktienmarkt; Anteil der Top 5 am S&P 500 | unklar | Bedingungen nicht geprüft | Weltbank Börsenwert je Land (offen, aber lückenhaft) |
 | US-Notenbank (Fed): Z.1, H.6 | Länderübersicht USA | offen (zu bestätigen) | Werke der US-Regierung gelten in der Regel als gemeinfrei | – |
 | US-Finanzministerium | US-Renditen, Staatsschuld, Zinsausgaben | offen (zu bestätigen) | wie Fed | – |
 | USGS, USDA | Produktionsmengen Rohstoffe | offen (zu bestätigen) | wie Fed | – |
