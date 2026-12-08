@@ -16,7 +16,7 @@ Diese Datei liest jede neue Sitzung zuerst. Sie beschreibt, wie das Projekt aufg
 Finanz-Übersicht, öffentlich unter https://bopsinger.github.io/marktuebersicht/ (GitHub Pages). Statische Seite; Daten als JSON-Dateien.
 
 - **Startseite**: Sektionen news, anlageklassen, indizes, titel, umsatz, rohstoffe, zinsen, makro, laender (Länderübersicht USA), krypto.
-- **Unterseiten** (Adresse mit `#/`): `#/aktien` (indizes, weltmarkt, titel, stress, bewertung; Reihenfolge = Reihenfolge im HTML) mit 11 Marktseiten `#/aktien/usa` usw.; `#/immobilien` (immowelt, wohnpreise, gewerbepreise, reits); `#/rohstoffe` (rohwelt, terminkurven, verhaeltnisse, rohstoffe); `#/anleihen`, `#/gold`, `#/silber`, `#/krypto` zeigen vorerst die Sektionen der Startseite.
+- **Unterseiten** (Adresse mit `#/`): `#/aktien` (indizes, weltmarkt, titel, bewertung, stress; Reihenfolge = Reihenfolge im HTML) mit 11 Marktseiten `#/aktien/usa` usw.; `#/immobilien` (immowelt, wohnpreise, gewerbepreise, reits); `#/rohstoffe` (rohwelt, terminkurven, verhaeltnisse, rohstoffe); `#/anleihen`, `#/gold`, `#/silber`, `#/krypto` zeigen vorerst die Sektionen der Startseite.
 - Sektionen mit dem Attribut `data-unterseite` erscheinen nur auf Unterseiten.
 - **Einbettung** auf fremden Websites: `?einbetten=1&abschnitte=id,id#/seite` bzw. `einbetten.js`; Anleitung in `EINBETTUNG.md`.
 - **Lizenzstatus der Datenquellen**: `QUELLEN.md`. Grundsatz bis zum MVP: weiter ausbauen, neue Bausteine bevorzugt aus offenen Quellen (Status „offen“); gesperrte Quellen (Yahoo, CNBC) nur für den Prototyp.

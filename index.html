@@ -416,8 +416,8 @@
       <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Grösste Titel je Index">i<span class="mu-info-text" role="tooltip">Die fünf Titel mit dem höchsten Börsenwert, ausgewählt aus einer Kandidatenliste je Index. Börsenwert in US-Dollar umgerechnet (Yahoo-Wechselkurse), Veränderungen in Lokalwährung. Rechts oben der Anteil der fünf am gesamten Börsenwert des Index; berechnet aus vollständigen Mitgliederlisten für SMI, DAX, IBEX 35 und FTSE MIB (Stand 2025/26, Näherung ohne Streubesitz-Bereinigung). Für die anderen Indizes gibt es keine freie Mitgliederliste. Lange Namen sind gekürzt; der Mauszeiger zeigt Name und Kürzel, ein Klick öffnet die Seite bei Yahoo Finance.</span></span>
       <span class="mu-schieben" aria-label="Abschnitt verschieben"><button type="button" data-schritt="-1" aria-label="Nach oben">▲</button><button type="button" data-schritt="1" aria-label="Nach unten">▼</button></span>
     </div>
-    <details class="mu-mehr">
-      <summary>Indexschwergewichte anzeigen</summary>
+    <details class="mu-mehr" open>
+      <summary>Indexschwergewichte</summary>
       <div class="mu-karten dash-skeleton" data-draw="titel" data-source="aktien">—</div>
     </details>
   </section>
@@ -452,6 +452,15 @@
     </div>
   </section>
 
+  <section class="mu-abschnitt" id="bewertung" data-unterseite>
+    <div class="mu-h2">
+      <h2>Bewertung</h2>
+      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Bewertung">i<span class="mu-info-text" role="tooltip">Wie teuer die Aktienmärkte im Moment sind, aus mehreren Blickwinkeln. Jede Spaltenüberschrift hat ein eigenes i mit einer kurzen Erklärung; ein Klick auf die Überschrift selbst sortiert die Tabelle (erst absteigend, dann aufsteigend, dann wieder in der Grundordnung). Zuerst KGV und Dividendenrendite, dann der Vergleich mit einer sicheren Staatsanleihe (lohnt sich das Risiko von Aktien gegenüber dem festen Zins?), ganz rechts der Buffett-Indikator. KGV und Dividende sind an Länder-ETF gemessen (Name beim Darüberfahren über den Markt). Nur aktuelle Werte; einen frei abrufbaren Verlauf gibt es nicht.</span></span>
+      <span class="mu-schieben" aria-label="Abschnitt verschieben"><button type="button" data-schritt="-1" aria-label="Nach oben">▲</button><button type="button" data-schritt="1" aria-label="Nach unten">▼</button></span>
+    </div>
+    <div class="mu-zinsen mu-rollen"><table class="mu-tab mu-bewertab"><thead><tr><th data-sort="name">Markt</th><th data-sort="kgv">KGV <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu KGV" data-hinweis="Kurs-Gewinn-Verhältnis: wie viele Jahresgewinne der heutige Kurs kostet. Ein KGV von 20 heisst, für 1 Dollar Gewinn zahlt man 20 Dollar. Je höher, desto teurer. Gewinne der letzten zwölf Monate laut Yahoo Finance, gemessen am Länder-ETF; andere Anbieter rechnen teils mit erwarteten Gewinnen und kommen auf andere Werte.">i</span></th><th data-sort="dividende">Dividendenrendite <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Dividendenrendite" data-hinweis="Was die Firmen in den letzten zwölf Monaten bar an die Aktionäre ausgeschüttet haben, geteilt durch den Kurs. Selbst berechnet aus den Ausschüttungen des Länder-ETF. Für Indien fehlen die Angaben.">i</span></th><th data-sort="gewinn">Gewinnrendite <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Gewinnrendite" data-hinweis="Das KGV umgedreht und in Prozent ausgedrückt: 100 geteilt durch das KGV. Sie zeigt, wie viel Gewinn die Firmen je 100 Dollar Börsenwert im Jahr erzielen; ein KGV von 20 ergibt 5 %. So lässt sich eine Aktie wie ein Zins lesen und direkt mit einer Anleihe vergleichen. Nur ein Teil des Gewinns wird ausgeschüttet (Dividende), der Rest bleibt in der Firma.">i</span></th><th data-sort="anl">10J Staatsanleihe <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu 10J Staatsanleihe" data-hinweis="Der Zins, den der Staat für zehn Jahre bezahlt. Er gilt als fast sicher und ist deshalb der Massstab, an dem sich Aktien messen lassen müssen. Jeweils im selben Währungsraum: USA und Welt mit US-Staatsanleihe, Eurozone mit deutscher Bundesanleihe, sonst die des Landes. Für Taiwan, Indien und Südkorea fehlt eine frei abrufbare Rendite.">i</span></th><th data-sort="praemie">Risikoprämie <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Risikoprämie" data-hinweis="Gewinnrendite minus Zins der Staatsanleihe, in Prozentpunkten (Pp): der Mehrertrag, den Aktien gegenüber der sicheren Anleihe bieten, als Lohn für ihr höheres Risiko. Je kleiner die Prämie, desto teurer sind Aktien im Vergleich; ist sie negativ, bringt die Anleihe mehr als die Gewinne der Firmen. Grün ab 1,5 Pp, rot unter null.">i</span></th><th data-sort="buffett">Buffett-Indikator <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Buffett-Indikator" data-hinweis="Börsenwert aller kotierten Firmen eines Landes geteilt durch seine jährliche Wirtschaftsleistung (BIP). Warren Buffett nannte ihn 2001 das wohl beste Einzelmass dafür, wie hoch ein Markt bewertet ist. Über 100 % heisst: Die Börse ist mehr wert als ein ganzes Jahr Wirtschaftsleistung. Zwischen Ländern nur bedingt vergleichbar: Die Schweiz oder die USA haben viele Weltkonzerne, die ihr Geld grösstenteils im Ausland verdienen; anderswo sind viele Firmen gar nicht an der Börse. Aussagekräftiger ist der Vergleich mit früheren Werten desselben Landes. Grundlage: Weltbank (Stand Jahresende) und EZB für die Eurozone (monatlich), seither mit der Kursänderung eines breiten Index fortgeschrieben (Stichtag und Index beim Darüberfahren über den Wert). Das Wachstum des BIP seit dem Stichtag ist nicht berücksichtigt, der Wert deshalb eher etwas zu hoch. Für Grossbritannien und Taiwan gibt es keinen frei abrufbaren Wert, für den Nasdaq 100 keinen eigenen (er gehört zum US-Markt). Indien beruht auf Ende 2024: Die Weltbank nennt für 2025 267 %, etwa doppelt so viel wie andere Quellen (CEIC, GuruFocus: rund 120 bis 135 %).">i</span></th></tr></thead><tbody data-draw="bewertung" data-source="aktienmarkt zinsen"></tbody></table></div>
+  </section>
+
   <section class="mu-abschnitt" id="stress" data-unterseite>
     <div class="mu-h2">
       <h2>Risiko und Stimmung</h2>
@@ -464,15 +473,6 @@
       <div class="mu-laender" data-draw="stressknoepfe" data-source="aktienmarkt"></div>
       <div class="mu-linienchart" data-draw="stresschart" data-source="aktienmarkt">—</div>
     </div>
-  </section>
-
-  <section class="mu-abschnitt" id="bewertung" data-unterseite>
-    <div class="mu-h2">
-      <h2>Bewertung</h2>
-      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Bewertung">i<span class="mu-info-text" role="tooltip">Wie teuer die Aktienmärkte im Moment sind, aus mehreren Blickwinkeln. Jede Spaltenüberschrift hat ein eigenes i mit einer kurzen Erklärung; ein Klick auf die Überschrift selbst sortiert die Tabelle (erst absteigend, dann aufsteigend, dann wieder in der Grundordnung). Links drei Bewertungsmasse (KGV, Dividendenrendite, Buffett-Indikator), rechts der Vergleich mit einer sicheren Staatsanleihe: Lohnt sich das Risiko von Aktien gegenüber dem festen Zins? KGV und Dividende sind an Länder-ETF gemessen (Name beim Darüberfahren über den Markt). Nur aktuelle Werte; einen frei abrufbaren Verlauf gibt es nicht.</span></span>
-      <span class="mu-schieben" aria-label="Abschnitt verschieben"><button type="button" data-schritt="-1" aria-label="Nach oben">▲</button><button type="button" data-schritt="1" aria-label="Nach unten">▼</button></span>
-    </div>
-    <div class="mu-zinsen mu-rollen"><table class="mu-tab mu-bewertab"><thead><tr><th data-sort="name">Markt</th><th data-sort="kgv">KGV <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu KGV" data-hinweis="Kurs-Gewinn-Verhältnis: wie viele Jahresgewinne der heutige Kurs kostet. Ein KGV von 20 heisst, für 1 Dollar Gewinn zahlt man 20 Dollar. Je höher, desto teurer. Gewinne der letzten zwölf Monate laut Yahoo Finance, gemessen am Länder-ETF; andere Anbieter rechnen teils mit erwarteten Gewinnen und kommen auf andere Werte.">i</span></th><th data-sort="dividende">Dividendenrendite <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Dividendenrendite" data-hinweis="Was die Firmen in den letzten zwölf Monaten bar an die Aktionäre ausgeschüttet haben, geteilt durch den Kurs. Selbst berechnet aus den Ausschüttungen des Länder-ETF. Für Indien fehlen die Angaben.">i</span></th><th data-sort="buffett">Buffett-Indikator <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Buffett-Indikator" data-hinweis="Börsenwert aller kotierten Firmen eines Landes geteilt durch seine jährliche Wirtschaftsleistung (BIP). Warren Buffett nannte ihn 2001 das wohl beste Einzelmass dafür, wie hoch ein Markt bewertet ist. Über 100 % heisst: Die Börse ist mehr wert als ein ganzes Jahr Wirtschaftsleistung. Zwischen Ländern nur bedingt vergleichbar: Die Schweiz oder die USA haben viele Weltkonzerne, die ihr Geld grösstenteils im Ausland verdienen; anderswo sind viele Firmen gar nicht an der Börse. Aussagekräftiger ist der Vergleich mit früheren Werten desselben Landes. Grundlage: Weltbank (Stand Jahresende) und EZB für die Eurozone (monatlich), seither mit der Kursänderung eines breiten Index fortgeschrieben (Stichtag und Index beim Darüberfahren über den Wert). Das Wachstum des BIP seit dem Stichtag ist nicht berücksichtigt, der Wert deshalb eher etwas zu hoch. Für Grossbritannien und Taiwan gibt es keinen frei abrufbaren Wert, für den Nasdaq 100 keinen eigenen (er gehört zum US-Markt). Indien beruht auf Ende 2024: Die Weltbank nennt für 2025 267 %, etwa doppelt so viel wie andere Quellen (CEIC, GuruFocus: rund 120 bis 135 %).">i</span></th><th data-sort="gewinn">Gewinnrendite <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Gewinnrendite" data-hinweis="Das KGV umgedreht und in Prozent ausgedrückt: 100 geteilt durch das KGV. Sie zeigt, wie viel Gewinn die Firmen je 100 Dollar Börsenwert im Jahr erzielen; ein KGV von 20 ergibt 5 %. So lässt sich eine Aktie wie ein Zins lesen und direkt mit einer Anleihe vergleichen. Nur ein Teil des Gewinns wird ausgeschüttet (Dividende), der Rest bleibt in der Firma.">i</span></th><th data-sort="anl">10J Staatsanleihe <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu 10J Staatsanleihe" data-hinweis="Der Zins, den der Staat für zehn Jahre bezahlt. Er gilt als fast sicher und ist deshalb der Massstab, an dem sich Aktien messen lassen müssen. Jeweils im selben Währungsraum: USA und Welt mit US-Staatsanleihe, Eurozone mit deutscher Bundesanleihe, sonst die des Landes. Für Taiwan, Indien und Südkorea fehlt eine frei abrufbare Rendite.">i</span></th><th data-sort="praemie">Risikoprämie <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Risikoprämie" data-hinweis="Gewinnrendite minus Zins der Staatsanleihe, in Prozentpunkten (Pp): der Mehrertrag, den Aktien gegenüber der sicheren Anleihe bieten, als Lohn für ihr höheres Risiko. Je kleiner die Prämie, desto teurer sind Aktien im Vergleich; ist sie negativ, bringt die Anleihe mehr als die Gewinne der Firmen. Grün ab 1,5 Pp, rot unter null.">i</span></th></tr></thead><tbody data-draw="bewertung" data-source="aktienmarkt zinsen"></tbody></table></div>
   </section>
 
   <section class="mu-abschnitt" id="immowelt" data-unterseite>
@@ -1804,7 +1804,7 @@
 
     // Seiten je Anlageklasse und Regionsseiten unter Aktien (#/aktien/europa)
     const SEITEN = {
-      aktien: {name: 'Aktien', abschnitte: ['indizes', 'weltmarkt', 'titel', 'stress', 'bewertung']},
+      aktien: {name: 'Aktien', abschnitte: ['indizes', 'weltmarkt', 'titel', 'bewertung', 'stress']},
       anleihen: {name: 'Anleihen', abschnitte: ['zinsen']},
       immobilien: {name: 'Immobilien', abschnitte: ['immowelt', 'wohnpreise', 'gewerbepreise', 'reits']},
       rohstoffe: {name: 'Rohstoffe', abschnitte: ['rohwelt', 'terminkurven', 'verhaeltnisse', 'rohstoffe']},
@@ -1815,7 +1815,7 @@
     // Märkte unter Aktien: welche Indizes, Sektoren, Bewertungszeilen und Zusatzsektionen gehören dazu
     const REGIONEN = {
       usa: {name: 'USA', indizes: ['spx', 'rut', 'ixic'], sektoren: 'usa', bewertung: ['usa', 'nasdaq'],
-        abschnitte: ['indizes', 'sektoren', 'breite', 'titel', 'umsatz', 'stress', 'bewertung', 'laender']},
+        abschnitte: ['indizes', 'sektoren', 'breite', 'titel', 'umsatz', 'bewertung', 'stress', 'laender']},
       eurozone: {name: 'Eurozone', indizes: ['dax', 'ibex', 'mib'], bewertung: ['eurozone']},
       japan: {name: 'Japan', indizes: ['n225'], bewertung: ['japan']},
       grossbritannien: {name: 'Grossbritannien', indizes: [], bewertung: ['grossbritannien']},
@@ -2237,7 +2237,7 @@
         const bz = MU.neu('td', null, b ? g0.format(b.wert) + ' %' : '—');
         if (b) bz.title = (b.quelle === 'EZB' ? 'EZB, Ende ' + monat.format(new Date(b.stichtag + 'T00:00:00Z')) : 'Weltbank, Ende ' + b.stichtag.slice(0, 4)) + ': ' + f1.format(b.basis) + ' %, seither fortgeschrieben mit ' + b.index;
         tr.append(name, MU.neu('td', null, r.kgv == null ? '—' : f1.format(r.kgv)), MU.neu('td', null, r.dividende == null ? '—' : MU.rendite(r.dividende)),
-          bz, MU.neu('td', null, gewinn == null ? '—' : MU.rendite(gewinn)), anlZelle, pr);
+          MU.neu('td', null, gewinn == null ? '—' : MU.rendite(gewinn)), anlZelle, pr, bz);
         return tr;
       }));
     });
