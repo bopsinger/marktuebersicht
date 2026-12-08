@@ -242,6 +242,13 @@
   .mu-regiontab, .mu-sektortab { min-width: 40rem; font-size: var(--cds-font-size-body); }
   .mu-spalteninfo { display: inline-grid; width: .95rem; height: .95rem; font-size: .6rem; vertical-align: 1px; margin-left: 2px; }
   .mu-hinweis { position: fixed; z-index: 20; width: min(22rem, calc(100vw - 16px)); background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-sm) var(--cds-pad-md); color: var(--color-fg); font-size: var(--cds-font-size-caption); font-weight: 400; line-height: 1.5; text-align: left; white-space: normal; pointer-events: none; }
+  .mu-indextab { min-width: 40rem; }
+  .mu-indextab tbody tr { cursor: pointer; }
+  @media (max-width: 560px) { .mu-indextab { min-width: 34rem; } .mu-indextab th:nth-child(2), .mu-indextab td:nth-child(2) { display: none; } }
+  .mu-indextab tbody tr:hover td { background: var(--color-bg); }
+  .mu-indextab td:first-child i { width: .6rem; height: .6rem; border-radius: 50%; display: inline-block; margin-right: 8px; }
+  .mu-indextab tr.mu-aus td:first-child i { background: transparent !important; outline: 1px solid var(--color-fg-muted); }
+  .mu-indextab tr.mu-aus td:first-child { color: var(--color-fg-muted); font-weight: 400; }
   .mu-bewertab { min-width: 46rem; font-size: var(--cds-font-size-body); }
   .mu-regiontab td, .mu-sektortab td, .mu-bewertab td { padding-block: 7px; }
   .mu-regiontab td:first-child, .mu-sektortab td:first-child, .mu-bewertab td:first-child { font-weight: var(--cds-font-weight-medium); }
@@ -401,10 +408,15 @@
   <section class="mu-abschnitt" id="indizes">
     <div class="mu-h2">
       <h2>Aktienindizes</h2>
-      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Aktienindizes">i<span class="mu-info-text" role="tooltip">Stand in Punkten, in Klammern die Veränderung seit Jahresbeginn (YTD). Darunter die Veränderung zum Vortag (1T) sowie über 1, 5 und 10 Jahre, jeweils in Lokalwährung. Die erste Kachel ist der gleich gewichtete Durchschnitt aller Indizes: je Zeitraum das Mittel der einzelnen Veränderungen, die Linie zeigt die auf 100 gesetzten Indizes im Mittel. So siehst du, welcher Index besser oder schlechter als der Durchschnitt lief. Jede Kachel zeigt zusätzlich die annualisierte Rendite über 10 Jahre (geometrisch, ohne Dividenden; der DAX enthält sie als Performanceindex bereits). China: Shanghai Composite, da für den CSI 300 keine Kurshistorie verfügbar ist.</span></span>
+      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Aktienindizes">i<span class="mu-info-text" role="tooltip">Wertentwicklung der wichtigsten Aktienindizes in einem Diagramm, jeweils in Prozent seit Beginn des gewählten Zeitraums (1, 5 oder 10 Jahre). Zu Beginn ist nur der MSCI World eingeblendet, der Weltindex von rund 1300 grossen und mittleren Firmen aus 23 Industrieländern; die übrigen Indizes lassen sich per Klick auf ihren Knopf oder ihre Tabellenzeile dazuschalten. Alle Werte in Lokalwährung und ohne Dividenden, ausser beim DAX, der sie als Performanceindex enthält; der MSCI World ist in US-Dollar gerechnet. Deshalb sind die Kurven nur bedingt vergleichbar: Eine Währung, die an Wert verliert, treibt den Index in Lokalwährung nach oben. „p.a. 10J“ ist die durchschnittliche jährliche Veränderung über zehn Jahre. China: Shanghai Composite, da für den CSI 300 keine Kurshistorie verfügbar ist. Wochenschlusskurse von Yahoo Finance.</span></span>
       <span class="mu-schieben" aria-label="Abschnitt verschieben"><button type="button" data-schritt="-1" aria-label="Nach oben">▲</button><button type="button" data-schritt="1" aria-label="Nach unten">▼</button></span>
     </div>
-    <div class="mu-kacheln dash-skeleton" data-draw="kacheln" data-klasse="Aktien" data-source="werte verlauf">—</div>
+    <div class="mu-karte">
+      <div class="mu-karte-kopf"><h3>Wertentwicklung in Lokalwährung</h3><div class="mu-reiter" role="tablist" aria-label="Zeitraum" data-draw="indexreiter" data-source="aktienmarkt"></div></div>
+      <div class="mu-laender" data-draw="indexknoepfe" data-source="aktienmarkt"></div>
+      <div class="mu-linienchart" data-draw="indexchart" data-source="aktienmarkt">—</div>
+    </div>
+    <div class="mu-zinsen mu-rollen"><table class="mu-tab mu-indextab"><thead><tr><th>Index</th><th>Region</th><th>Stand</th><th>1T</th><th>YTD</th><th>1J</th><th>5J</th><th>10J</th><th>p.a. 10J</th></tr></thead><tbody data-draw="indextab" data-source="aktienmarkt"></tbody></table></div>
   </section>
 
   <section class="mu-abschnitt" id="titel">
@@ -2135,8 +2147,65 @@
       el.replaceChildren(legende, svg, tipp);
     });
 
+    // Aktienindizes: ein Diagramm über 1, 5 oder 10 Jahre, Indizes per Knopf oder Tabellenzeile ein- und ausblenden
+    const IFARBE = {welt: '#e4e9f0', spx: '#5b9cf6', rut: '#a0a8ff', ixic: '#c678dd', dax: '#ffd166', ibex: '#e8a33d', mib: '#98c379',
+      smi: '#f0605d', n225: '#e06c9f', shcomp: '#56b6c2', kospi: '#3fbf7f'};
+    const ix = {jahre: 10, sichtbar: new Set(['welt']), fuer: null};
+    const indexZeilen = () => {
+      const t = teil('indizes'); if (!t) return null;
+      const nur = MU.seite && MU.seite.filter && MU.seite.filter.indizes;
+      const fuer = nur ? nur.join(',') : '';
+      if (ix.fuer !== fuer) { ix.fuer = fuer; ix.sichtbar = new Set(['welt']); }
+      return t.zeilen.filter((z) => !nur || z.key === 'welt' || nur.includes(z.key));
+    };
+    const umschalten = (key) => { ix.sichtbar.has(key) ? ix.sichtbar.delete(key) : ix.sichtbar.add(key); dash.neuZeichnen(); };
+    dash.draw('indexreiter', (el) => {
+      if (!teil('indizes')) { el.replaceChildren(); return; }
+      el.replaceChildren(...[1, 5, 10].map((j) => {
+        const b = MU.neu('button', null, j + ' J'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(ix.jahre === j));
+        b.addEventListener('click', () => { ix.jahre = j; dash.neuZeichnen(); });
+        return b;
+      }));
+    });
+    dash.draw('indexknoepfe', (el) => {
+      const zeilen = indexZeilen(); if (!zeilen) { el.replaceChildren(); return; }
+      el.replaceChildren(...zeilen.map((z) => {
+        const b = MU.neu('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(ix.sichtbar.has(z.key)));
+        const p = MU.neu('i'); p.style.background = IFARBE[z.key]; b.append(p, document.createTextNode(z.name));
+        b.addEventListener('click', () => umschalten(z.key));
+        return b;
+      }));
+    });
+    dash.draw('indexchart', (el) => {
+      const zeilen = indexZeilen(); if (!zeilen) { bereit(el, 'indizes'); return; }
+      el.classList.remove('dash-skeleton');
+      const ab = new Date(); ab.setUTCFullYear(ab.getUTCFullYear() - ix.jahre); const abIso = ab.toISOString().slice(0, 10);
+      const reihen = zeilen.filter((z) => ix.sichtbar.has(z.key)).map((z) => {
+        const p = z.reihe.filter(([d]) => d >= abIso); const b = p.length ? p[0][1] : null;
+        return {name: z.name, farbe: IFARBE[z.key], punkte: p.map(([d, w]) => [d, (w / b - 1) * 100])};
+      });
+      if (!reihen.length) { el.replaceChildren(MU.neu('div', 'mu-fehler', 'Kein Index eingeblendet; oben einen Index anklicken.')); return; }
+      el._versteckt = new Set();
+      MU.linien(el, reihen, {fmt: (v) => v == null ? '—' : MU.prozent(v), achse: (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + f0i.format(Math.abs(v)) + ' %',
+        datum: MU.datum, links: 52});
+      el.querySelectorAll('.mu-umschalter').forEach((sp) => { sp.classList.remove('mu-umschalter'); sp.removeAttribute('role'); sp.removeAttribute('tabindex'); sp.removeAttribute('title'); sp.replaceWith(sp.cloneNode(true)); });
+    });
+    dash.draw('indextab', (tbody) => {
+      const zeilen = indexZeilen(); if (!zeilen) { bereit(tbody, 'indizes', true); return; }
+      tbody.replaceChildren(...zeilen.map((z) => {
+        const an = ix.sichtbar.has(z.key), tr = MU.neu('tr', an ? null : 'mu-aus');
+        tr.tabIndex = 0; tr.setAttribute('role', 'button'); tr.setAttribute('aria-pressed', String(an)); tr.title = an ? 'Im Diagramm ausblenden' : 'Im Diagramm einblenden';
+        const name = MU.neu('td'); const p = MU.neu('i'); p.style.background = IFARBE[z.key]; name.append(p, document.createTextNode(z.name));
+        const stand = MU.neu('td', null, MU.kurs(z.kurs)); stand.title = z.waehrung + ', ' + MU.datum(z.stand);
+        tr.append(name, MU.neu('td', 'mu-klein', z.region), stand, pzZelle(z.t1), pzZelle(z.ytd), pzZelle(z.j1), pzZelle(z.j5), pzZelle(z.j10), pzZelle(z.pa10));
+        tr.addEventListener('click', () => umschalten(z.key));
+        tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); umschalten(z.key); } });
+        return tr;
+      }));
+    });
+
     // Bewertung: KGV, Gewinnrendite, Anleiherendite, Risikoprämie, Dividende
-    const g0 = new Intl.NumberFormat('de-CH', {maximumFractionDigits: 0});
+    const g0 = new Intl.NumberFormat('de-CH', {maximumFractionDigits: 0}), f0i = g0;
     const monat = new Intl.DateTimeFormat('de-CH', {month: 'long', year: 'numeric', timeZone: 'UTC'});
     const ANLEIHE = {welt: 'US-10J', usa: 'US-10J', nasdaq: 'US-10J', eurozone: 'DE-10J', japan: 'JP-10J', kanada: 'CA-10J',
       grossbritannien: 'GB-10J', china: 'CN-10J', schweiz: 'CH-10J', australien: 'AU-10J'};
