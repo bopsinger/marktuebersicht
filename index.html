@@ -364,6 +364,20 @@
     <div class="mu-kacheln dash-skeleton" data-draw="kacheln" data-klasse="Anlageklasse" data-source="werte verlauf">—</div>
   </section>
 
+  <section class="mu-abschnitt" id="indizes">
+    <div class="mu-h2">
+      <h2>Aktienindizes</h2>
+      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Aktienindizes">i<span class="mu-info-text" role="tooltip">Wertentwicklung der wichtigsten Aktienindizes in einem Diagramm, jeweils in Prozent seit Beginn des gewählten Zeitraums (1, 5 oder 10 Jahre). Zu Beginn ist nur der MSCI World eingeblendet, der Weltindex von rund 1300 grossen und mittleren Firmen aus 23 Industrieländern; die übrigen Indizes lassen sich per Klick auf ihren Knopf oder ihre Tabellenzeile dazuschalten. Ein Klick auf eine Spaltenüberschrift sortiert die Tabelle (erst absteigend, dann aufsteigend, dann wieder in der Grundordnung). Alle Werte in Lokalwährung und ohne Dividenden, ausser beim DAX, der sie als Performanceindex enthält; der MSCI World ist in US-Dollar gerechnet. Deshalb sind die Kurven nur bedingt vergleichbar: Eine Währung, die an Wert verliert, treibt den Index in Lokalwährung nach oben. „p.a. 10J“ ist die durchschnittliche jährliche Veränderung über zehn Jahre. China: Shanghai Composite, da für den CSI 300 keine Kurshistorie verfügbar ist. Wochenschlusskurse von Yahoo Finance.</span></span>
+      <span class="mu-schieben" aria-label="Abschnitt verschieben"><button type="button" data-schritt="-1" aria-label="Nach oben">▲</button><button type="button" data-schritt="1" aria-label="Nach unten">▼</button></span>
+    </div>
+    <div class="mu-karte">
+      <div class="mu-karte-kopf"><h3>Wertentwicklung in Lokalwährung</h3><div class="mu-reiter" role="tablist" aria-label="Zeitraum" data-draw="indexreiter" data-source="aktienmarkt"></div></div>
+      <div class="mu-laender" data-draw="indexknoepfe" data-source="aktienmarkt"></div>
+      <div class="mu-linienchart" data-draw="indexchart" data-source="aktienmarkt">—</div>
+    </div>
+    <div class="mu-zinsen mu-rollen"><table class="mu-tab mu-indextab"><thead><tr><th data-sort="name">Index</th><th data-sort="region">Region</th><th>Stand</th><th data-sort="t1">1T</th><th data-sort="ytd">YTD</th><th data-sort="j1">1J</th><th data-sort="j5">5J</th><th data-sort="j10">10J</th><th data-sort="pa10">p.a. 10J</th></tr></thead><tbody data-draw="indextab" data-source="aktienmarkt"></tbody></table></div>
+  </section>
+
   <section class="mu-abschnitt" id="weltmarkt" data-unterseite>
     <div class="mu-h2">
       <h2>Weltaktienmarkt</h2>
@@ -394,29 +408,6 @@
     </div>
     <div class="mu-kacheln" data-draw="breitekacheln" data-source="aktienmarkt">—</div>
     <div class="mu-karte"><h3>Verhältnisse über fünf Jahre (Start = 100)</h3><div class="mu-linienchart" data-draw="breitechart" data-source="aktienmarkt">—</div></div>
-  </section>
-
-  <section class="mu-abschnitt" id="bewertung" data-unterseite>
-    <div class="mu-h2">
-      <h2>Bewertung</h2>
-      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Bewertung">i<span class="mu-info-text" role="tooltip">Wie teuer die Aktienmärkte im Moment sind, aus mehreren Blickwinkeln. Jede Spaltenüberschrift hat ein eigenes i mit einer kurzen Erklärung. Links drei Bewertungsmasse (KGV, Dividendenrendite, Buffett-Indikator), rechts der Vergleich mit einer sicheren Staatsanleihe: Lohnt sich das Risiko von Aktien gegenüber dem festen Zins? KGV und Dividende sind an Länder-ETF gemessen (Name beim Darüberfahren über den Markt). Nur aktuelle Werte; einen frei abrufbaren Verlauf gibt es nicht.</span></span>
-      <span class="mu-schieben" aria-label="Abschnitt verschieben"><button type="button" data-schritt="-1" aria-label="Nach oben">▲</button><button type="button" data-schritt="1" aria-label="Nach unten">▼</button></span>
-    </div>
-    <div class="mu-zinsen mu-rollen"><table class="mu-tab mu-bewertab"><thead><tr><th>Markt</th><th>KGV <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu KGV" data-hinweis="Kurs-Gewinn-Verhältnis: wie viele Jahresgewinne der heutige Kurs kostet. Ein KGV von 20 heisst, für 1 Dollar Gewinn zahlt man 20 Dollar. Je höher, desto teurer. Gewinne der letzten zwölf Monate laut Yahoo Finance, gemessen am Länder-ETF; andere Anbieter rechnen teils mit erwarteten Gewinnen und kommen auf andere Werte.">i</span></th><th>Dividendenrendite <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Dividendenrendite" data-hinweis="Was die Firmen in den letzten zwölf Monaten bar an die Aktionäre ausgeschüttet haben, geteilt durch den Kurs. Selbst berechnet aus den Ausschüttungen des Länder-ETF. Für Indien fehlen die Angaben.">i</span></th><th>Buffett-Indikator <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Buffett-Indikator" data-hinweis="Börsenwert aller kotierten Firmen eines Landes geteilt durch seine jährliche Wirtschaftsleistung (BIP). Warren Buffett nannte ihn 2001 das wohl beste Einzelmass dafür, wie hoch ein Markt bewertet ist. Über 100 % heisst: Die Börse ist mehr wert als ein ganzes Jahr Wirtschaftsleistung. Zwischen Ländern nur bedingt vergleichbar: Die Schweiz oder die USA haben viele Weltkonzerne, die ihr Geld grösstenteils im Ausland verdienen; anderswo sind viele Firmen gar nicht an der Börse. Aussagekräftiger ist der Vergleich mit früheren Werten desselben Landes. Grundlage: Weltbank (Stand Jahresende) und EZB für die Eurozone (monatlich), seither mit der Kursänderung eines breiten Index fortgeschrieben (Stichtag und Index beim Darüberfahren über den Wert). Das Wachstum des BIP seit dem Stichtag ist nicht berücksichtigt, der Wert deshalb eher etwas zu hoch. Für Grossbritannien und Taiwan gibt es keinen frei abrufbaren Wert, für den Nasdaq 100 keinen eigenen (er gehört zum US-Markt). Indien beruht auf Ende 2024: Die Weltbank nennt für 2025 267 %, etwa doppelt so viel wie andere Quellen (CEIC, GuruFocus: rund 120 bis 135 %).">i</span></th><th>Gewinnrendite <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Gewinnrendite" data-hinweis="Das KGV umgedreht und in Prozent ausgedrückt: 100 geteilt durch das KGV. Sie zeigt, wie viel Gewinn die Firmen je 100 Dollar Börsenwert im Jahr erzielen; ein KGV von 20 ergibt 5 %. So lässt sich eine Aktie wie ein Zins lesen und direkt mit einer Anleihe vergleichen. Nur ein Teil des Gewinns wird ausgeschüttet (Dividende), der Rest bleibt in der Firma.">i</span></th><th>10J Staatsanleihe <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu 10J Staatsanleihe" data-hinweis="Der Zins, den der Staat für zehn Jahre bezahlt. Er gilt als fast sicher und ist deshalb der Massstab, an dem sich Aktien messen lassen müssen. Jeweils im selben Währungsraum: USA und Welt mit US-Staatsanleihe, Eurozone mit deutscher Bundesanleihe, sonst die des Landes. Für Taiwan, Indien und Südkorea fehlt eine frei abrufbare Rendite.">i</span></th><th>Risikoprämie <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Risikoprämie" data-hinweis="Gewinnrendite minus Zins der Staatsanleihe, in Prozentpunkten (Pp): der Mehrertrag, den Aktien gegenüber der sicheren Anleihe bieten, als Lohn für ihr höheres Risiko. Je kleiner die Prämie, desto teurer sind Aktien im Vergleich; ist sie negativ, bringt die Anleihe mehr als die Gewinne der Firmen. Grün ab 1,5 Pp, rot unter null.">i</span></th></tr></thead><tbody data-draw="bewertung" data-source="aktienmarkt zinsen"></tbody></table></div>
-  </section>
-
-  <section class="mu-abschnitt" id="indizes">
-    <div class="mu-h2">
-      <h2>Aktienindizes</h2>
-      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Aktienindizes">i<span class="mu-info-text" role="tooltip">Wertentwicklung der wichtigsten Aktienindizes in einem Diagramm, jeweils in Prozent seit Beginn des gewählten Zeitraums (1, 5 oder 10 Jahre). Zu Beginn ist nur der MSCI World eingeblendet, der Weltindex von rund 1300 grossen und mittleren Firmen aus 23 Industrieländern; die übrigen Indizes lassen sich per Klick auf ihren Knopf oder ihre Tabellenzeile dazuschalten. Alle Werte in Lokalwährung und ohne Dividenden, ausser beim DAX, der sie als Performanceindex enthält; der MSCI World ist in US-Dollar gerechnet. Deshalb sind die Kurven nur bedingt vergleichbar: Eine Währung, die an Wert verliert, treibt den Index in Lokalwährung nach oben. „p.a. 10J“ ist die durchschnittliche jährliche Veränderung über zehn Jahre. China: Shanghai Composite, da für den CSI 300 keine Kurshistorie verfügbar ist. Wochenschlusskurse von Yahoo Finance.</span></span>
-      <span class="mu-schieben" aria-label="Abschnitt verschieben"><button type="button" data-schritt="-1" aria-label="Nach oben">▲</button><button type="button" data-schritt="1" aria-label="Nach unten">▼</button></span>
-    </div>
-    <div class="mu-karte">
-      <div class="mu-karte-kopf"><h3>Wertentwicklung in Lokalwährung</h3><div class="mu-reiter" role="tablist" aria-label="Zeitraum" data-draw="indexreiter" data-source="aktienmarkt"></div></div>
-      <div class="mu-laender" data-draw="indexknoepfe" data-source="aktienmarkt"></div>
-      <div class="mu-linienchart" data-draw="indexchart" data-source="aktienmarkt">—</div>
-    </div>
-    <div class="mu-zinsen mu-rollen"><table class="mu-tab mu-indextab"><thead><tr><th>Index</th><th>Region</th><th>Stand</th><th>1T</th><th>YTD</th><th>1J</th><th>5J</th><th>10J</th><th>p.a. 10J</th></tr></thead><tbody data-draw="indextab" data-source="aktienmarkt"></tbody></table></div>
   </section>
 
   <section class="mu-abschnitt" id="titel">
@@ -464,11 +455,24 @@
   <section class="mu-abschnitt" id="stress" data-unterseite>
     <div class="mu-h2">
       <h2>Risiko und Stimmung</h2>
-      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Risiko und Stimmung">i<span class="mu-info-text" role="tooltip">VIX: die vom Optionsmarkt erwartete Schwankung des S&amp;P 500 über die nächsten 30 Tage, in Prozent pro Jahr; das „Angstbarometer“ der Aktienmärkte. Unter 15 gilt als ruhig, über 30 als angespannt. MOVE: das Gegenstück für US-Staatsanleihen, die erwartete Schwankung der Renditen über einen Monat in Basispunkten (ICE BofA MOVE Index); über 120 gilt als angespannt. Steigen beide gleichzeitig, ist der Stress breit, nicht nur auf Aktien beschränkt. Wochenschlusskurse über 20 Jahre von Yahoo Finance; Yahoo führt den MOVE unter einer falschen Bezeichnung, die Werte entsprechen aber dem Index (Höchststand 264,6 im Oktober 2008).</span></span>
+      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Risiko und Stimmung">i<span class="mu-info-text" role="tooltip">VIX: die vom Optionsmarkt erwartete Schwankung des S&amp;P 500 über die nächsten 30 Tage, in Prozent pro Jahr; das „Angstbarometer“ der Aktienmärkte. Unter 20 gilt als ruhig, über 30 als angespannt (gestrichelte Linien). Per Knopf lassen sich weitere Barometer derselben Art dazuschalten: der VIX über 3 Monate (liegt der normale VIX darüber, ist die Angst akut und kurzfristig), die Gegenstücke für den Nasdaq 100 und den Dow Jones, für Indien sowie für Rohöl und Gold. Für Europa (VSTOXX), Japan und die Schweiz führt Yahoo keine Werte. Wochenschlusskurse über bis zu 20 Jahre von Yahoo Finance; Höchststände einzelner Tage können darüber liegen.</span></span>
       <span class="mu-schieben" aria-label="Abschnitt verschieben"><button type="button" data-schritt="-1" aria-label="Nach oben">▲</button><button type="button" data-schritt="1" aria-label="Nach unten">▼</button></span>
     </div>
     <p class="mu-karte-text" data-draw="stresstext" data-source="aktienmarkt">—</p>
-    <div class="mu-karte"><h3>VIX (Aktien) und MOVE (Anleihen) über 20 Jahre</h3><div class="mu-linienchart" data-draw="stresschart" data-source="aktienmarkt">—</div></div>
+    <div class="mu-karte">
+      <div class="mu-karte-kopf"><h3>Erwartete Schwankung in Prozent pro Jahr</h3><div class="mu-reiter" role="tablist" aria-label="Zeitraum" data-draw="stressreiter" data-source="aktienmarkt"></div></div>
+      <div class="mu-laender" data-draw="stressknoepfe" data-source="aktienmarkt"></div>
+      <div class="mu-linienchart" data-draw="stresschart" data-source="aktienmarkt">—</div>
+    </div>
+  </section>
+
+  <section class="mu-abschnitt" id="bewertung" data-unterseite>
+    <div class="mu-h2">
+      <h2>Bewertung</h2>
+      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Bewertung">i<span class="mu-info-text" role="tooltip">Wie teuer die Aktienmärkte im Moment sind, aus mehreren Blickwinkeln. Jede Spaltenüberschrift hat ein eigenes i mit einer kurzen Erklärung; ein Klick auf die Überschrift selbst sortiert die Tabelle (erst absteigend, dann aufsteigend, dann wieder in der Grundordnung). Links drei Bewertungsmasse (KGV, Dividendenrendite, Buffett-Indikator), rechts der Vergleich mit einer sicheren Staatsanleihe: Lohnt sich das Risiko von Aktien gegenüber dem festen Zins? KGV und Dividende sind an Länder-ETF gemessen (Name beim Darüberfahren über den Markt). Nur aktuelle Werte; einen frei abrufbaren Verlauf gibt es nicht.</span></span>
+      <span class="mu-schieben" aria-label="Abschnitt verschieben"><button type="button" data-schritt="-1" aria-label="Nach oben">▲</button><button type="button" data-schritt="1" aria-label="Nach unten">▼</button></span>
+    </div>
+    <div class="mu-zinsen mu-rollen"><table class="mu-tab mu-bewertab"><thead><tr><th data-sort="name">Markt</th><th data-sort="kgv">KGV <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu KGV" data-hinweis="Kurs-Gewinn-Verhältnis: wie viele Jahresgewinne der heutige Kurs kostet. Ein KGV von 20 heisst, für 1 Dollar Gewinn zahlt man 20 Dollar. Je höher, desto teurer. Gewinne der letzten zwölf Monate laut Yahoo Finance, gemessen am Länder-ETF; andere Anbieter rechnen teils mit erwarteten Gewinnen und kommen auf andere Werte.">i</span></th><th data-sort="dividende">Dividendenrendite <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Dividendenrendite" data-hinweis="Was die Firmen in den letzten zwölf Monaten bar an die Aktionäre ausgeschüttet haben, geteilt durch den Kurs. Selbst berechnet aus den Ausschüttungen des Länder-ETF. Für Indien fehlen die Angaben.">i</span></th><th data-sort="buffett">Buffett-Indikator <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Buffett-Indikator" data-hinweis="Börsenwert aller kotierten Firmen eines Landes geteilt durch seine jährliche Wirtschaftsleistung (BIP). Warren Buffett nannte ihn 2001 das wohl beste Einzelmass dafür, wie hoch ein Markt bewertet ist. Über 100 % heisst: Die Börse ist mehr wert als ein ganzes Jahr Wirtschaftsleistung. Zwischen Ländern nur bedingt vergleichbar: Die Schweiz oder die USA haben viele Weltkonzerne, die ihr Geld grösstenteils im Ausland verdienen; anderswo sind viele Firmen gar nicht an der Börse. Aussagekräftiger ist der Vergleich mit früheren Werten desselben Landes. Grundlage: Weltbank (Stand Jahresende) und EZB für die Eurozone (monatlich), seither mit der Kursänderung eines breiten Index fortgeschrieben (Stichtag und Index beim Darüberfahren über den Wert). Das Wachstum des BIP seit dem Stichtag ist nicht berücksichtigt, der Wert deshalb eher etwas zu hoch. Für Grossbritannien und Taiwan gibt es keinen frei abrufbaren Wert, für den Nasdaq 100 keinen eigenen (er gehört zum US-Markt). Indien beruht auf Ende 2024: Die Weltbank nennt für 2025 267 %, etwa doppelt so viel wie andere Quellen (CEIC, GuruFocus: rund 120 bis 135 %).">i</span></th><th data-sort="gewinn">Gewinnrendite <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Gewinnrendite" data-hinweis="Das KGV umgedreht und in Prozent ausgedrückt: 100 geteilt durch das KGV. Sie zeigt, wie viel Gewinn die Firmen je 100 Dollar Börsenwert im Jahr erzielen; ein KGV von 20 ergibt 5 %. So lässt sich eine Aktie wie ein Zins lesen und direkt mit einer Anleihe vergleichen. Nur ein Teil des Gewinns wird ausgeschüttet (Dividende), der Rest bleibt in der Firma.">i</span></th><th data-sort="anl">10J Staatsanleihe <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu 10J Staatsanleihe" data-hinweis="Der Zins, den der Staat für zehn Jahre bezahlt. Er gilt als fast sicher und ist deshalb der Massstab, an dem sich Aktien messen lassen müssen. Jeweils im selben Währungsraum: USA und Welt mit US-Staatsanleihe, Eurozone mit deutscher Bundesanleihe, sonst die des Landes. Für Taiwan, Indien und Südkorea fehlt eine frei abrufbare Rendite.">i</span></th><th data-sort="praemie">Risikoprämie <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Risikoprämie" data-hinweis="Gewinnrendite minus Zins der Staatsanleihe, in Prozentpunkten (Pp): der Mehrertrag, den Aktien gegenüber der sicheren Anleihe bieten, als Lohn für ihr höheres Risiko. Je kleiner die Prämie, desto teurer sind Aktien im Vergleich; ist sie negativ, bringt die Anleihe mehr als die Gewinne der Firmen. Grün ab 1,5 Pp, rot unter null.">i</span></th></tr></thead><tbody data-draw="bewertung" data-source="aktienmarkt zinsen"></tbody></table></div>
   </section>
 
   <section class="mu-abschnitt" id="immowelt" data-unterseite>
@@ -1800,7 +1804,7 @@
 
     // Seiten je Anlageklasse und Regionsseiten unter Aktien (#/aktien/europa)
     const SEITEN = {
-      aktien: {name: 'Aktien', abschnitte: ['weltmarkt', 'bewertung', 'indizes', 'titel', 'stress']},
+      aktien: {name: 'Aktien', abschnitte: ['indizes', 'weltmarkt', 'titel', 'stress', 'bewertung']},
       anleihen: {name: 'Anleihen', abschnitte: ['zinsen']},
       immobilien: {name: 'Immobilien', abschnitte: ['immowelt', 'wohnpreise', 'gewerbepreise', 'reits']},
       rohstoffe: {name: 'Rohstoffe', abschnitte: ['rohwelt', 'terminkurven', 'verhaeltnisse', 'rohstoffe']},
@@ -1811,7 +1815,7 @@
     // Märkte unter Aktien: welche Indizes, Sektoren, Bewertungszeilen und Zusatzsektionen gehören dazu
     const REGIONEN = {
       usa: {name: 'USA', indizes: ['spx', 'rut', 'ixic'], sektoren: 'usa', bewertung: ['usa', 'nasdaq'],
-        abschnitte: ['sektoren', 'breite', 'bewertung', 'indizes', 'titel', 'umsatz', 'stress', 'laender']},
+        abschnitte: ['indizes', 'sektoren', 'breite', 'titel', 'umsatz', 'stress', 'bewertung', 'laender']},
       eurozone: {name: 'Eurozone', indizes: ['dax', 'ibex', 'mib'], bewertung: ['eurozone']},
       japan: {name: 'Japan', indizes: ['n225'], bewertung: ['japan']},
       grossbritannien: {name: 'Grossbritannien', indizes: [], bewertung: ['grossbritannien']},
@@ -1825,7 +1829,7 @@
     };
     Object.entries(REGIONEN).forEach(([k, r]) => {
       SEITEN['aktien/' + k] = {name: r.name, eltern: 'aktien', region: k, filter: r,
-        abschnitte: r.abschnitte || ['bewertung', ...(r.indizes.length ? ['indizes', 'titel'] : [])]};
+        abschnitte: r.abschnitte || [...(r.indizes.length ? ['indizes', 'titel'] : []), 'bewertung']};
     });
     MU.REGIONEN = REGIONEN;
     const aktuelleSeite = () => { const m = location.hash.match(/^#\/([a-z]+(?:\/[a-z]+)?)/); return m && SEITEN[m[1]] ? m[1] : null; };
@@ -1923,6 +1927,35 @@
   // Aktienseite: Regionen, Sektoren, Marktbreite, Stress, Bewertung (Daten: aktienmarkt.json)
   (() => {
     const f1 = new Intl.NumberFormat('de-CH', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+    const g0 = new Intl.NumberFormat('de-CH', {maximumFractionDigits: 0}), f0i = g0;
+    // Sortierbare Spalten: th mit data-sort; Klick sortiert absteigend, nochmals aufsteigend, ein drittes Mal zurück zur Grundordnung
+    const sortierbar = (tbody, zustand) => {
+      const tab = tbody.closest('table'); if (!tab) return;
+      tab.querySelectorAll('th[data-sort]').forEach((th) => {
+        th.setAttribute('aria-sort', th.dataset.sort !== zustand.feld ? 'none' : zustand.richtung < 0 ? 'descending' : 'ascending');
+        if (th._sortbereit) return;
+        th._sortbereit = true; th.classList.add('mu-sortierbar'); th.tabIndex = 0; th.title = 'Sortieren';
+        const um = (ev) => {
+          if (ev.target.closest && ev.target.closest('[data-hinweis]')) return;
+          if (zustand.feld !== th.dataset.sort) { zustand.feld = th.dataset.sort; zustand.richtung = th.dataset.sort === 'name' ? 1 : -1; }
+          else if (zustand.richtung === (th.dataset.sort === 'name' ? 1 : -1)) zustand.richtung *= -1;
+          else zustand.feld = null;
+          dash.neuZeichnen();
+        };
+        th.addEventListener('click', um);
+        th.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); um(ev); } });
+      });
+    };
+    const sortiere = (liste, zustand) => {
+      if (!zustand.feld) return liste;
+      const f = zustand.feld;
+      return liste.slice().sort((a, b) => {
+        const x = a[f], y = b[f];
+        if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;
+        return (typeof x === 'string' ? x.localeCompare(y, 'de') : x - y) * zustand.richtung;
+      });
+    };
+    const sortBew = {feld: null, richtung: -1}, sortIdx = {feld: null, richtung: -1};
     const f2 = new Intl.NumberFormat('de-CH', {minimumFractionDigits: 2, maximumFractionDigits: 2});
     const teil = (name) => { const a = dash.data('aktienmarkt'); return a.status === 'ok' ? a.data.find((t) => t.teil === name) : null; };
     const bereit = (el, name, tabelle) => {
@@ -2079,72 +2112,46 @@
         {fmt: (v) => v == null ? '—' : f1.format(v), achse: (v) => f1.format(v).replace(/\.0$/, ''), datum: MU.datum, ohneNull: true, linien: [100], links: 44});
     });
 
-    // Risiko: VIX und MOVE über 20 Jahre in einem Chart
+    // Risiko: VIX über bis zu 20 Jahre, weitere Schwankungsindizes per Knopf dazuschalten
+    const SFARBE = {vix: '#f0605d', vix3m: '#e8a33d', vxn: '#c678dd', vxd: '#5b9cf6', indien: '#3fbf7f', oel: '#56b6c2', gold: '#ffd166'};
+    const st = {jahre: 20, sichtbar: new Set(['vix'])};
     dash.draw('stresstext', (el) => {
-      const t = teil('stress'); if (!t) { el.textContent = ''; return; }
-      const lage = (v, ruhig, hoch) => v >= hoch ? 'angespannt' : v >= ruhig ? 'erhöht' : 'ruhig';
-      el.replaceChildren(document.createTextNode('Aktuell: VIX '), MU.neu('b', null, f1.format(t.vix)),
-        document.createTextNode(' (' + lage(t.vix, 20, 30) + '; Mittel 20 Jahre ' + f1.format(t.vix_mittel) + ', Höchststand ' + f1.format(t.vix_hoch[1]) + ' im ' + MU.datum(t.vix_hoch[0]) + '), MOVE '),
-        MU.neu('b', null, f1.format(t.move)),
-        document.createTextNode(' (' + lage(t.move, 100, 120) + '; Mittel ' + f1.format(t.move_mittel) + ', Höchststand ' + f1.format(t.move_hoch[1]) + ' im ' + MU.datum(t.move_hoch[0]) + ').'));
+      const t = teil('stress'); if (!t || !t.reihen) { el.textContent = ''; return; }
+      const r = Object.fromEntries(t.reihen.map((z) => [z.key, z])), v = r.vix.jetzt;
+      const lage = v >= 30 ? 'angespannt' : v >= 20 ? 'erhöht' : 'ruhig';
+      const teile = [document.createTextNode('Aktuell: VIX '), MU.neu('b', null, f1.format(v)),
+        document.createTextNode(' (' + lage + '; Mittel 20 Jahre ' + f1.format(t.vix_mittel) + ', Höchststand ' + f1.format(t.vix_hoch[1]) + ' im ' + MU.datum(t.vix_hoch[0]) + ').')];
+      if (r.vix3m) teile.push(document.createTextNode(v > r.vix3m.jetzt
+        ? ' Der VIX liegt über seinem Gegenstück für 3 Monate (' + f1.format(r.vix3m.jetzt) + '): Die Anleger fürchten die nächsten Wochen mehr als die fernere Zukunft, ein Zeichen akuter Nervosität.'
+        : ' Der VIX liegt unter seinem Gegenstück für 3 Monate (' + f1.format(r.vix3m.jetzt) + '), wie in ruhigen Zeiten üblich.'));
+      el.replaceChildren(...teile);
     });
-    // Ein Chart, zwei Achsen: links VIX, rechts MOVE, jeweils mit eigenen Schwellen
+    dash.draw('stressreiter', (el) => {
+      if (!teil('stress')) { el.replaceChildren(); return; }
+      el.replaceChildren(...[1, 5, 10, 20].map((j) => {
+        const b = MU.neu('button', null, j + ' J'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(st.jahre === j));
+        b.addEventListener('click', () => { st.jahre = j; dash.neuZeichnen(); });
+        return b;
+      }));
+    });
+    dash.draw('stressknoepfe', (el) => {
+      const t = teil('stress'); if (!t || !t.reihen) { el.replaceChildren(); return; }
+      el.replaceChildren(...t.reihen.map((z) => {
+        const b = MU.neu('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(st.sichtbar.has(z.key)));
+        const p = MU.neu('i'); p.style.background = SFARBE[z.key]; b.append(p, document.createTextNode(z.name));
+        b.addEventListener('click', () => { st.sichtbar.has(z.key) ? st.sichtbar.delete(z.key) : st.sichtbar.add(z.key); dash.neuZeichnen(); });
+        return b;
+      }));
+    });
     dash.draw('stresschart', (el) => {
       const t = bereit(el, 'stress'); if (!t) return;
-      const NS = 'http://www.w3.org/2000/svg';
-      const A = {name: 'VIX (Aktien, linke Achse)', farbe: '#f0605d', punkte: t.vix_reihe, grenzen: [20, 30]};
-      const B = {name: 'MOVE (Anleihen, rechte Achse)', farbe: '#56b6c2', punkte: t.move_reihe, grenzen: [100, 120]};
-      const breite = Math.max(300, el.clientWidth || 700), hoehe = breite < 560 ? 240 : 300, rand = {o: 12, r: 40, u: 24, l: 34};
-      const zeit = (s) => new Date(s + 'T00:00:00Z');
-      const x = d3.scaleUtc(d3.extent([...A.punkte, ...B.punkte], (p) => zeit(p[0])), [rand.l, breite - rand.r]);
-      const ya = d3.scaleLinear([0, d3.max(A.punkte, (p) => p[1])], [hoehe - rand.u, rand.o]).nice(5);
-      const yb = d3.scaleLinear([0, d3.max(B.punkte, (p) => p[1])], [hoehe - rand.u, rand.o]).nice(5);
-      const svg = document.createElementNS(NS, 'svg');
-      svg.setAttribute('viewBox', `0 0 ${breite} ${hoehe}`); svg.setAttribute('width', '100%'); svg.setAttribute('role', 'img');
-      svg.setAttribute('aria-label', 'VIX und MOVE über 20 Jahre');
-      const g = d3.select(svg);
-      ya.ticks(5).forEach((v) => {
-        g.append('line').attr('x1', rand.l).attr('x2', breite - rand.r).attr('y1', ya(v)).attr('y2', ya(v)).attr('stroke', 'var(--color-border-line)');
-        g.append('text').attr('x', rand.l - 6).attr('y', ya(v) + 4).attr('text-anchor', 'end').attr('fill', A.farbe).attr('font-size', 11).text(v);
-      });
-      yb.ticks(5).forEach((v) => g.append('text').attr('x', breite - rand.r + 6).attr('y', yb(v) + 4).attr('fill', B.farbe).attr('font-size', 11).text(v));
-      const [a0, a1] = x.domain(), schritt = breite < 560 ? 5 : 2;
-      for (let j = a0.getUTCFullYear() + 1; j <= a1.getUTCFullYear(); j++) {
-        if (j % schritt === 0) g.append('text').attr('x', x(new Date(Date.UTC(j, 0, 1)))).attr('y', hoehe - 6).attr('text-anchor', 'middle').attr('fill', 'var(--color-fg-muted)').attr('font-size', 11).text(j);
-      }
-      const aus = el._versteckt || (el._versteckt = new Set());
-      [[A, ya], [B, yb]].filter(([s]) => !aus.has(s.name)).forEach(([s, y]) => {
-        s.grenzen.forEach((w) => g.append('line').attr('x1', rand.l).attr('x2', breite - rand.r).attr('y1', y(w)).attr('y2', y(w)).attr('stroke', s.farbe).attr('stroke-opacity', 0.45).attr('stroke-dasharray', '2 4'));
-        g.append('path').attr('d', d3.line().x((p) => x(zeit(p[0]))).y((p) => y(p[1]))(s.punkte)).attr('fill', 'none').attr('stroke', s.farbe).attr('stroke-width', 1.6).attr('stroke-linejoin', 'round');
-      });
-      const regel = g.append('line').attr('y1', rand.o).attr('y2', hoehe - rand.u).attr('stroke', 'var(--color-fg-muted)').attr('visibility', 'hidden');
-      const tipp = MU.neu('div', 'mu-tipp'); tipp.hidden = true;
-      const such = d3.bisector((p) => zeit(p[0])).center;
-      const zeige = (ev) => {
-        const r = svg.getBoundingClientRect(), tz = x.invert((ev.clientX - r.left) / r.width * breite);
-        const pa = A.punkte[such(A.punkte, tz)], pb = B.punkte[such(B.punkte, tz)];
-        if (!pa) return;
-        regel.attr('x1', x(zeit(pa[0]))).attr('x2', x(zeit(pa[0]))).attr('visibility', 'visible');
-        const zeile = (s, p) => { const z = MU.neu('div'), n = MU.neu('span'), i = MU.neu('i'); i.style.background = s.farbe; n.append(i, document.createTextNode(s.name.split(' (')[0])); z.append(n, MU.neu('b', null, p ? f1.format(p[1]) : '—')); return z; };
-        tipp.replaceChildren(MU.neu('span', null, 'Woche bis ' + MU.datum(pa[0])), zeile(A, pa), zeile(B, pb));
-        tipp.hidden = false;
-        const k = el.getBoundingClientRect(), links = r.left - k.left + x(zeit(pa[0])) / breite * r.width;
-        tipp.style.left = Math.max(4, Math.min(k.width - tipp.offsetWidth - 4, links + 12 + tipp.offsetWidth > k.width ? links - tipp.offsetWidth - 12 : links + 12)) + 'px';
-        tipp.style.top = (r.top - k.top + 8) + 'px';
-      };
-      svg.addEventListener('pointermove', zeige); svg.addEventListener('pointerdown', zeige);
-      svg.addEventListener('pointerleave', () => { tipp.hidden = true; regel.attr('visibility', 'hidden'); });
-      const legende = MU.neu('div', 'mu-legende');
-      [[A, t.vix, 'gestrichelt: 20 und 30'], [B, t.move, 'gestrichelt: 100 und 120']].forEach(([s, w, z]) => {
-        const sp = MU.neu('span', 'mu-umschalter' + (aus.has(s.name) ? ' mu-aus' : '')), i = MU.neu('i'); i.style.background = s.farbe; i.style.height = '3px';
-        sp.append(i, document.createTextNode(s.name + ' '), MU.neu('b', null, f1.format(w)), MU.neu('small', null, ' · ' + z));
-        sp.tabIndex = 0; sp.setAttribute('role', 'button'); sp.setAttribute('aria-pressed', String(!aus.has(s.name)));
-        const umschalten = () => { aus.has(s.name) ? aus.delete(s.name) : aus.add(s.name); dash.neuZeichnen(); };
-        sp.addEventListener('click', umschalten);
-        sp.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); umschalten(); } });
-        legende.append(sp);
-      });
-      el.replaceChildren(legende, svg, tipp);
+      if (!t.reihen) { el.replaceChildren(MU.neu('div', 'mu-fehler', 'Noch keine Daten')); return; }
+      const ab = new Date(); ab.setUTCFullYear(ab.getUTCFullYear() - st.jahre); const abIso = ab.toISOString().slice(0, 10);
+      const reihen = t.reihen.filter((z) => st.sichtbar.has(z.key)).map((z) => ({name: z.name, farbe: SFARBE[z.key], punkte: z.reihe.filter(([d]) => d >= abIso)}));
+      if (!reihen.length) { el.replaceChildren(MU.neu('div', 'mu-fehler', 'Keine Reihe eingeblendet; oben eine anklicken.')); return; }
+      el._versteckt = new Set();
+      MU.linien(el, reihen, {fmt: (v) => v == null ? '—' : f1.format(v), achse: (v) => g0.format(v), datum: MU.datum, linien: [20, 30], links: 36});
+      el.querySelectorAll('.mu-umschalter').forEach((sp) => { sp.classList.remove('mu-umschalter'); sp.removeAttribute('role'); sp.removeAttribute('tabindex'); sp.removeAttribute('title'); sp.replaceWith(sp.cloneNode(true)); });
     });
 
     // Aktienindizes: ein Diagramm über 1, 5 oder 10 Jahre, Indizes per Knopf oder Tabellenzeile ein- und ausblenden
@@ -2192,7 +2199,8 @@
     });
     dash.draw('indextab', (tbody) => {
       const zeilen = indexZeilen(); if (!zeilen) { bereit(tbody, 'indizes', true); return; }
-      tbody.replaceChildren(...zeilen.map((z) => {
+      sortierbar(tbody, sortIdx);
+      tbody.replaceChildren(...sortiere(zeilen, sortIdx).map((z) => {
         const an = ix.sichtbar.has(z.key), tr = MU.neu('tr', an ? null : 'mu-aus');
         tr.tabIndex = 0; tr.setAttribute('role', 'button'); tr.setAttribute('aria-pressed', String(an)); tr.title = an ? 'Im Diagramm ausblenden' : 'Im Diagramm einblenden';
         const name = MU.neu('td'); const p = MU.neu('i'); p.style.background = IFARBE[z.key]; name.append(p, document.createTextNode(z.name));
@@ -2205,7 +2213,6 @@
     });
 
     // Bewertung: KGV, Gewinnrendite, Anleiherendite, Risikoprämie, Dividende
-    const g0 = new Intl.NumberFormat('de-CH', {maximumFractionDigits: 0}), f0i = g0;
     const monat = new Intl.DateTimeFormat('de-CH', {month: 'long', year: 'numeric', timeZone: 'UTC'});
     const ANLEIHE = {welt: 'US-10J', usa: 'US-10J', nasdaq: 'US-10J', eurozone: 'DE-10J', japan: 'JP-10J', kanada: 'CA-10J',
       grossbritannien: 'GB-10J', china: 'CN-10J', schweiz: 'CH-10J', australien: 'AU-10J'};
@@ -2215,9 +2222,13 @@
       const rendite = (key) => { const r = z.status === 'ok' ? z.data.find((x) => x.key === ANLEIHE[key]) : null; return r ? r.rendite : null; };
       const nur = MU.seite && MU.seite.filter && MU.seite.filter.bewertung;
       const bt = teil('buffett'), buffett = Object.fromEntries(((bt && bt.zeilen) || []).map((z) => [z.key, z]));
-      tbody.replaceChildren(...t.zeilen.filter((r) => !nur || nur.includes(r.key)).map((r) => {
+      const zeilen = t.zeilen.filter((r) => !nur || nur.includes(r.key)).map((r) => {
         const gewinn = r.kgv ? 100 / r.kgv : null, anl = rendite(r.key);
-        const praemie = gewinn != null && anl != null ? gewinn - anl : null;
+        return {...r, gewinn, anl, praemie: gewinn != null && anl != null ? gewinn - anl : null, buffett: buffett[r.key] ? buffett[r.key].wert : null};
+      });
+      sortierbar(tbody, sortBew);
+      tbody.replaceChildren(...sortiere(zeilen, sortBew).map((r) => {
+        const gewinn = r.gewinn, anl = r.anl, praemie = r.praemie;
         const tr = MU.neu('tr');
         const name = MU.neu('td', null, r.name); name.title = 'Gemessen am ETF ' + r.symbol;
         const anlZelle = MU.neu('td', null, anl == null ? '—' : MU.rendite(anl)); if (anl != null) anlZelle.title = ANLEIHE[r.key].replace('-10J', '') + ' 10 Jahre';

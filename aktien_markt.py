@@ -249,15 +249,27 @@ def _wochenreihe20(hole, symbol):
     return reihe, letzt
 
 
+STRESS = [  # key, Name, Yahoo-Symbol: erwartete Schwankung laut Optionsmarkt, in Prozent pro Jahr
+    ("vix", "VIX (S&P 500)", "^VIX"), ("vix3m", "VIX über 3 Monate", "^VIX3M"), ("vxn", "Nasdaq 100 (VXN)", "^VXN"),
+    ("vxd", "Dow Jones (VXD)", "^VXD"), ("indien", "Indien (India VIX)", "^INDIAVIX"),
+    ("oel", "Rohöl (OVX)", "^OVX"), ("gold", "Gold (GVZ)", "^GVZ"),
+]
+
+
 def stress(hole):
-    vix, vix_jetzt = _wochenreihe20(hole, "^VIX")
-    move, move_jetzt = _wochenreihe20(hole, "^MOVE")
-    werte = lambda r: [w for _, w in r]
+    def eins(e):
+        key, name, sym = e
+        try:
+            reihe, jetzt = _wochenreihe20(hole, sym)
+        except Exception:  # noqa: BLE001
+            return None
+        return {"key": key, "name": name, "symbol": sym, "jetzt": round(jetzt or reihe[-1][1], 2), "reihe": reihe} if reihe else None
+    with ThreadPoolExecutor(4) as ex:
+        reihen = [r for r in ex.map(eins, STRESS) if r]
+    vix = next(r for r in reihen if r["key"] == "vix")["reihe"]
+    werte = [w for _, w in vix]
     return {"teil": "stress", "stand": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
-            "vix": vix_jetzt or vix[-1][1], "move": move_jetzt or move[-1][1],
-            "vix_mittel": round(sum(werte(vix)) / len(vix), 1), "move_mittel": round(sum(werte(move)) / len(move), 1),
-            "vix_hoch": max(vix, key=lambda x: x[1]), "move_hoch": max(move, key=lambda x: x[1]),
-            "vix_reihe": vix, "move_reihe": move}
+            "vix_mittel": round(sum(werte) / len(werte), 1), "vix_hoch": max(vix, key=lambda x: x[1]), "reihen": reihen}
 
 
 def bewertung(hole, crumb, daten):
