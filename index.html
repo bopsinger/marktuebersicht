@@ -242,9 +242,12 @@
   .mu-regiontab, .mu-sektortab { min-width: 40rem; font-size: var(--cds-font-size-body); }
   .mu-spalteninfo { display: inline-grid; width: .95rem; height: .95rem; font-size: .6rem; vertical-align: 1px; margin-left: 2px; }
   .mu-hinweis { position: fixed; z-index: 20; width: min(22rem, calc(100vw - 16px)); background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-sm) var(--cds-pad-md); color: var(--color-fg); font-size: var(--cds-font-size-caption); font-weight: 400; line-height: 1.5; text-align: left; white-space: normal; pointer-events: none; }
-  .mu-indextab { min-width: 40rem; }
+  .mu-indextab { min-width: 40rem; font-size: var(--cds-font-size-body); }
+  .mu-indextab td { padding-block: 7px; }
+  .mu-indextab td:first-child { font-weight: var(--cds-font-weight-medium); }
+  #indizes .mu-laender button, #indizes .mu-reiter button, #indizes .mu-legende { font-size: var(--cds-font-size-body); }
   .mu-indextab tbody tr { cursor: pointer; }
-  @media (max-width: 560px) { .mu-indextab { min-width: 34rem; } .mu-indextab th:nth-child(2), .mu-indextab td:nth-child(2) { display: none; } }
+  @media (max-width: 560px) { #indizes .mu-laender button, #indizes .mu-reiter button, #indizes .mu-legende { font-size: var(--cds-font-size-caption); } .mu-indextab { min-width: 36rem; } .mu-indextab th:nth-child(2), .mu-indextab td:nth-child(2) { display: none; } }
   .mu-indextab tbody tr:hover td { background: var(--color-bg); }
   .mu-indextab td:first-child i { width: .6rem; height: .6rem; border-radius: 50%; display: inline-block; margin-right: 8px; }
   .mu-indextab tr.mu-aus td:first-child i { background: transparent !important; outline: 1px solid var(--color-fg-muted); }
