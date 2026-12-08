@@ -5,6 +5,7 @@ und Yahoo Finance (Kurse, Sektorgewichte des iShares MSCI ACWI, KGV). Renditen a
 Schlusskursen (Gesamtrendite). Liefert eine Liste eigenständiger Teile ({"teil": ...}).
 Die Yahoo-Netzfunktionen kommen aus abruf.py (hole, yahoo_crumb), damit Cookies und Wiederholungen gleich bleiben.
 """
+import csv
 import datetime as dt
 import io
 import re
@@ -15,7 +16,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 
-TEILE = ("maerkte", "sektorgewichte", "sektoren", "breite", "stress", "bewertung")
+TEILE = ("maerkte", "sektorgewichte", "sektoren", "breite", "stress", "bewertung", "buffett")
 SSGA = "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spgm.xlsx"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 
@@ -277,6 +278,82 @@ def bewertung(hole, crumb, daten):
     return {"teil": "bewertung", "zeilen": zeilen}
 
 
+# Buffett-Indikator: Börsenwert aller kotierten inländischen Firmen geteilt durch die Wirtschaftsleistung (BIP).
+# Grundlage Weltbank (CM.MKT.LCAP.GD.ZS, Jahresende, CC BY 4.0) bzw. EZB für die Eurozone (monatlich),
+# fortgeschrieben mit der Kursänderung eines breiten Index seit dem Stichtag (BIP bleibt auf dem Stand des Stichtags).
+BUFFETT = [  # key, Weltbank-Land, Index zum Fortschreiben, Name des Index
+    ("welt", "WLD", "ACWI", "MSCI ACWI (ETF, in USD)"), ("usa", "USA", "^W5000", "Wilshire 5000"),
+    ("japan", "JPN", "^N225", "Nikkei 225"), ("kanada", "CAN", "^GSPTSE", "S&P/TSX"),
+    ("china", "CHN", "000001.SS", "Shanghai Composite"), ("schweiz", "CHE", "^SSHI", "SPI"),
+    ("indien", "IND", "^NSEI", "Nifty 50"), ("suedkorea", "KOR", "^KS11", "KOSPI"), ("australien", "AUS", "^AXJO", "S&P/ASX 200"),
+]
+# Weltbank-Werte, die anderen Quellen klar widersprechen: Indien 2025 mit 267 % etwa doppelt so hoch wie
+# CEIC/GuruFocus (rund 120 bis 135 %), vermutlich NSE und BSE doppelt gezählt. Dort gilt das Jahr davor.
+BUFFETT_HOECHSTJAHR = {"IND": 2024}
+EZB = "https://data-api.ecb.europa.eu/service/data/"
+
+
+def _kurse(hole, symbol):
+    """Schlusskurse ohne Dividendenbereinigung der letzten drei Jahre als [(date, wert)], dazu der laufende Kurs."""
+    j = hole(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?range=3y&interval=1d")["chart"]["result"][0]
+    tz = dt.timezone(dt.timedelta(seconds=j["meta"].get("gmtoffset", 0)))
+    reihe = [(dt.datetime.fromtimestamp(t, tz).date(), float(w)) for t, w in zip(j.get("timestamp") or [], j["indicators"]["quote"][0].get("close") or []) if w is not None]
+    return reihe, j["meta"].get("regularMarketPrice") or reihe[-1][1]
+
+
+def _fortschreiben(hole, symbol, stichtag):
+    reihe, jetzt = _kurse(hole, symbol)
+    vorher = [w for d, w in reihe if d <= stichtag]
+    if not vorher or stichtag < reihe[0][0]:
+        raise RuntimeError(f"{symbol}: kein Kurs zum {stichtag}")
+    return jetzt / vorher[-1]
+
+
+def _ezb(hole, schluessel, n):
+    text = hole(f"{EZB}{schluessel}?format=csvdata&lastNObservations={n}", text=True)
+    zeilen = [z for z in csv.DictReader(io.StringIO(text)) if z.get("OBS_VALUE")]
+    return [(z["TIME_PERIOD"], float(z["OBS_VALUE"])) for z in zeilen]
+
+
+def buffett(hole):
+    laender = ";".join(sorted({l for _, l, _, _ in BUFFETT}))
+    j = hole(f"https://api.worldbank.org/v2/country/{laender}/indicator/CM.MKT.LCAP.GD.ZS?format=json&mrv=5&per_page=200")
+    wb = {}
+    for r in j[1] or []:
+        jahr, land = int(r["date"]), r["countryiso3code"]
+        if r["value"] is None or jahr > BUFFETT_HOECHSTJAHR.get(land, 9999):
+            continue
+        if land not in wb or jahr > wb[land][0]:
+            wb[land] = (jahr, r["value"])
+    zeilen = []
+    for key, land, sym, index in BUFFETT:
+        if land not in wb:
+            continue
+        jahr, basis = wb[land]
+        try:
+            f = _fortschreiben(hole, sym, dt.date(jahr, 12, 31))
+        except Exception:  # noqa: BLE001
+            continue
+        zeilen.append({"key": key, "wert": round(basis * f, 1), "basis": round(basis, 1), "stichtag": f"{jahr}-12-31",
+                       "quelle": "Weltbank", "index": index})
+    # Eurozone: Marktwert der börsenkotierten Aktien von Emittenten im Euroraum (EZB, monatlich) durch das BIP der letzten vier Quartale
+    try:
+        aktien = _ezb(hole, "CSEC/M.N.U2.W0.S1.S1.N.L.LE.F511._Z._Z.EUR._T.M.V.N._T", 1)[-1]
+        bip = _ezb(hole, "MNA/Q.Y.I9.W2.S1.S1.B.B1GQ._Z._Z._Z.EUR.V.N", 4)
+        if len(bip) == 4:
+            jahr, monat = map(int, aktien[0].split("-"))
+            ende = dt.date(jahr + monat // 12, monat % 12 + 1, 1) - dt.timedelta(days=1)
+            basis = aktien[1] / sum(w for _, w in bip) * 100
+            f = _fortschreiben(hole, "^STOXX50E", ende)
+            zeilen.append({"key": "eurozone", "wert": round(basis * f, 1), "basis": round(basis, 1), "stichtag": ende.isoformat(),
+                           "quelle": "EZB", "index": "Euro Stoxx 50", "bip_bis": bip[-1][0]})
+    except Exception:  # noqa: BLE001
+        pass
+    if len(zeilen) < 5:
+        raise RuntimeError(f"Buffett-Indikator: nur {len(zeilen)} Märkte")
+    return {"teil": "buffett", "zeilen": zeilen}
+
+
 def aktienmarkt(hole, crumb_fn, sicher):
     symbole = sorted({e for _, _, _, e, _ in MAERKTE} | {"ACWI"} | {e for _, e in SEKTORNAMEN.values()}
                      | {s for l in SEKTOREN.values() for _, s in l} | {x for _, _, a, b, _ in BREITE for x in (a, b)}
@@ -295,6 +372,7 @@ def aktienmarkt(hole, crumb_fn, sicher):
     teile.append(sicher(lambda _: sektorgewichte(hole, crumb, daten), "Aktienseite sektorgewichte"))
     teile.append(sicher(lambda _: stress(hole), "Aktienseite stress"))
     teile.append(sicher(lambda _: bewertung(hole, crumb, daten), "Aktienseite bewertung"))
+    teile.append(sicher(lambda _: buffett(hole), "Aktienseite buffett"))
     return [t for t in teile if t]
 
 

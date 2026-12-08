@@ -240,7 +240,9 @@
   .mu-platzhalter { background: var(--color-panel); border: 1px dashed var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); color: var(--color-fg-muted); font-size: var(--cds-font-size-body); }
   /* Aktienseite */
   .mu-regiontab, .mu-sektortab { min-width: 40rem; font-size: var(--cds-font-size-body); }
-  .mu-bewertab { min-width: 36rem; font-size: var(--cds-font-size-body); }
+  .mu-spalteninfo { display: inline-grid; width: .95rem; height: .95rem; font-size: .6rem; vertical-align: 1px; margin-left: 2px; }
+  .mu-hinweis { position: fixed; z-index: 20; width: min(22rem, calc(100vw - 16px)); background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-sm) var(--cds-pad-md); color: var(--color-fg); font-size: var(--cds-font-size-caption); font-weight: 400; line-height: 1.5; text-align: left; white-space: normal; pointer-events: none; }
+  .mu-bewertab { min-width: 46rem; font-size: var(--cds-font-size-body); }
   .mu-regiontab td, .mu-sektortab td, .mu-bewertab td { padding-block: 7px; }
   .mu-regiontab td:first-child, .mu-sektortab td:first-child, .mu-bewertab td:first-child { font-weight: var(--cds-font-weight-medium); }
   .mu-regiontab tr.mu-klickbar:hover td, .mu-regiontab tr.mu-klickbar:focus-visible td { background: rgba(255, 255, 255, .04); }
@@ -390,10 +392,10 @@
   <section class="mu-abschnitt" id="bewertung" data-unterseite>
     <div class="mu-h2">
       <h2>Bewertung</h2>
-      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Bewertung">i<span class="mu-info-text" role="tooltip">KGV: Kurs-Gewinn-Verhältnis der letzten zwölf Monate laut Yahoo Finance, gemessen am jeweiligen ETF; andere Anbieter rechnen teils mit bereinigten oder erwarteten Gewinnen und kommen auf andere Werte. Gewinnrendite: Kehrwert des KGV, also der Gewinn je 100 Dollar Kurs. Risikoprämie: Gewinnrendite minus Rendite der 10-jährigen Staatsanleihe im selben Währungsraum (USA und Welt: US-Treasury, Eurozone: Bundesanleihe, sonst die Staatsanleihe des Landes; für Taiwan, Indien und Südkorea fehlt eine frei abrufbare Rendite). Je kleiner die Prämie, desto weniger Mehrertrag bieten Aktien gegenüber sicheren Anleihen. Dividendenrendite: Ausschüttungen des ETF der letzten zwölf Monate geteilt durch den Kurs, selbst berechnet. Nur aktuelle Werte; einen frei abrufbaren Verlauf gibt es nicht.</span></span>
+      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Bewertung">i<span class="mu-info-text" role="tooltip">Wie teuer die Aktienmärkte im Moment sind, aus mehreren Blickwinkeln. Jede Spaltenüberschrift hat ein eigenes i mit einer kurzen Erklärung. Links drei Bewertungsmasse (KGV, Dividendenrendite, Buffett-Indikator), rechts der Vergleich mit einer sicheren Staatsanleihe: Lohnt sich das Risiko von Aktien gegenüber dem festen Zins? KGV und Dividende sind an Länder-ETF gemessen (Name beim Darüberfahren über den Markt). Nur aktuelle Werte; einen frei abrufbaren Verlauf gibt es nicht.</span></span>
       <span class="mu-schieben" aria-label="Abschnitt verschieben"><button type="button" data-schritt="-1" aria-label="Nach oben">▲</button><button type="button" data-schritt="1" aria-label="Nach unten">▼</button></span>
     </div>
-    <div class="mu-zinsen mu-rollen"><table class="mu-tab mu-bewertab"><thead><tr><th>Markt</th><th>KGV</th><th>Gewinnrendite</th><th>10J Staatsanleihe</th><th>Risikoprämie</th><th>Dividendenrendite</th></tr></thead><tbody data-draw="bewertung" data-source="aktienmarkt zinsen"></tbody></table></div>
+    <div class="mu-zinsen mu-rollen"><table class="mu-tab mu-bewertab"><thead><tr><th>Markt</th><th>KGV <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu KGV" data-hinweis="Kurs-Gewinn-Verhältnis: wie viele Jahresgewinne der heutige Kurs kostet. Ein KGV von 20 heisst, für 1 Dollar Gewinn zahlt man 20 Dollar. Je höher, desto teurer. Gewinne der letzten zwölf Monate laut Yahoo Finance, gemessen am Länder-ETF; andere Anbieter rechnen teils mit erwarteten Gewinnen und kommen auf andere Werte.">i</span></th><th>Dividendenrendite <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Dividendenrendite" data-hinweis="Was die Firmen in den letzten zwölf Monaten bar an die Aktionäre ausgeschüttet haben, geteilt durch den Kurs. Selbst berechnet aus den Ausschüttungen des Länder-ETF. Für Indien fehlen die Angaben.">i</span></th><th>Buffett-Indikator <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Buffett-Indikator" data-hinweis="Börsenwert aller kotierten Firmen eines Landes geteilt durch seine jährliche Wirtschaftsleistung (BIP). Warren Buffett nannte ihn 2001 das wohl beste Einzelmass dafür, wie hoch ein Markt bewertet ist. Über 100 % heisst: Die Börse ist mehr wert als ein ganzes Jahr Wirtschaftsleistung. Zwischen Ländern nur bedingt vergleichbar: Die Schweiz oder die USA haben viele Weltkonzerne, die ihr Geld grösstenteils im Ausland verdienen; anderswo sind viele Firmen gar nicht an der Börse. Aussagekräftiger ist der Vergleich mit früheren Werten desselben Landes. Grundlage: Weltbank (Stand Jahresende) und EZB für die Eurozone (monatlich), seither mit der Kursänderung eines breiten Index fortgeschrieben (Stichtag und Index beim Darüberfahren über den Wert). Das Wachstum des BIP seit dem Stichtag ist nicht berücksichtigt, der Wert deshalb eher etwas zu hoch. Für Grossbritannien und Taiwan gibt es keinen frei abrufbaren Wert, für den Nasdaq 100 keinen eigenen (er gehört zum US-Markt). Indien beruht auf Ende 2024: Die Weltbank nennt für 2025 267 %, etwa doppelt so viel wie andere Quellen (CEIC, GuruFocus: rund 120 bis 135 %).">i</span></th><th>Gewinnrendite <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Gewinnrendite" data-hinweis="Das KGV umgedreht und in Prozent ausgedrückt: 100 geteilt durch das KGV. Sie zeigt, wie viel Gewinn die Firmen je 100 Dollar Börsenwert im Jahr erzielen; ein KGV von 20 ergibt 5 %. So lässt sich eine Aktie wie ein Zins lesen und direkt mit einer Anleihe vergleichen. Nur ein Teil des Gewinns wird ausgeschüttet (Dividende), der Rest bleibt in der Firma.">i</span></th><th>10J Staatsanleihe <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu 10J Staatsanleihe" data-hinweis="Der Zins, den der Staat für zehn Jahre bezahlt. Er gilt als fast sicher und ist deshalb der Massstab, an dem sich Aktien messen lassen müssen. Jeweils im selben Währungsraum: USA und Welt mit US-Staatsanleihe, Eurozone mit deutscher Bundesanleihe, sonst die des Landes. Für Taiwan, Indien und Südkorea fehlt eine frei abrufbare Rendite.">i</span></th><th>Risikoprämie <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Risikoprämie" data-hinweis="Gewinnrendite minus Zins der Staatsanleihe, in Prozentpunkten (Pp): der Mehrertrag, den Aktien gegenüber der sicheren Anleihe bieten, als Lohn für ihr höheres Risiko. Je kleiner die Prämie, desto teurer sind Aktien im Vergleich; ist sie negativ, bringt die Anleihe mehr als die Gewinne der Firmen. Grün ab 1,5 Pp, rot unter null.">i</span></th></tr></thead><tbody data-draw="bewertung" data-source="aktienmarkt zinsen"></tbody></table></div>
   </section>
 
   <section class="mu-abschnitt" id="indizes">
@@ -704,11 +706,32 @@
 
   <div class="mu-h2 mu-quellen">
     <span>Datenquellen</span>
-    <span class="mu-info" tabindex="0" role="button" aria-label="Datenquellen">i<span class="mu-info-text" role="tooltip">Yahoo Finance (Kurse, Wechselkurse), CNBC und Investing.com (Nachrichten), CoinMarketCap (Krypto gesamt), US-Finanzministerium, Bundesbank, Bank of England, japanisches Finanzministerium, Bank of Canada, Reserve Bank of Australia, Schweizerische Nationalbank und CFETS (Renditen), SIFMA, Savills, World Gold Council und CPM Group (Marktwerte der Anlageklassen), Internationaler Währungsfonds (Makro), Federal Reserve und US-Finanzministerium (Länderübersicht USA), S&amp;P GSCI (Rohstoffgewichte). An Werktagen von 7 bis 23 Uhr (Winterzeit) werden Kurse und Renditen stündlich aktualisiert, Nachrichten alle 10 Minuten.</span></span>
+    <span class="mu-info" tabindex="0" role="button" aria-label="Datenquellen">i<span class="mu-info-text" role="tooltip">Yahoo Finance (Kurse, Wechselkurse), CNBC und Investing.com (Nachrichten), CoinMarketCap (Krypto gesamt), US-Finanzministerium, Bundesbank, Bank of England, japanisches Finanzministerium, Bank of Canada, Reserve Bank of Australia, Schweizerische Nationalbank und CFETS (Renditen), SIFMA, Savills, World Gold Council und CPM Group (Marktwerte der Anlageklassen), Internationaler Währungsfonds (Makro), Weltbank und EZB (Buffett-Indikator), Federal Reserve und US-Finanzministerium (Länderübersicht USA), S&amp;P GSCI (Rohstoffgewichte). An Werktagen von 7 bis 23 Uhr (Winterzeit) werden Kurse und Renditen stündlich aktualisiert, Nachrichten alle 10 Minuten.</span></span>
   </div>
 </div>
 
 <script>
+  // Kurze Erklärungen in Tabellenköpfen (data-hinweis): schwebend über der Seite, damit rollbare Tabellen sie nicht abschneiden.
+  (() => {
+    const box = document.createElement('div'); box.className = 'mu-hinweis'; box.setAttribute('role', 'tooltip'); box.hidden = true;
+    (document.querySelector('.mu') || document.body).append(box);
+    let aktiv = null;
+    const zeige = (el) => {
+      aktiv = el; box.textContent = el.dataset.hinweis; box.hidden = false;
+      const r = el.getBoundingClientRect(), b = box.getBoundingClientRect();
+      const links = Math.min(Math.max(8, r.left + r.width / 2 - b.width / 2), window.innerWidth - b.width - 8);
+      const oben = r.bottom + 6 + b.height > window.innerHeight && r.top - 6 - b.height > 0 ? r.top - 6 - b.height : r.bottom + 6;
+      box.style.left = links + 'px'; box.style.top = oben + 'px';
+    };
+    const weg = () => { aktiv = null; box.hidden = true; };
+    const ziel = (e) => e.target.closest && e.target.closest('[data-hinweis]');
+    document.addEventListener('mouseover', (e) => { const el = ziel(e); if (el && el !== aktiv) zeige(el); });
+    document.addEventListener('mouseout', (e) => { const el = ziel(e); if (el && el === aktiv && !el.contains(e.relatedTarget) && document.activeElement !== el) weg(); });
+    document.addEventListener('focusin', (e) => { const el = ziel(e); if (el) zeige(el); });
+    document.addEventListener('focusout', (e) => { if (ziel(e)) weg(); });
+    window.addEventListener('scroll', () => { if (aktiv) weg(); }, {passive: true, capture: true});
+  })();
+
   // Gemeinsame Formatierung für alle Zeichnungen.
   const zahl = (stellen) => new Intl.NumberFormat('de-CH', {minimumFractionDigits: stellen, maximumFractionDigits: stellen});
   const f0 = zahl(0), f1 = zahl(1), f2 = zahl(2), f3 = zahl(3);
@@ -2113,6 +2136,8 @@
     });
 
     // Bewertung: KGV, Gewinnrendite, Anleiherendite, Risikoprämie, Dividende
+    const g0 = new Intl.NumberFormat('de-CH', {maximumFractionDigits: 0});
+    const monat = new Intl.DateTimeFormat('de-CH', {month: 'long', year: 'numeric', timeZone: 'UTC'});
     const ANLEIHE = {welt: 'US-10J', usa: 'US-10J', nasdaq: 'US-10J', eurozone: 'DE-10J', japan: 'JP-10J', kanada: 'CA-10J',
       grossbritannien: 'GB-10J', china: 'CN-10J', schweiz: 'CH-10J', australien: 'AU-10J'};
     dash.draw('bewertung', (tbody) => {
@@ -2120,6 +2145,7 @@
       const z = dash.data('zinsen');
       const rendite = (key) => { const r = z.status === 'ok' ? z.data.find((x) => x.key === ANLEIHE[key]) : null; return r ? r.rendite : null; };
       const nur = MU.seite && MU.seite.filter && MU.seite.filter.bewertung;
+      const bt = teil('buffett'), buffett = Object.fromEntries(((bt && bt.zeilen) || []).map((z) => [z.key, z]));
       tbody.replaceChildren(...t.zeilen.filter((r) => !nur || nur.includes(r.key)).map((r) => {
         const gewinn = r.kgv ? 100 / r.kgv : null, anl = rendite(r.key);
         const praemie = gewinn != null && anl != null ? gewinn - anl : null;
@@ -2127,8 +2153,11 @@
         const name = MU.neu('td', null, r.name); name.title = 'Gemessen am ETF ' + r.symbol;
         const anlZelle = MU.neu('td', null, anl == null ? '—' : MU.rendite(anl)); if (anl != null) anlZelle.title = ANLEIHE[r.key].replace('-10J', '') + ' 10 Jahre';
         const pr = MU.neu('td', praemie == null ? 'mu-null' : praemie < 0 ? 'mu-minus' : praemie < 1.5 ? '' : 'mu-plus', praemie == null ? '—' : (praemie > 0 ? '+' : praemie < 0 ? '−' : '') + f2.format(Math.abs(praemie)) + ' Pp');
-        tr.append(name, MU.neu('td', null, r.kgv == null ? '—' : f1.format(r.kgv)), MU.neu('td', null, gewinn == null ? '—' : MU.rendite(gewinn)),
-          anlZelle, pr, MU.neu('td', null, r.dividende == null ? '—' : MU.rendite(r.dividende)));
+        const b = buffett[r.key];
+        const bz = MU.neu('td', null, b ? g0.format(b.wert) + ' %' : '—');
+        if (b) bz.title = (b.quelle === 'EZB' ? 'EZB, Ende ' + monat.format(new Date(b.stichtag + 'T00:00:00Z')) : 'Weltbank, Ende ' + b.stichtag.slice(0, 4)) + ': ' + f1.format(b.basis) + ' %, seither fortgeschrieben mit ' + b.index;
+        tr.append(name, MU.neu('td', null, r.kgv == null ? '—' : f1.format(r.kgv)), MU.neu('td', null, r.dividende == null ? '—' : MU.rendite(r.dividende)),
+          bz, MU.neu('td', null, gewinn == null ? '—' : MU.rendite(gewinn)), anlZelle, pr);
         return tr;
       }));
     });

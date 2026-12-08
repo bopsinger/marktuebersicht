@@ -19,10 +19,10 @@ Status:
 | US-Notenbank (Fed): Z.1, H.6 | Länderübersicht USA | offen (zu bestätigen) | Werke der US-Regierung gelten in der Regel als gemeinfrei | – |
 | US-Finanzministerium | US-Renditen, Staatsschuld, Zinsausgaben | offen (zu bestätigen) | wie Fed | – |
 | USGS, USDA | Produktionsmengen Rohstoffe | offen (zu bestätigen) | wie Fed | – |
-| Weltbank | Makro (teilweise), Börsenwert je Land | offen | CC BY 4.0, Quellenangabe in vorgegebener Form, kein Eindruck einer Billigung | – |
+| Weltbank | Makro (teilweise), Börsenwert je Land, Buffett-Indikator (Börsenwert in % des BIP) | offen | CC BY 4.0, Quellenangabe in vorgegebener Form, kein Eindruck einer Billigung | – |
 | BIZ | Wohn- und Gewerbepreise, Schuldendienstquoten | bedingt | frei mit Quellenangabe; in kommerziellen Produkten nur ohne Zusatzgebühr für die Nutzer, sonst Erlaubnis nötig | – |
 | IWF (World Economic Outlook) | Makro-Tabelle und -Verlauf | bedingt | systematische Weiterverwendung nur mit schriftlicher Erlaubnis | Weltbank WDI, OECD |
-| EZB und Bundesbank (ESZB-Statistik) | deutsche Renditen | offen | frei auch kommerziell, Quellenangabe, Daten unverändert; Daten Dritter ausgenommen | – |
+| EZB und Bundesbank (ESZB-Statistik) | deutsche Renditen; Börsenwert und BIP der Eurozone (Buffett-Indikator) | offen | frei auch kommerziell, Quellenangabe, Daten unverändert; Daten Dritter ausgenommen | – |
 | SNB | Schweizer Renditen | bedingt | laut Drittquelle nur nicht kommerziell frei; offizielle Bedingungen prüfen | – |
 | Reserve Bank of Australia | australische Renditen | offen | CC BY 4.0 mit Ausnahmen, Quellenangabe | – |
 | Bank of England, Bank of Canada, japanisches Finanzministerium | Renditen | unklar | Bedingungen noch nicht geprüft | – |
