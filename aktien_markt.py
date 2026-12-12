@@ -443,7 +443,7 @@ def buffett(hole):
     return {"teil": "buffett", "zeilen": zeilen}
 
 
-# Aktienindizes über zehn Jahre: Kursindizes in Lokalwährung (DAX als Performanceindex mit Dividenden), dazu der MSCI World
+# Aktienindizes über zwanzig Jahre: Kursindizes in Lokalwährung (DAX als Performanceindex mit Dividenden), dazu der MSCI World
 INDEXVERLAUF = [  # key, Name, Region, Yahoo-Symbol, Währung
     ("welt", "MSCI World", "Welt", "^990100-USD-STRD", "USD"),
     ("spx", "S&P 500", "USA", "^GSPC", "USD"), ("dji", "Dow Jones", "USA", "^DJI", "USD"),
@@ -456,27 +456,11 @@ INDEXVERLAUF = [  # key, Name, Region, Yahoo-Symbol, Währung
 ]
 
 
-def _tageskurse(hole, symbol):
-    """Unbereinigte Tagesschlusskurse über gut zehn Jahre, mit laufendem Kurs am Ende."""
-    j = hole(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?range=10y&interval=1d")["chart"]["result"][0]
-    meta = j["meta"]
-    tz = dt.timezone(dt.timedelta(seconds=meta.get("gmtoffset", 0)))
-    reihe = [(dt.datetime.fromtimestamp(t, tz).date(), float(w)) for t, w in zip(j.get("timestamp") or [], j["indicators"]["quote"][0].get("close") or []) if w is not None]
-    letzt, zeit = meta.get("regularMarketPrice"), meta.get("regularMarketTime")
-    if reihe and letzt and zeit:
-        tag = dt.datetime.fromtimestamp(zeit, tz).date()
-        if reihe[-1][0] == tag:
-            reihe[-1] = (tag, float(letzt))
-        elif reihe[-1][0] < tag:
-            reihe.append((tag, float(letzt)))
-    return reihe
-
-
 def indizes(hole):
     def eins(e):
         key, name, region, sym, wg = e
         try:
-            reihe = _tageskurse(hole, sym)
+            reihe = _reihe(hole, sym)["reihe"]  # Tageskurse über gut 20 Jahre (bei Indizes ohne Dividendenbereinigung)
         except Exception:  # noqa: BLE001
             return None
         if len(reihe) < 250:
@@ -486,9 +470,12 @@ def indizes(hole):
         if k["j10"] is None and (reihe[-1][0] - reihe[0][0]).days > 3640:
             k["j10"] = round((reihe[-1][1] / reihe[0][1] - 1) * 100, 2)
             k["pa10"] = round(((1 + k["j10"] / 100) ** 0.1 - 1) * 100, 2)
+        if k["j20"] is None and (reihe[-1][0] - reihe[0][0]).days > 7290:
+            k["j20"] = round((reihe[-1][1] / reihe[0][1] - 1) * 100, 2)
+            k["pa20"] = round(((1 + k["j20"] / 100) ** 0.05 - 1) * 100, 2)
         return {"key": key, "name": name, "region": region, "symbol": sym, "waehrung": wg, "kurs": round(reihe[-1][1], 2),
-                "stand": reihe[-1][0].isoformat(), **{f: k[f] for f in ("t1", "ytd", "j1", "j5", "j10", "pa10")},
-                "reihe": _wochen(reihe, 10, normiert=False)}
+                "stand": reihe[-1][0].isoformat(), **{f: k[f] for f in ("t1", "ytd", "j1", "j5", "j10", "pa10", "j20", "pa20")},
+                "reihe": _wochen(reihe, 20, normiert=False)}
     with ThreadPoolExecutor(4) as ex:
         zeilen = [z for z in ex.map(eins, INDEXVERLAUF) if z]
     if len(zeilen) < 6:

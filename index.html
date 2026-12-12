@@ -252,12 +252,12 @@
   .mu-kachelkarte .mu-kk.mu-klein b, .mu-kachelkarte .mu-kk.mu-klein span { font-size: 11px; }
   .mu-kachelkarte .mu-kk.mu-gross b { font-size: 1.15rem; }
   .mu-kachelkarte .mu-kk.mu-gross span { font-size: var(--cds-font-size-body); }
-  .mu-indextab { min-width: 40rem; font-size: var(--cds-font-size-body); }
+  .mu-indextab { min-width: 50rem; font-size: var(--cds-font-size-body); }
   .mu-indextab td { padding-block: 7px; }
   .mu-indextab td:first-child { font-weight: var(--cds-font-weight-medium); }
   #indizes .mu-laender button, #indizes .mu-reiter button, #indizes .mu-legende { font-size: var(--cds-font-size-body); }
   .mu-indextab tbody tr { cursor: pointer; }
-  @media (max-width: 560px) { #indizes .mu-laender button, #indizes .mu-reiter button, #indizes .mu-legende { font-size: var(--cds-font-size-caption); } .mu-indextab { min-width: 36rem; } .mu-indextab th:nth-child(2), .mu-indextab td:nth-child(2) { display: none; } }
+  @media (max-width: 560px) { #indizes .mu-laender button, #indizes .mu-reiter button, #indizes .mu-legende { font-size: var(--cds-font-size-caption); } .mu-indextab { min-width: 46rem; } .mu-indextab th:nth-child(2), .mu-indextab td:nth-child(2) { display: none; } }
   .mu-indextab tbody tr:hover td { background: var(--color-bg); }
   .mu-indextab td:first-child i { width: .6rem; height: .6rem; border-radius: 50%; display: inline-block; margin-right: 8px; }
   .mu-indextab tr.mu-aus td:first-child i { background: transparent !important; outline: 1px solid var(--color-fg-muted); }
@@ -379,7 +379,7 @@
   <section class="mu-abschnitt" id="indizes">
     <div class="mu-h2">
       <h2>Aktienindizes</h2>
-      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Aktienindizes">i<span class="mu-info-text" role="tooltip">Wertentwicklung der wichtigsten Aktienindizes in einem Diagramm, jeweils in Prozent seit Beginn des gewählten Zeitraums (1, 5 oder 10 Jahre). Zu Beginn ist nur der MSCI World eingeblendet, der Weltindex von rund 1300 grossen und mittleren Firmen aus 23 Industrieländern; die übrigen Indizes lassen sich per Klick auf ihren Knopf oder ihre Tabellenzeile dazuschalten. Ein Klick auf eine Spaltenüberschrift sortiert die Tabelle (erst absteigend, dann aufsteigend, dann wieder in der Grundordnung). Alle Werte in Lokalwährung und ohne Dividenden, ausser beim DAX, der sie als Performanceindex enthält; der MSCI World ist in US-Dollar gerechnet. Deshalb sind die Kurven nur bedingt vergleichbar: Eine Währung, die an Wert verliert, treibt den Index in Lokalwährung nach oben. „p.a. 10J“ ist die durchschnittliche jährliche Veränderung über zehn Jahre. China: Shanghai Composite, da für den CSI 300 keine Kurshistorie verfügbar ist. Auf den Marktseiten startet das Diagramm mit dem wichtigsten Index des Markts; auf der USA-Seite sind zusätzlich der Dow Jones und der S&amp;P 500 gleich gewichtet zuschaltbar. Letzterer gibt jeder der 500 Firmen dasselbe Gewicht: Bleibt er hinter dem normalen S&amp;P 500 zurück, tragen nur wenige Grosskonzerne den Anstieg. Wochenschlusskurse von Yahoo Finance.</span></span>
+      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Aktienindizes">i<span class="mu-info-text" role="tooltip">Wertentwicklung der wichtigsten Aktienindizes in einem Diagramm, jeweils in Prozent seit Beginn des gewählten Zeitraums (1, 5, 10 oder 20 Jahre). Zu Beginn ist nur der MSCI World eingeblendet, der Weltindex von rund 1300 grossen und mittleren Firmen aus 23 Industrieländern; die übrigen Indizes lassen sich per Klick auf ihren Knopf oder ihre Tabellenzeile dazuschalten. Ein Klick auf eine Spaltenüberschrift sortiert die Tabelle (erst absteigend, dann aufsteigend, dann wieder in der Grundordnung). Alle Werte in Lokalwährung und ohne Dividenden, ausser beim DAX, der sie als Performanceindex enthält; der MSCI World ist in US-Dollar gerechnet. Deshalb sind die Kurven nur bedingt vergleichbar: Eine Währung, die an Wert verliert, treibt den Index in Lokalwährung nach oben. „p.a. 10J“ und „p.a. 20J“ sind die durchschnittliche jährliche Veränderung über zehn bzw. zwanzig Jahre. Der Nifty 50 beginnt erst im September 2007; seine Linie startet dann später und ist im Namen markiert. China: Shanghai Composite, da für den CSI 300 keine Kurshistorie verfügbar ist. Auf den Marktseiten startet das Diagramm mit dem wichtigsten Index des Markts; auf der USA-Seite sind zusätzlich der Dow Jones und der S&amp;P 500 gleich gewichtet zuschaltbar. Letzterer gibt jeder der 500 Firmen dasselbe Gewicht: Bleibt er hinter dem normalen S&amp;P 500 zurück, tragen nur wenige Grosskonzerne den Anstieg. Wochenschlusskurse von Yahoo Finance.</span></span>
       <span class="mu-schieben" aria-label="Abschnitt verschieben"><button type="button" data-schritt="-1" aria-label="Nach oben">▲</button><button type="button" data-schritt="1" aria-label="Nach unten">▼</button></span>
     </div>
     <div class="mu-karte">
@@ -387,7 +387,7 @@
       <div class="mu-laender" data-draw="indexknoepfe" data-source="aktienmarkt"></div>
       <div class="mu-linienchart" data-draw="indexchart" data-source="aktienmarkt">—</div>
     </div>
-    <div class="mu-zinsen mu-rollen"><table class="mu-tab mu-indextab"><thead><tr><th data-sort="name">Index</th><th data-sort="region">Region</th><th>Stand</th><th data-sort="t1">1T</th><th data-sort="ytd">YTD</th><th data-sort="j1">1J</th><th data-sort="j5">5J</th><th data-sort="j10">10J</th><th data-sort="pa10">p.a. 10J</th></tr></thead><tbody data-draw="indextab" data-source="aktienmarkt"></tbody></table></div>
+    <div class="mu-zinsen mu-rollen"><table class="mu-tab mu-indextab"><thead><tr><th data-sort="name">Index</th><th data-sort="region">Region</th><th>Stand</th><th data-sort="t1">1T</th><th data-sort="ytd">YTD</th><th data-sort="j1">1J</th><th data-sort="j5">5J</th><th data-sort="j10">10J</th><th data-sort="pa10">p.a. 10J</th><th data-sort="j20">20J</th><th data-sort="pa20">p.a. 20J</th></tr></thead><tbody data-draw="indextab" data-source="aktienmarkt"></tbody></table></div>
   </section>
 
   <section class="mu-abschnitt" id="weltmarkt" data-unterseite>
@@ -405,7 +405,7 @@
   <section class="mu-abschnitt" id="sektoren" data-unterseite>
     <div class="mu-h2">
       <h2>Sektoren</h2>
-      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Sektoren">i<span class="mu-info-text" role="tooltip">Die Branchen des S&amp;P 500 in einer Kachelkarte: Die Fläche jeder Kachel zeigt den Anteil des Sektors am Börsenwert des Index, die Farbe seine Wertentwicklung im gewählten Zeitraum (grün gestiegen, rot gefallen; je kräftiger, desto stärker im Vergleich zu den anderen Sektoren). Anteile: Sektorgewichte des SPDR S&amp;P 500 ETF laut Yahoo Finance. Wertentwicklung einschliesslich Dividenden, gemessen an den Select-Sector-SPDR-ETF (Kommunikation erst ab Juni 2018, deshalb ohne 10 Jahre). Die Tabelle darunter zeigt alle Zahlen; ein Klick auf eine Spaltenüberschrift sortiert (erst absteigend, dann aufsteigend, dann wieder nach Anteil).</span></span>
+      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Sektoren">i<span class="mu-info-text" role="tooltip">Die Branchen des S&amp;P 500 in einer Kachelkarte: Die Fläche jeder Kachel zeigt den Anteil des Sektors am Börsenwert des Index, die Farbe seine Wertentwicklung im gewählten Zeitraum (grün gestiegen, rot gefallen; je kräftiger, desto stärker im Vergleich zu den anderen Sektoren). Anteile: Sektorgewichte des SPDR S&amp;P 500 ETF laut Yahoo Finance. Wertentwicklung einschliesslich Dividenden, gemessen an den Select-Sector-SPDR-ETF (Kommunikation erst ab Juni 2018, deshalb ohne 10 Jahre; die Kachel ist dann grau). Die Tabelle darunter zeigt alle Zahlen; ein Klick auf eine Spaltenüberschrift sortiert (erst absteigend, dann aufsteigend, dann wieder nach Anteil).</span></span>
       <span class="mu-schieben" aria-label="Abschnitt verschieben"><button type="button" data-schritt="-1" aria-label="Nach oben">▲</button><button type="button" data-schritt="1" aria-label="Nach unten">▼</button></span>
     </div>
     <div class="mu-karte">
@@ -2062,7 +2062,7 @@
 
     // Sektoren: Kachelkarte (Fläche = Anteil am Index, Farbe = Wertentwicklung) und sortierbare Tabelle
     const sek = {feld: 'ytd', sort: {feld: null, richtung: -1}};
-    const SEKZEIT = [['t1', '1T'], ['w1', '1W'], ['m1', '1M'], ['ytd', 'YTD'], ['j1', '1J'], ['j5', '5J']];
+    const SEKZEIT = [['t1', '1T'], ['w1', '1W'], ['m1', '1M'], ['ytd', 'YTD'], ['j1', '1J'], ['j5', '5J'], ['j10', '10J']];
     const sektorZeilen = () => {
       const t = teil('sektoren'); if (!t) return null;
       const region = (MU.seite && MU.seite.filter && MU.seite.filter.sektoren) || 'usa';
@@ -2203,7 +2203,7 @@
     const umschalten = (key) => { ix.sichtbar.has(key) ? ix.sichtbar.delete(key) : ix.sichtbar.add(key); dash.neuZeichnen(); };
     dash.draw('indexreiter', (el) => {
       if (!teil('indizes')) { el.replaceChildren(); return; }
-      el.replaceChildren(...[1, 5, 10].map((j) => {
+      el.replaceChildren(...[1, 5, 10, 20].map((j) => {
         const b = MU.neu('button', null, j + ' J'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(ix.jahre === j));
         b.addEventListener('click', () => { ix.jahre = j; dash.neuZeichnen(); });
         return b;
@@ -2224,7 +2224,9 @@
       const ab = new Date(); ab.setUTCFullYear(ab.getUTCFullYear() - ix.jahre); const abIso = ab.toISOString().slice(0, 10);
       const reihen = zeilen.filter((z) => ix.sichtbar.has(z.key)).map((z) => {
         const p = z.reihe.filter(([d]) => d >= abIso); const b = p.length ? p[0][1] : null;
-        return {name: z.name, farbe: IFARBE[z.key], punkte: p.map(([d, w]) => [d, (w / b - 1) * 100])};
+        // Reihe beginnt später als der Zeitraum: ab ihrem ersten Wert gerechnet und im Namen vermerkt
+        const spaet = p.length && (new Date(p[0][0]) - ab) / 864e5 > 60;
+        return {name: z.name + (spaet ? ' (ab ' + p[0][0].slice(0, 4) + ')' : ''), farbe: IFARBE[z.key], punkte: p.map(([d, w]) => [d, (w / b - 1) * 100])};
       });
       if (!reihen.length) { el.replaceChildren(MU.neu('div', 'mu-fehler', 'Kein Index eingeblendet; oben einen Index anklicken.')); return; }
       el._versteckt = new Set();
@@ -2240,7 +2242,7 @@
         tr.tabIndex = 0; tr.setAttribute('role', 'button'); tr.setAttribute('aria-pressed', String(an)); tr.title = an ? 'Im Diagramm ausblenden' : 'Im Diagramm einblenden';
         const name = MU.neu('td'); const p = MU.neu('i'); p.style.background = IFARBE[z.key]; name.append(p, document.createTextNode(z.name));
         const stand = MU.neu('td', null, MU.kurs(z.kurs)); stand.title = z.waehrung + ', ' + MU.datum(z.stand);
-        tr.append(name, MU.neu('td', 'mu-klein', z.region), stand, pzZelle(z.t1), pzZelle(z.ytd), pzZelle(z.j1), pzZelle(z.j5), pzZelle(z.j10), pzZelle(z.pa10));
+        tr.append(name, MU.neu('td', 'mu-klein', z.region), stand, pzZelle(z.t1), pzZelle(z.ytd), pzZelle(z.j1), pzZelle(z.j5), pzZelle(z.j10), pzZelle(z.pa10), pzZelle(z.j20), pzZelle(z.pa20));
         tr.addEventListener('click', () => umschalten(z.key));
         tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); umschalten(z.key); } });
         return tr;
