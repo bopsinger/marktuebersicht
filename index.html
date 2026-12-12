@@ -4,7 +4,7 @@
   /* Immer dunkel: die Farbtoken des Dashboards werden innerhalb der Seite überschrieben, damit alle Regeln unten mitziehen. */
   #dash-root { --dash-gutter: 0; }
   .mu {
-    --mu-bg: #0c1117; --mu-panel: #131a23; --mu-chip: #0f151d; --mu-line: #232e3c;
+    --mu-bg: #0c1117; --mu-panel: #131a23; --mu-chip: #0f151d; --mu-line: #232e3c; --mu-weiss: 255, 255, 255;
     --mu-fg: #e4e9f0; --mu-muted: #8794a6; --mu-plus: #3fbf7f; --mu-minus: #f0605d;
     --color-bg: var(--mu-chip); --color-panel: var(--mu-panel); --color-border-line: var(--mu-line);
     --color-fg: var(--mu-fg); --color-fg-muted: var(--mu-muted); --color-ok: var(--mu-plus); --color-bad: var(--mu-minus);
@@ -136,7 +136,7 @@
   .mu-makrotab col.mu-col-q { width: 11rem; }
   .mu-makrotab tr.mu-region td { padding-top: var(--cds-pad-md); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid var(--color-border-line); text-align: left; }
   .mu-makrotab td:first-child { font-weight: var(--cds-font-weight-medium); }
-  .mu-makrotab tr.mu-welt td { font-weight: var(--cds-font-weight-medium); background: rgba(255, 255, 255, .03); }
+  .mu-makrotab tr.mu-welt td { font-weight: var(--cds-font-weight-medium); background: rgba(var(--mu-weiss), .03); }
   .mu-sortierbar { cursor: pointer; user-select: none; white-space: nowrap; }
   .mu-sortierbar:hover { color: var(--color-fg); }
   .mu-sortierbar:focus-visible { outline: 2px solid var(--color-fg); outline-offset: -2px; }
@@ -144,7 +144,7 @@
   .mu-sortierbar[aria-sort="descending"]::after { content: " ▼"; opacity: 1; }
   .mu-sortierbar[aria-sort="ascending"]::after { content: " ▲"; opacity: 1; }
   .mu-sortierbar[aria-sort="descending"], .mu-sortierbar[aria-sort="ascending"] { color: var(--color-fg); }
-  .mu-makrotab tr.mu-gruppenzeile td { background: rgba(255, 255, 255, .02); font-style: italic; }
+  .mu-makrotab tr.mu-gruppenzeile td { background: rgba(var(--mu-weiss), .02); font-style: italic; }
   .mu-chartkarte { position: relative; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); display: grid; gap: var(--cds-gap-md); }
   .mu-reiter { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); }
   .mu-reiter button, .mu-laender button { font: inherit; font-size: var(--cds-font-size-caption); padding: var(--cds-pad-xs) var(--cds-pad-sm); border: 1px solid var(--color-border-line); border-radius: 999px; background: var(--color-bg); color: var(--color-fg-muted); cursor: pointer; }
@@ -227,7 +227,7 @@
   .mu-klickbar { cursor: pointer; }
   path.mu-klickbar:hover { filter: brightness(1.18); }
   .mu-kuchen-zeile.mu-klickbar { border-radius: 4px; padding-inline: 4px; }
-  .mu-kuchen-zeile.mu-klickbar:hover, .mu-kuchen-zeile.mu-klickbar:focus-visible { background: rgba(255, 255, 255, .05); outline: none; }
+  .mu-kuchen-zeile.mu-klickbar:hover, .mu-kuchen-zeile.mu-klickbar:focus-visible { background: rgba(var(--mu-weiss), .05); outline: none; }
   .mu-kuchen-zeile.mu-klickbar .mu-kz-name::after { content: " ›"; color: var(--color-fg-muted); }
   .mu-kachel.mu-klickbar:hover, .mu-kachel.mu-klickbar:focus-visible { border-color: var(--color-fg-muted); outline: none; }
   .mu-titel a { color: inherit; text-decoration: none; }
@@ -281,10 +281,10 @@
   .mu-bewertab { min-width: 46rem; font-size: var(--cds-font-size-body); }
   .mu-regiontab td, .mu-sektortab td, .mu-bewertab td { padding-block: 7px; }
   .mu-regiontab td:first-child, .mu-sektortab td:first-child, .mu-bewertab td:first-child { font-weight: var(--cds-font-weight-medium); }
-  .mu-regiontab tr.mu-klickbar:hover td, .mu-regiontab tr.mu-klickbar:focus-visible td { background: rgba(255, 255, 255, .04); }
+  .mu-regiontab tr.mu-klickbar:hover td, .mu-regiontab tr.mu-klickbar:focus-visible td { background: rgba(var(--mu-weiss), .04); }
   .mu-regiontab tr.mu-klickbar:focus-visible { outline: 2px solid var(--color-fg); outline-offset: -2px; }
   .mu-regiontab tr.mu-klickbar td:first-child::after { content: " ›"; color: var(--color-fg-muted); }
-  .mu-regiontab tr.mu-aktuell td { background: rgba(255, 255, 255, .05); }
+  .mu-regiontab tr.mu-aktuell td { background: rgba(var(--mu-weiss), .05); }
   .mu-sektortab td.mu-heat { border-radius: 3px; }
   .mu-sektortab th[data-feld] { cursor: pointer; user-select: none; }
   .mu-sektortab th[data-feld]:hover { color: var(--color-fg); }
@@ -302,7 +302,7 @@
   .mu-kz5.mu-kz-kopf { color: var(--color-fg-muted); padding-top: 0; font-size: var(--cds-font-size-caption); }
   .mu-kz5 i { width: .75rem; height: .75rem; border-radius: 3px; }
   .mu-kz5.mu-klickbar { border-radius: 4px; }
-  .mu-kz5.mu-klickbar:hover, .mu-kz5.mu-klickbar:focus-visible { background: rgba(255, 255, 255, .05); outline: none; }
+  .mu-kz5.mu-klickbar:hover, .mu-kz5.mu-klickbar:focus-visible { background: rgba(var(--mu-weiss), .05); outline: none; }
   .mu-kz5.mu-klickbar > span:nth-child(2)::after { content: " ›"; color: var(--color-fg-muted); }
   .mu-weltkarten { grid-template-columns: 1fr !important; }
   .mu-weltkarten .mu-kuchen-legende { max-width: 60rem; }
@@ -318,7 +318,7 @@
   .mu-reittab { min-width: 60rem; font-size: var(--cds-font-size-body); }
   .mu-immotab td, .mu-reittab td { padding-block: 7px; }
   .mu-immotab td:first-child, .mu-reittab td:first-child { font-weight: var(--cds-font-weight-medium); }
-  .mu-immotab tr.mu-aggregat td { background: rgba(255, 255, 255, .03); }
+  .mu-immotab tr.mu-aggregat td { background: rgba(var(--mu-weiss), .03); }
   .mu-immotab tr.mu-aggregat + tr:not(.mu-aggregat) td { border-top: 1px solid var(--color-fg-muted); }
   .mu-mehrlink { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); text-decoration: none; border: 1px solid var(--color-border-line); border-radius: 999px; padding: 2px var(--cds-pad-sm); }
   .mu-mehrlink:hover { color: var(--color-fg); border-color: var(--color-fg-muted); }
@@ -328,10 +328,10 @@
   .mu-kurventab td:first-child { font-weight: var(--cds-font-weight-medium); }
   .mu-kurventab small { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin-left: 4px; }
   .mu-umschalter { cursor: pointer; border-radius: 4px; padding: 1px 4px; margin: -1px -4px; user-select: none; }
-  .mu-umschalter:hover { background: rgba(255, 255, 255, .06); }
+  .mu-umschalter:hover { background: rgba(var(--mu-weiss), .06); }
   .mu-umschalter:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 1px; }
   .mu-umschalter.mu-aus { opacity: .4; text-decoration: line-through; }
-  .mu-hervor { background: rgba(255, 255, 255, .07); }
+  .mu-hervor { background: rgba(var(--mu-weiss), .07); }
   .mu-kuchen path { transform-box: view-box; }
   .mu-unterwahl { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); align-items: center; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
   .mu-renditetab, .mu-vergleichtab { min-width: 40rem; }
@@ -339,7 +339,7 @@
   #kreditrisiko .mu-zinsen { min-height: 0; }
   .mu-ratingtab { min-width: 30rem; }
   .mu-renditetab td:first-child, .mu-vergleichtab td:first-child { white-space: nowrap; font-weight: var(--cds-font-weight-medium); }
-  .mu-renditetab tr.mu-klickbar:hover, .mu-vergleichtab tr.mu-klickbar:hover { background: rgba(255, 255, 255, .04); }
+  .mu-renditetab tr.mu-klickbar:hover, .mu-vergleichtab tr.mu-klickbar:hover { background: rgba(var(--mu-weiss), .04); }
   .mu-punkt { display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; margin-right: 6px; }
   .mu-landchips { grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); margin-bottom: var(--cds-gap-xs); }
   .mu-landchips .mu-chip-label:last-child { font-size: 11px; }
@@ -350,7 +350,27 @@
   .mu-transparent, .mu-transparent body, .mu-transparent .mu { background: transparent !important; }
   .mu-hervor-kachel { border-color: var(--color-fg-muted) !important; box-shadow: 0 4px 18px rgba(0, 0, 0, .45); transform: translateY(-3px); }
   .mu-kachel { transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
-  [data-draw="kacheln"][data-klasse="Anlageklasse"] { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+  [data-draw="kacheln"][data-klasse="Anlageklasse"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 1000px) { [data-draw="kacheln"][data-klasse="Anlageklasse"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { [data-draw="kacheln"][data-klasse="Anlageklasse"] { grid-template-columns: 1fr; } }
+  /* Heller Modus: gleiche Bausteine, helle Farbtoken; fest gesetzte helle Linien und Punkte werden abgedunkelt */
+  html.mu-hell { color-scheme: light; }
+  html.mu-hell, html.mu-hell body { background: #f3f5f8 !important; color: #1b2430; }
+  .mu-hell .mu {
+    --mu-bg: #f3f5f8; --mu-panel: #ffffff; --mu-chip: #eef1f5; --mu-line: #dce1e8; --mu-weiss: 0, 0, 0;
+    --mu-fg: #1b2430; --mu-muted: #5c6777; --mu-plus: #17864a; --mu-minus: #cc3b37;
+    --cds-surface-popover: #ffffff; --cds-border: #d2d8e0; --cds-shadow-popover: 0 6px 24px rgba(20, 30, 45, .18);
+    color-scheme: light;
+  }
+  .mu-hell .mu-kachel, .mu-hell .mu-karte, .mu-hell .mu-kuchen, .mu-hell .mu-zinsen, .mu-hell .mu-chartkarte { box-shadow: 0 1px 3px rgba(20, 30, 45, .06); }
+  .mu-hell .mu-kachel-summe { background: linear-gradient(180deg, #eaf1fb, var(--color-panel)); }
+  .mu-hell .dash-skeleton::after { background: linear-gradient(90deg, #eef1f5, #e1e6ed, #eef1f5); background-size: 200% 100%; }
+  .mu-hell [stroke="#e4e9f0"] { stroke: #1b2430; }
+  .mu-hell [fill="#e4e9f0"] { fill: #1b2430; }
+  .mu-hell [stroke="#d9dde3"] { stroke: #8a94a1; }
+  .mu-hell [style*="rgb(228, 233, 240)"] { background: #1b2430 !important; }
+  .mu-hell [style*="rgb(217, 221, 227)"] { background: #8a94a1 !important; }
+  .mu-hell .mu-hervor-kachel { box-shadow: 0 6px 18px rgba(20, 30, 45, .18); }
   [data-dash-source-state=empty] { color: transparent; }
   [data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
 </style>
@@ -360,6 +380,7 @@
     <div class="mu-kopfzeile">
       <h1 class="mu-titel"><a href="#/" title="Zur Übersicht">Marktübersicht</a></h1>
       <div class="mu-kopfknoepfe">
+        <button type="button" class="mu-neu" id="mu-modus" title="Zwischen hellem und dunklem Modus wechseln">☀ Hell</button>
         <button type="button" class="mu-neu" id="mu-anordnen" title="Abschnitte nach oben oder unten verschieben">⇅ Anordnen</button>
         <button type="button" class="mu-neu" id="mu-fertig" hidden>✓ Fertig</button>
         <button type="button" class="mu-neu" id="mu-standard" hidden title="Ursprüngliche Reihenfolge wiederherstellen">Standard</button>
@@ -890,7 +911,7 @@
     },
   };
 
-  document.querySelectorAll('.mu-neu').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('#mu-neu').forEach((b) => b.addEventListener('click', () => {
     b.disabled = true;
     ['werte', 'aktien', 'zinsen', 'verlauf', 'news', 'umsatz', 'kryptogewinner', 'makro', 'makroverlauf', 'usa', 'aktienmarkt', 'immobilien', 'rohstoffseite', 'anleihen'].forEach((id) => dash.refresh(id));
     setTimeout(() => { b.disabled = false; }, 2500);
@@ -906,11 +927,28 @@
     if (!MU.einbetten.aktiv) return;
     document.documentElement.classList.add('mu-einbetten');
     if (q.get('hintergrund') === 'transparent') document.documentElement.classList.add('mu-transparent');
+    if (q.get('modus') === 'hell') document.documentElement.classList.add('mu-hell');
     // Höhe des Inhalts messen, nicht des Dokuments: das Dokument ist nie kleiner als der Rahmen und könnte so nie schrumpfen
     const inhalt = () => document.getElementById('dash-root') || document.body;
     const melden = () => { try { parent.postMessage({typ: 'marktuebersicht-hoehe', id: MU.einbetten.id, hoehe: Math.ceil(inhalt().getBoundingClientRect().height)}, '*'); } catch (e) {} };
     if (window.ResizeObserver) window.addEventListener('DOMContentLoaded', () => new ResizeObserver(melden).observe(inhalt()));
     window.addEventListener('load', melden);
+  })();
+  // Heller oder dunkler Modus; Standard dunkel, Wahl im Browser gemerkt (eingebettet per ?modus=hell)
+  (() => {
+    const MODUS = 'mu-modus', wurzelEl = document.documentElement;
+    if (!MU.einbetten.aktiv) { try { if (localStorage.getItem(MODUS) === 'hell') wurzelEl.classList.add('mu-hell'); } catch (e) {} }
+    const beschriften = () => document.querySelectorAll('#mu-modus').forEach((b) => {
+      const hell = wurzelEl.classList.contains('mu-hell');
+      b.textContent = hell ? '☾ Dunkel' : '☀ Hell';
+      b.setAttribute('aria-pressed', String(hell));
+    });
+    beschriften();
+    document.querySelectorAll('#mu-modus').forEach((b) => b.addEventListener('click', () => {
+      const hell = wurzelEl.classList.toggle('mu-hell');
+      try { localStorage.setItem(MODUS, hell ? 'hell' : 'dunkel'); } catch (e) {}
+      beschriften();
+    }));
   })();
   const SPEICHER = 'mu-reihenfolge';
   const wurzel = document.querySelector('.mu');
@@ -1155,7 +1193,9 @@
     const bogen = d3.arc().innerRadius(R * 0.58).outerRadius(R).padAngle(0.012).cornerRadius(2);
     const tipp = MU.neu('div', 'mu-tipp'); tipp.hidden = true;
     const teile = [];
-    d3.pie().sort(null).value(groesse)(zeilen).forEach((s, i) => {
+    // sehr kleine Anteile (z. B. Krypto) bekommen eine Mindestbreite, damit sie sichtbar und anfahrbar sind; Zahlen bleiben echt
+    const mindest = d3.sum(zeilen, groesse) * 0.012;
+    d3.pie().sort(null).value((r) => Math.max(groesse(r), mindest))(zeilen).forEach((s, i) => {
       const p = document.createElementNS(NS, 'path');
       teile[i] = {pfad: p, s, name: s.data.name, prozent: MU.anteil(s.data[feld]),
         kacheln: s.data.id === 'ak-rohstoffe' ? ['k-ak-gold', 'k-ak-silber'] : ['k-' + s.data.id]};
@@ -2142,7 +2182,8 @@
       const bogen = d3.arc().innerRadius(R * 0.58).outerRadius(R).padAngle(0.012).cornerRadius(2);
       const tipp = MU.neu('div', 'mu-tipp'); tipp.hidden = true;
       const teile = [];
-      d3.pie().sort(null).value((e) => e.anteil)(eintraege).forEach((s, i) => {
+      const mindest = d3.sum(eintraege, (e) => e.anteil) * 0.012;  // Mindestbreite für sehr kleine Anteile
+      d3.pie().sort(null).value((e) => Math.max(e.anteil, mindest))(eintraege).forEach((s, i) => {
         const e = s.data, p = document.createElementNS(NS, 'path');
         teile[i] = {pfad: p, s, name: e.name, prozent: MU.anteil(e.anteil)};
         p.setAttribute('d', bogen(s)); p.setAttribute('fill', e.farbe || PALETTE[i % PALETTE.length]);

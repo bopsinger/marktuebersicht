@@ -41,6 +41,8 @@ Finanz-Übersicht, öffentlich unter https://bopsinger.github.io/marktuebersicht
 - Seiten und Filter: `SEITEN`, `REGIONEN` und `ANLEIHELAENDER` im Skript „Sektionen einklappen …“; `MU.seite` enthält die aktuelle Seite und ihre Filter.
 - Kennzahlen aus Kursreihen: `aktien_markt._reihe` (dividendenbereinigt, 20 Jahre), `_kennzahlen` (1T bis 20J, p.a.), `_wochen`.
 
+- **Heller und dunkler Modus**: Standard dunkel; der Knopf „Hell/Dunkel“ setzt die Klasse `mu-hell` auf `<html>` (gemerkt im Browser, eingebettet per `?modus=hell`). Farben über die CSS-Variablen (`--color-fg`, `--color-panel`, `--color-border-line` usw.) setzen, nicht fest; für Aufhellungen `rgba(var(--mu-weiss), a)` verwenden. Neue Bausteine in beiden Modi prüfen.
+
 ## Testen vor jedem Commit
 
 1. `python3 -m py_compile` für geänderte Python-Dateien; Module lassen sich einzeln ausführen, z. B. `python3 immobilien.py daten/immobilien.json`.
