@@ -110,7 +110,7 @@
   }
   .mu-quellen { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
   .mu-quellen { order: 999; }
-  .mu-kopfknoepfe { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); }
+  .mu-kopfknoepfe { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); margin-left: auto; justify-content: flex-end; }
   .mu-schieben { display: none; gap: 4px; margin-left: auto; }
   .mu-anordnen .mu-schieben { display: inline-flex; }
   .mu-schieben button { font: inherit; font-size: 12px; width: 2rem; height: 1.7rem; border: 1px solid var(--color-fg-muted); border-radius: 6px; background: var(--color-panel); color: var(--color-fg); cursor: pointer; }
@@ -354,8 +354,8 @@
 
 <div class="mu">
   <header class="mu-kopf">
-    <h1 class="mu-titel"><a href="#/" title="Zur Übersicht">Marktübersicht</a></h1>
     <div class="mu-kopfzeile">
+      <h1 class="mu-titel"><a href="#/" title="Zur Übersicht">Marktübersicht</a></h1>
       <div class="mu-kopfknoepfe">
         <button type="button" class="mu-neu" id="mu-anordnen" title="Abschnitte nach oben oder unten verschieben">⇅ Anordnen</button>
         <button type="button" class="mu-neu" id="mu-fertig" hidden>✓ Fertig</button>
@@ -378,7 +378,8 @@
     <div class="mu-seitenkopf" data-draw="seitenkopf" data-source="werte aktienmarkt" hidden></div>
   </header>
 
-  <section class="mu-abschnitt" id="news">
+  <!-- Nachrichten vorerst ausgeblendet (keine Seite führt sie in SEITEN); zum Wiedereinblenden data-unterseite und data-ausgeblendet entfernen -->
+  <section class="mu-abschnitt" id="news" data-unterseite data-ausgeblendet>
     <div class="mu-h2">
       <h2>Nachrichten</h2>
       <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Nachrichten">i<span class="mu-info-text" role="tooltip">Top News von CNBC (USA und Weltmärkte, Reihenfolge der Redaktion) und globale Makro-Meldungen von Investing.com (Wirtschaft und Konjunkturdaten, neueste zuerst, viele von Reuters), abwechselnd gemischt; beide ohne Bezahlschranke. Die fünf obersten stehen sichtbar, die übrigen 15 unter „Weitere Meldungen“. Neue Nachrichten kommen an Werktagen von 7 bis 23 Uhr alle 10 Minuten; die offene Seite lädt sie selbst nach.</span></span>
@@ -401,7 +402,7 @@
     <div class="mu-kacheln dash-skeleton" data-draw="kacheln" data-klasse="Anlageklasse" data-source="werte verlauf">—</div>
   </section>
 
-  <section class="mu-abschnitt" id="indizes">
+  <section class="mu-abschnitt" id="indizes" data-unterseite>
     <div class="mu-h2">
       <h2>Aktienindizes</h2>
       <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Aktienindizes">i<span class="mu-info-text" role="tooltip">Wertentwicklung der wichtigsten Aktienindizes in einem Diagramm, jeweils in Prozent seit Beginn des gewählten Zeitraums (1, 5, 10 oder 20 Jahre). Zu Beginn ist nur der MSCI World eingeblendet, der Weltindex von rund 1300 grossen und mittleren Firmen aus 23 Industrieländern; die übrigen Indizes lassen sich per Klick auf ihren Knopf oder ihre Tabellenzeile dazuschalten. Ein Klick auf eine Spaltenüberschrift sortiert die Tabelle (erst absteigend, dann aufsteigend, dann wieder in der Grundordnung). Alle Werte in Lokalwährung und ohne Dividenden, ausser beim DAX, der sie als Performanceindex enthält; der MSCI World ist in US-Dollar gerechnet. Deshalb sind die Kurven nur bedingt vergleichbar: Eine Währung, die an Wert verliert, treibt den Index in Lokalwährung nach oben. „p.a. 10J“ und „p.a. 20J“ sind die durchschnittliche jährliche Veränderung über zehn bzw. zwanzig Jahre. Der Nifty 50 beginnt erst im September 2007; seine Linie startet dann später und ist im Namen markiert. China: Shanghai Composite, da für den CSI 300 keine Kurshistorie verfügbar ist. Auf den Marktseiten startet das Diagramm mit dem wichtigsten Index des Markts; auf der USA-Seite sind zusätzlich der Dow Jones und der S&amp;P 500 gleich gewichtet zuschaltbar. Letzterer gibt jeder der 500 Firmen dasselbe Gewicht: Bleibt er hinter dem normalen S&amp;P 500 zurück, tragen nur wenige Grosskonzerne den Anstieg. Wochenschlusskurse von Yahoo Finance.</span></span>
@@ -441,7 +442,7 @@
     <div class="mu-zinsen mu-rollen"><table class="mu-tab mu-sektortab"><thead><tr class="mu-gruppenkopf"><th></th><th colspan="2">Anteil am Index</th><th colspan="7">Wertentwicklung mit Dividenden</th></tr><tr><th data-sort="name">Sektor</th><th data-sort="anteil">heute</th><th data-sort="anteil_j5">vor 5J</th><th data-sort="t1">1T</th><th data-sort="w1">1W</th><th data-sort="m1">1M</th><th data-sort="ytd">YTD</th><th data-sort="j1">1J</th><th data-sort="j5">5J</th><th data-sort="j10">10J</th></tr></thead><tbody data-draw="sektoren" data-source="aktienmarkt"></tbody></table></div>
   </section>
 
-  <section class="mu-abschnitt" id="titel">
+  <section class="mu-abschnitt" id="titel" data-unterseite>
     <div class="mu-h2">
       <h2>Grösste Titel je Index</h2>
       <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Grösste Titel je Index">i<span class="mu-info-text" role="tooltip">Die fünf Titel mit dem höchsten Börsenwert, ausgewählt aus einer Kandidatenliste je Index. Börsenwert in US-Dollar umgerechnet (Yahoo-Wechselkurse), Veränderungen in Lokalwährung. Rechts oben der Anteil der fünf grössten Firmen am Index. SMI, DAX, IBEX 35 und FTSE MIB: aus vollständigen Mitgliederlisten (Stand 2025/26) und den Börsenwerten, ohne Bereinigung um den Streubesitz. S&amp;P 500: aus den täglichen Gewichten des SPDR S&amp;P 500 ETF (State Street), der den Index vollständig nachbildet; Aktienklassen derselben Firma (Alphabet A und C) zusammengezählt. Nasdaq Composite: Näherung aus dem Börsenwert aller an der Nasdaq kotierten Aktien laut nasdaq.com; ausländische Firmen zählen dort mit ihrem ganzen Börsenwert, der Anteil ist deshalb eher etwas zu tief. Dow Jones (nur auf der USA-Seite): Der Dow ist nach Kurs gewichtet; der Anteil ist die Summe der Kurse der fünf grössten Firmen geteilt durch die Summe aller 30 Kurse (Mitglieder seit dem Wechsel von Verizon zu Alphabet am 29. Juni 2026). Für Russell 2000, FTSE 100, Nikkei 225, Shanghai Composite, KOSPI und Nifty 50 gibt es keine frei abrufbare vollständige Liste; die Bestandsliste des Russell-2000-Fonds von iShares lässt sich nicht automatisch abrufen. Der Nikkei 225 wird zudem nach Kurs und nicht nach Börsenwert gewichtet. Nifty 50: Kurse der Nationalen Börse (NSE), Börsenwerte teils von der Börse Bombay (BSE). Lange Namen sind gekürzt; der Mauszeiger zeigt Name und Kürzel, ein Klick öffnet die Seite bei Yahoo Finance.</span></span>
@@ -453,7 +454,7 @@
     </details>
   </section>
 
-  <section class="mu-abschnitt" id="umsatz">
+  <section class="mu-abschnitt" id="umsatz" data-unterseite>
     <div class="mu-h2">
       <h2>Meistgehandelte US-Aktien</h2>
       <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Meistgehandelte US-Aktien">i<span class="mu-info-text" role="tooltip">Die zehn US-Aktien mit dem höchsten gehandelten Wert (Kurs × Volumen) am letzten bzw. laufenden Handelstag. Kandidaten sind die 100 umsatzstärksten Titel nach Stückzahl laut Yahoo Finance plus die grössten US-Werte. Ein Klick auf den Namen öffnet die Seite bei Yahoo Finance. „vs. Ø 30 T“ vergleicht das Volumen mit dem Durchschnitt der letzten 30 abgeschlossenen Handelstage; während der Börsenzeit ist der Tag noch nicht abgeschlossen, das Volumen also noch unvollständig. Renditen 1W bis 1J beziehen sich auf den letzten Schlusskurs (Kursrendite ohne Dividenden).</span></span>
@@ -586,7 +587,7 @@
     <div class="mu-karten" data-draw="verhaeltnisse" data-source="rohstoffseite">—</div>
   </section>
 
-  <section class="mu-abschnitt" id="rohstoffe">
+  <section class="mu-abschnitt" id="rohstoffe" data-unterseite>
     <div class="mu-h2">
       <h2>Rohstoffe</h2>
       <a class="mu-mehrlink" href="#/rohstoffe" data-nur-start>Mehr ›</a>
@@ -712,7 +713,7 @@
     </div>
   </section>
 
-  <section class="mu-abschnitt" id="makro">
+  <section class="mu-abschnitt" id="makro" data-unterseite>
     <div class="mu-h2">
       <h2>Makro</h2>
       <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Makro">i<span class="mu-info-text" role="tooltip">Zuoberst die Welt, darunter die wichtigsten Volkswirtschaften nach Region mit ihrem Anteil am Welt-BIP (in der Regionszeile die Summe der aufgeführten Länder). Im Europa-Block steht zuoberst der IWF-Gesamtwert der Eurozone (kursiv); er zählt nicht zur Regionssumme. „Weitere G20“ ergänzt die übrigen G20-Staaten, sodass alle G20-Länder enthalten sind. Werte für das laufende Jahr laut World Economic Outlook des Internationalen Währungsfonds (IWF), also Schätzungen. BIP und BIP pro Kopf in US-Dollar zu aktuellen Preisen, Wachstum real. Inflation: Durchschnitt der Verbraucherpreise im Jahr, in Klammern das Vorjahr. Staatsschulden: Bruttoschulden des Gesamtstaats; in US-Dollar aus der Schuldenquote und dem BIP berechnet. „Δ 5J“: Veränderung der Schuldenquote gegenüber vor fünf Jahren in Prozentpunkten. Die Schuldenquote der Welt weist der IWF hier nicht aus; sie ist aus Industrie- und Schwellenländern nach BIP gewichtet berechnet. Ebenso das BIP pro Kopf der Welt: Welt-BIP geteilt durch die Summe der Bevölkerung aller Länder laut IWF. Der IWF aktualisiert diese Daten zweimal im Jahr (April und Oktober). Ein Klick auf eine Spaltenüberschrift sortiert die Länder (erst absteigend, dann aufsteigend, dann wieder nach Regionen); Welt und Eurozone bleiben oben. Der Chart zeigt die Zeitreihen ab 2000; Prognosejahre sind hinterlegt und gestrichelt. Länder lassen sich per Klick ein- und ausblenden, das Fahren über den Chart zeigt die Werte eines Jahres.</span></span>
@@ -790,7 +791,7 @@
     </details>
   </section>
 
-  <section class="mu-abschnitt" id="krypto">
+  <section class="mu-abschnitt" id="krypto" data-unterseite>
     <div class="mu-h2">
       <h2>Krypto</h2>
       <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Krypto">i<span class="mu-info-text" role="tooltip">Kurs in US-Dollar, in Klammern die Veränderung seit Jahresbeginn (YTD), darunter 1T, 1J, 5J und 10J. Annualisierte Rendite über 10 Jahre, bei jüngeren Währungen über 5 Jahre. Gewinner-Tabelle: die zehn Kryptowährungen mit der besten 12-Monats-Entwicklung unter den 50 grössten nach Marktkapitalisierung (CoinMarketCap); nur Coins, die seit mindestens einem Jahr gelistet sind; Stablecoins, tokenisiertes Gold und verpackte Coins sind ausgenommen. Sind weniger als zehn gestiegen, folgen die mit den geringsten Verlusten. „Rang“ ist der Platz nach Marktkapitalisierung. Ein Klick auf den Namen öffnet die Seite des Tokens bei CoinMarketCap. Kurse von Yahoo Finance; lange Zeiträume fehlen, wo es die Währung noch nicht so lange gibt. Die gesamte Marktkapitalisierung aller Kryptowährungen stammt von CoinMarketCap (Tageswerte), dazu der Anteil von Bitcoin daran (BTC-Dominanz).</span></span>
@@ -1971,9 +1972,9 @@
       document.querySelectorAll('.mu > section.mu-abschnitt').forEach((sec) => {
         sec.hidden = nur ? !nur.includes(sec.id) : s ? !SEITEN[s].abschnitte.includes(sec.id) : sec.hasAttribute('data-unterseite');
       });
-      if (kopf) kopf.hidden = !s;
+      if (kopf) kopf.hidden = false;  // Hauptmenü (Reiter) auf allen Seiten
       document.querySelectorAll('[data-nur-start]').forEach((x) => { x.hidden = !!s; });
-      if (nav) nav.hidden = !!s;
+      if (nav) nav.hidden = true;  // frühere Sprungleiste zu den Sektionen, vorerst ausgeblendet
       document.title = s ? 'Marktübersicht · ' + (SEITEN[s].eltern ? SEITEN[SEITEN[s].eltern].name + ' · ' : '') + SEITEN[s].name : 'Marktübersicht';
       if (letzte !== undefined && letzte !== s) window.scrollTo(0, 0);
       letzte = s;
@@ -1996,9 +1997,15 @@
     };
     dash.draw('seitenkopf', (el) => {
       const s = aktuelleSeite();
-      if (!s) { el.replaceChildren(); return; }
+      const wahl = MU.neu('nav', 'mu-seitenwahl'); wahl.setAttribute('aria-label', 'Hauptmenü');
+      if (!s) {
+        // Startseite: nur das Hauptmenü, „Übersicht“ als aktuelle Seite
+        wahl.appendChild(knopf('Übersicht', '', true));
+        Object.entries(SEITEN).filter(([, x]) => !x.eltern).forEach(([id, x]) => wahl.appendChild(knopf(x.name, id, false)));
+        el.replaceChildren(wahl);
+        return;
+      }
       const seite = SEITEN[s], klasse = seite.eltern || s;
-      const wahl = MU.neu('nav', 'mu-seitenwahl'); wahl.setAttribute('aria-label', 'Anlageklassen');
       wahl.appendChild(knopf('← Übersicht', '', false, 'mu-zurueck'));
       Object.entries(SEITEN).filter(([, x]) => !x.eltern).forEach(([id, x]) => wahl.appendChild(knopf(x.name, id, id === klasse)));
       const teile = [wahl];
