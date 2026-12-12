@@ -363,8 +363,7 @@ def _wochenreihe20(hole, symbol):
 
 STRESS = [  # key, Name, Yahoo-Symbol: erwartete Schwankung laut Optionsmarkt, in Prozent pro Jahr
     ("vix", "VIX (S&P 500)", "^VIX"), ("vix3m", "VIX über 3 Monate", "^VIX3M"), ("vxn", "Nasdaq 100 (VXN)", "^VXN"),
-    ("vxd", "Dow Jones (VXD)", "^VXD"), ("indien", "Indien (India VIX)", "^INDIAVIX"),
-    ("oel", "Rohöl (OVX)", "^OVX"), ("gold", "Gold (GVZ)", "^GVZ"),
+    ("vxd", "Dow Jones (VXD)", "^VXD"),
 ]
 
 
