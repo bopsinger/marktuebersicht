@@ -269,6 +269,14 @@ def sektoren(daten, hole=None, crumb=None):
         except Exception:  # noqa: BLE001
             gewichte[region] = {}
     aus = {"teil": "sektoren", "regionen": {}}
+
+    def kursrendite(sym):
+        """Kursveränderung ohne Dividenden über 1 und 5 Jahre (für die Rückrechnung der Anteile)."""
+        try:
+            reihe, jetzt = _kurse(hole, sym, "6y")
+            return {j: jetzt / _vor(reihe, 365 * j + (j > 1)) - 1 for j in (1, 5)}
+        except Exception:  # noqa: BLE001
+            return {}
     for region, liste in SEKTOREN.items():
         zeilen = []
         for name, sym in liste:
@@ -276,6 +284,14 @@ def sektoren(daten, hole=None, crumb=None):
                 k = _kennzahlen(daten[sym]["reihe"])
                 zeilen.append({"name": name, "symbol": sym, "anteil": gewichte.get(region, {}).get(name),
                                **{f: k[f] for f in ("t1", "w1", "m1", "ytd", "j1", "j5", "j10")}})
+        # Anteile vor 1 und 5 Jahren geschätzt: heutiger Anteil geteilt durch die Kursveränderung seither, neu auf 100 % gerechnet
+        renditen = {z["symbol"]: kursrendite(z["symbol"]) for z in zeilen if z["anteil"]}
+        for j in (1, 5):
+            roh = {z["symbol"]: z["anteil"] / (1 + renditen[z["symbol"]][j]) for z in zeilen
+                   if z["anteil"] and renditen.get(z["symbol"], {}).get(j) is not None}
+            summe = sum(roh.values())
+            for z in zeilen:
+                z[f"anteil_j{j}"] = round(roh[z["symbol"]] / summe * 100, 2) if z["symbol"] in roh and len(roh) == len(renditen) else None
         aus["regionen"][region] = zeilen
     if not any(aus["regionen"].values()):
         raise RuntimeError("keine Sektordaten")
@@ -305,18 +321,37 @@ def shiller():
     zellen = xls_lesen.blatt(lies(("https:" + url) if url.startswith("//") else url), "Data")
     kopf = next(r for (r, c), v in zellen.items() if c == 0 and v == "Date")  # Kopfzeile der Datentabelle
     spalte = next(c for (r, c), v in zellen.items() if r == kopf and v == "CAPE")
-    reihe = []
+    # Spalten der Datentabelle: 0 Datum, 1 Kurs, 2 Dividenden (12 Monate), 3 Gewinne (12 Monate), 6 Rendite 10J-Staatsanleihe
+    reihen = {k: [] for k in ("cape", "kgv", "gewinn", "dividende", "zins", "praemie")}
+    zahl = lambda r, c: zellen.get((r, c)) if isinstance(zellen.get((r, c)), float) else None
     for r in sorted({r for r, _ in zellen if r > kopf}):
-        d, w = zellen.get((r, 0)), zellen.get((r, spalte))
-        if isinstance(d, float) and isinstance(w, float):
-            jahr, monat = int(d), round((d - int(d)) * 100)
-            if 1 <= monat <= 12:
-                reihe.append((f"{jahr}-{monat:02d}-01", round(w, 2)))
+        d = zahl(r, 0)
+        if d is None:
+            continue
+        jahr, monat = int(d), round((d - int(d)) * 100)
+        if not 1 <= monat <= 12:
+            continue
+        tag = f"{jahr}-{monat:02d}-01"
+        p, dv, e, z, c = zahl(r, 1), zahl(r, 2), zahl(r, 3), zahl(r, 6), zahl(r, spalte)
+        if c:
+            reihen["cape"].append((tag, round(c, 2)))
+        if p and e and e > 0:
+            reihen["kgv"].append((tag, round(p / e, 2)))
+            reihen["gewinn"].append((tag, round(e / p * 100, 2)))
+            if z is not None:
+                reihen["praemie"].append((tag, round(e / p * 100 - z, 2)))
+        if p and dv:
+            reihen["dividende"].append((tag, round(dv / p * 100, 2)))
+        if z is not None:
+            reihen["zins"].append((tag, round(z, 2)))
+    reihe = reihen["cape"]
     if len(reihe) < 1000:
         raise RuntimeError("Shiller: zu wenige Werte")
     werte = [w for _, w in reihe]
+    kennzahlen = {k: {"wert": v[-1][1], "stand": v[-1][0], "mittel": round(sum(w for _, w in v) / len(v), 2)} for k, v in reihen.items() if v}
     return {"teil": "shiller", "stand": reihe[-1][0], "wert": reihe[-1][1], "mittel": round(sum(werte) / len(werte), 1),
-            "hoch": max(reihe, key=lambda x: x[1]), "tief": min(reihe, key=lambda x: x[1]), "reihe": reihe}
+            "hoch": max(reihe, key=lambda x: x[1]), "tief": min(reihe, key=lambda x: x[1]), "reihe": reihe,
+            "reihen": {k: v for k, v in reihen.items() if k != "cape"}, "kennzahlen": kennzahlen}
 
 
 def _wochenreihe20(hole, symbol):
@@ -382,9 +417,9 @@ BUFFETT_HOECHSTJAHR = {"IND": 2024}
 EZB = "https://data-api.ecb.europa.eu/service/data/"
 
 
-def _kurse(hole, symbol):
-    """Schlusskurse ohne Dividendenbereinigung der letzten drei Jahre als [(date, wert)], dazu der laufende Kurs."""
-    j = hole(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?range=3y&interval=1d")["chart"]["result"][0]
+def _kurse(hole, symbol, zeitraum="3y"):
+    """Schlusskurse ohne Dividendenbereinigung (Standard: drei Jahre) als [(date, wert)], dazu der laufende Kurs."""
+    j = hole(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?range={zeitraum}&interval=1d")["chart"]["result"][0]
     tz = dt.timezone(dt.timedelta(seconds=j["meta"].get("gmtoffset", 0)))
     reihe = [(dt.datetime.fromtimestamp(t, tz).date(), float(w)) for t, w in zip(j.get("timestamp") or [], j["indicators"]["quote"][0].get("close") or []) if w is not None]
     return reihe, j["meta"].get("regularMarketPrice") or reihe[-1][1]

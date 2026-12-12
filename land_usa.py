@@ -29,7 +29,7 @@ MTS9 = (FISCAL + "/v1/accounting/mts/mts_table_9?fields=record_date,classificati
         "&page%5Bsize%5D=10000")
 JAHRE = 10
 AB = dt.date(dt.date.today().year - JAHRE, 1, 1).isoformat()
-TEILE = ("gesamt", "haushalte", "schulden", "ausland", "dsr", "zinslast", "staatsschuld_tag")
+TEILE = ("gesamt", "haushalte", "schulden", "ausland", "dsr", "zinslast", "staatsschuld_tag", "buffett")
 
 
 def _hole(url, versuche=3):
@@ -82,7 +82,7 @@ def _kennzahl(reihe, prozent=True):
 class Z1:
     """Tabellen der Finanzierungsrechnung; Reihen in Mio. USD, Abruf nach Code (z. B. 'FL152090005.Q')."""
 
-    TABELLEN = ("S1M_b", "S1M_r", "D3_s", "F3_2_s", "S1_1_i_q")
+    TABELLEN = ("S1M_b", "S1M_r", "D3_s", "F3_2_s", "S1_1_i_q", "F51_1_s")
 
     def __init__(self, roh):
         self.reihen = {}
@@ -110,7 +110,14 @@ class Z1:
     def bip(self):
         """BIP der letzten vier Quartale, Mio. USD."""
         q = self("FU086902005.Q")
-        return [(q[i][0], sum(w for _, w in q[i - 3:i + 1])) for i in range(3, len(q))]
+        aus = []
+        for i, (d, w) in enumerate(q):
+            tage = lambda a, b: (dt.date.fromisoformat(q[b][0]) - dt.date.fromisoformat(q[a][0])).days
+            if i >= 4 and all(tage(k - 1, k) < 100 for k in range(i - 3, i + 1)):  # auch der erste der vier ist ein Quartalswert
+                aus.append((d, sum(x for _, x in q[i - 3:i + 1])))  # vier Quartale
+            elif i >= 1 and tage(i - 1, i) > 300:
+                aus.append((d, w))  # in den frühen Jahren nur Jahreswerte
+        return aus
 
 
 def _h6_m2():
@@ -297,6 +304,17 @@ def staatsschuld_tag():
             "t30": round((g / vor30 - 1) * 100, 2) if vor30 else None, "reihe": list(monat.values())}
 
 
+# Buffett-Indikator als Verlauf: Börsenwert der Aktien aller US-Unternehmen ohne Finanzsektor (kotiert und nicht
+# kotiert, Marktwert, Fed Z.1 Tabelle L.224 Zeile 2) geteilt durch das BIP der letzten vier Quartale. Diese Abgrenzung
+# ist seit 1945 einheitlich; die Reihe nur der kotierten Firmen enthält bis 1996 auch nicht kotierte.
+def buffett(z1):
+    bip = dict(z1.bip())
+    reihe = [(d, round(w / bip[d] * 100, 1)) for d, w in z1("LM103164105.Q") if d in bip]
+    werte = [w for _, w in reihe]
+    return {"teil": "buffett", "stand": reihe[-1][0], "wert": reihe[-1][1], "mittel": round(sum(werte) / len(werte), 1),
+            "hoch": max(reihe, key=lambda x: x[1]), "reihe": reihe}
+
+
 # ---------------------------------------------------------------- Gesamt
 
 
@@ -305,7 +323,7 @@ def usa(sicher):
     z1 = sicher(lambda _: Z1(_hole(Z1_ZIP)), "Fed Z.1")
     teile = []
     if z1:
-        for fn in (gesamt, haushalte, schulden, ausland):
+        for fn in (gesamt, haushalte, schulden, ausland, buffett):
             teile.append(sicher(lambda _, fn=fn: fn(z1), f"USA {fn.__name__}"))
     for fn in (dsr, zinslast, staatsschuld_tag):
         teile.append(sicher(lambda _, fn=fn: fn(), f"USA {fn.__name__}"))

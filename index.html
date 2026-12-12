@@ -414,14 +414,15 @@
   <section class="mu-abschnitt" id="sektoren" data-unterseite>
     <div class="mu-h2">
       <h2>Sektoren</h2>
-      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Sektoren">i<span class="mu-info-text" role="tooltip">Die Branchen des S&amp;P 500 in einer Kachelkarte: Die Fläche jeder Kachel zeigt den Anteil des Sektors am Börsenwert des Index, die Farbe seine Wertentwicklung im gewählten Zeitraum (grün gestiegen, rot gefallen; je kräftiger, desto stärker im Vergleich zu den anderen Sektoren). Anteile: Sektorgewichte des SPDR S&amp;P 500 ETF laut Yahoo Finance. Wertentwicklung einschliesslich Dividenden, gemessen an den Select-Sector-SPDR-ETF (Kommunikation erst ab Juni 2018, deshalb ohne 10 Jahre; die Kachel ist dann grau). Die Tabelle darunter zeigt alle Zahlen; ein Klick auf eine Spaltenüberschrift sortiert (erst absteigend, dann aufsteigend, dann wieder nach Anteil).</span></span>
+      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Sektoren">i<span class="mu-info-text" role="tooltip">Die Branchen des S&amp;P 500 in einer Kachelkarte: Die Fläche jeder Kachel zeigt den Anteil des Sektors am Börsenwert des Index, die Farbe seine Wertentwicklung im gewählten Zeitraum (grün gestiegen, rot gefallen; je kräftiger, desto stärker im Vergleich zu den anderen Sektoren). Anteile: Sektorgewichte des SPDR S&amp;P 500 ETF laut Yahoo Finance. Wertentwicklung einschliesslich Dividenden, gemessen an den Select-Sector-SPDR-ETF (Kommunikation erst ab Juni 2018, deshalb ohne 10 Jahre; die Kachel ist dann grau). Bei 1J und 5J zeigt die Fläche den Anteil von damals: geschätzt, indem der heutige Anteil durch die Kursentwicklung des Sektors seither geteilt und neu auf 100 % gerechnet wird. Umgruppierungen (2018 wechselten etwa Alphabet und Meta von Technologie zu Kommunikation, 2023 Visa und Mastercard von Technologie zu Finanzen) sowie Wechsel im Index sind darin nicht berücksichtigt; über 10 Jahre bleibt deshalb die heutige Fläche. Die Tabelle darunter zeigt alle Zahlen; ein Klick auf eine Spaltenüberschrift sortiert (erst absteigend, dann aufsteigend, dann wieder nach Anteil).</span></span>
       <span class="mu-schieben" aria-label="Abschnitt verschieben"><button type="button" data-schritt="-1" aria-label="Nach oben">▲</button><button type="button" data-schritt="1" aria-label="Nach unten">▼</button></span>
     </div>
     <div class="mu-karte">
       <div class="mu-karte-kopf"><h3>Fläche nach Anteil am Index, Farbe nach Wertentwicklung</h3><div class="mu-reiter" role="tablist" aria-label="Zeitraum" data-draw="sektorzeit" data-source="aktienmarkt"></div></div>
       <div class="mu-kachelkarte" data-draw="sektorkarte" data-source="aktienmarkt">—</div>
+      <p class="mu-karte-text" data-draw="sektorhinweis" data-source="aktienmarkt"></p>
     </div>
-    <div class="mu-zinsen mu-rollen"><table class="mu-tab mu-sektortab"><thead><tr><th data-sort="name">Sektor</th><th data-sort="anteil">Anteil</th><th data-sort="t1">1T</th><th data-sort="w1">1W</th><th data-sort="m1">1M</th><th data-sort="ytd">YTD</th><th data-sort="j1">1J</th><th data-sort="j5">5J</th><th data-sort="j10">10J</th></tr></thead><tbody data-draw="sektoren" data-source="aktienmarkt"></tbody></table></div>
+    <div class="mu-zinsen mu-rollen"><table class="mu-tab mu-sektortab"><thead><tr><th data-sort="name">Sektor</th><th data-sort="anteil">Anteil</th><th data-sort="anteil_j5">vor 5J</th><th data-sort="t1">1T</th><th data-sort="w1">1W</th><th data-sort="m1">1M</th><th data-sort="ytd">YTD</th><th data-sort="j1">1J</th><th data-sort="j5">5J</th><th data-sort="j10">10J</th></tr></thead><tbody data-draw="sektoren" data-source="aktienmarkt"></tbody></table></div>
   </section>
 
   <section class="mu-abschnitt" id="titel">
@@ -473,10 +474,12 @@
       <span class="mu-schieben" aria-label="Abschnitt verschieben"><button type="button" data-schritt="-1" aria-label="Nach oben">▲</button><button type="button" data-schritt="1" aria-label="Nach unten">▼</button></span>
     </div>
     <div class="mu-zinsen mu-rollen"><table class="mu-tab mu-bewertab"><thead><tr><th data-sort="name">Markt</th><th data-sort="kgv">KGV <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu KGV" data-hinweis="Kurs-Gewinn-Verhältnis: wie viele Jahresgewinne der heutige Kurs kostet. Ein KGV von 20 heisst, für 1 Dollar Gewinn zahlt man 20 Dollar. Je höher, desto teurer. Gewinne der letzten zwölf Monate laut Yahoo Finance, gemessen am Länder-ETF; andere Anbieter rechnen teils mit erwarteten Gewinnen und kommen auf andere Werte.">i</span></th><th data-sort="dividende">Dividendenrendite <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Dividendenrendite" data-hinweis="Was die Firmen in den letzten zwölf Monaten bar an die Aktionäre ausgeschüttet haben, geteilt durch den Kurs. Selbst berechnet aus den Ausschüttungen des Länder-ETF. Für Indien fehlen die Angaben.">i</span></th><th data-sort="gewinn">Gewinnrendite <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Gewinnrendite" data-hinweis="Das KGV umgedreht und in Prozent ausgedrückt: 100 geteilt durch das KGV. Sie zeigt, wie viel Gewinn die Firmen je 100 Dollar Börsenwert im Jahr erzielen; ein KGV von 20 ergibt 5 %. So lässt sich eine Aktie wie ein Zins lesen und direkt mit einer Anleihe vergleichen. Nur ein Teil des Gewinns wird ausgeschüttet (Dividende), der Rest bleibt in der Firma.">i</span></th><th data-sort="anl">10J Staatsanleihe <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu 10J Staatsanleihe" data-hinweis="Der Zins, den der Staat für zehn Jahre bezahlt. Er gilt als fast sicher und ist deshalb der Massstab, an dem sich Aktien messen lassen müssen. Jeweils im selben Währungsraum: USA und Welt mit US-Staatsanleihe, Eurozone mit deutscher Bundesanleihe, sonst die des Landes. Für Taiwan, Indien und Südkorea fehlt eine frei abrufbare Rendite.">i</span></th><th data-sort="praemie">Risikoprämie <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Risikoprämie" data-hinweis="Gewinnrendite minus Zins der Staatsanleihe, in Prozentpunkten (Pp): der Mehrertrag, den Aktien gegenüber der sicheren Anleihe bieten, als Lohn für ihr höheres Risiko. Je kleiner die Prämie, desto teurer sind Aktien im Vergleich; ist sie negativ, bringt die Anleihe mehr als die Gewinne der Firmen. Grün ab 1,5 Pp, rot unter null.">i</span></th><th data-sort="buffett">Buffett-Indikator <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Buffett-Indikator" data-hinweis="Börsenwert aller kotierten Firmen eines Landes geteilt durch seine jährliche Wirtschaftsleistung (BIP). Warren Buffett nannte ihn 2001 das wohl beste Einzelmass dafür, wie hoch ein Markt bewertet ist. Über 100 % heisst: Die Börse ist mehr wert als ein ganzes Jahr Wirtschaftsleistung. Zwischen Ländern nur bedingt vergleichbar: Die Schweiz oder die USA haben viele Weltkonzerne, die ihr Geld grösstenteils im Ausland verdienen; anderswo sind viele Firmen gar nicht an der Börse. Aussagekräftiger ist der Vergleich mit früheren Werten desselben Landes. Grundlage: Weltbank (Stand Jahresende) und EZB für die Eurozone (monatlich), seither mit der Kursänderung eines breiten Index fortgeschrieben (Stichtag und Index beim Darüberfahren über den Wert). Das Wachstum des BIP seit dem Stichtag ist nicht berücksichtigt, der Wert deshalb eher etwas zu hoch. Für Grossbritannien und Taiwan gibt es keinen frei abrufbaren Wert, für den Nasdaq 100 keinen eigenen (er gehört zum US-Markt). Indien beruht auf Ende 2024: Die Weltbank nennt für 2025 267 %, etwa doppelt so viel wie andere Quellen (CEIC, GuruFocus: rund 120 bis 135 %).">i</span></th></tr></thead><tbody data-draw="bewertung" data-source="aktienmarkt zinsen"></tbody></table></div>
-    <div class="mu-karte mu-shiller" data-draw="shillerkarte" data-source="aktienmarkt">
-      <h3>Shiller-KGV des S&amp;P 500 seit 1881 <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zum Shiller-KGV" data-hinweis="Kurs des S&amp;P 500 geteilt durch den Durchschnitt der Gewinne der letzten zehn Jahre, alles um die Teuerung bereinigt (englisch CAPE, entwickelt von Robert Shiller und John Campbell). Der Durchschnitt über zehn Jahre glättet die Schwankungen der Gewinne über einen ganzen Konjunkturzyklus; so lässt sich die Bewertung über mehr als ein Jahrhundert vergleichen. Hohe Werte gingen in der Vergangenheit eher tieferen Renditen in den folgenden zehn Jahren voraus, eignen sich aber nicht, um den Zeitpunkt eines Rückgangs vorherzusagen. Monatswerte aus Robert Shillers Datentabelle (shillerdata.com); der laufende Monat beruht auf einem einzelnen Tageskurs und geschätzter Teuerung.">i</span></h3>
-      <p class="mu-karte-text" data-draw="shillertext" data-source="aktienmarkt">—</p>
-      <div class="mu-linienchart" data-draw="shillerchart" data-source="aktienmarkt">—</div>
+    <div class="mu-karte mu-shiller" data-draw="shillerkarte" data-source="aktienmarkt usa">
+      <div class="mu-karte-kopf"><h3>Bewertung des US-Aktienmarkts im Verlauf <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zum Bewertungsverlauf" data-hinweis="Drei Gruppen, jeweils per Knopf: Verhältnisse (Shiller-KGV und KGV), Renditen in Prozent (Gewinnrendite, Dividendenrendite, 10-jährige US-Staatsanleihe, Risikoprämie) und der Buffett-Indikator. Shiller-KGV: Kurs des S&amp;P 500 geteilt durch den Durchschnitt der Gewinne der letzten zehn Jahre, um die Teuerung bereinigt (entwickelt von Robert Shiller und John Campbell); hohe Werte gingen eher tieferen Renditen in den folgenden zehn Jahren voraus, sagen aber nichts über den Zeitpunkt eines Rückgangs. KGV, Gewinn- und Dividendenrendite: aus Kurs, Gewinnen und Dividenden der letzten zwölf Monate laut Shillers Datentabelle (ausgewiesene Gewinne nach US-Rechnungslegung, monatlich seit 1871; die Gewinne erscheinen mit einigen Monaten Verzögerung). Yahoo meldet für den SPDR S&amp;P 500 ETF ein tieferes KGV (Tabelle oben), weil es anders abgegrenzte Gewinne verwendet. Das KGV springt 2009 auf über 100, weil die Gewinne in der Finanzkrise einbrachen. Risikoprämie: Gewinnrendite minus Zins der Staatsanleihe. Buffett-Indikator: Börsenwert aller US-Unternehmen ohne Finanzsektor (kotiert und nicht kotiert) geteilt durch das BIP, vierteljährlich seit 1947 laut Fed (Finanzierungsrechnung Z.1); diese Abgrenzung ist über die ganze Zeit einheitlich, ergibt aber einen anderen Wert als der Buffett-Indikator in der Tabelle oben (Weltbank: nur börsenkotierte Firmen, auch Banken und Versicherungen). Gestrichelt: Durchschnitt über die ganze verfügbare Zeit.">i</span></h3><div class="mu-reiter" role="tablist" aria-label="Zeitraum" data-draw="bvzeit" data-source="aktienmarkt"></div></div>
+      <div class="mu-reiter" role="tablist" aria-label="Kennzahlengruppe" data-draw="bvgruppe" data-source="aktienmarkt"></div>
+      <div class="mu-laender" data-draw="bvknoepfe" data-source="aktienmarkt usa"></div>
+      <p class="mu-karte-text" data-draw="bvtext" data-source="aktienmarkt usa">—</p>
+      <div class="mu-linienchart" data-draw="bvchart" data-source="aktienmarkt usa">—</div>
     </div>
   </section>
 
@@ -2169,11 +2172,14 @@
     dash.draw('sektorkarte', (el) => {
       const zeilen = sektorZeilen(); if (!zeilen) { bereit(el, 'sektoren'); return; }
       el.classList.remove('dash-skeleton');
+      // 1J und 5J: Fläche nach dem zurückgerechneten Anteil von damals, sonst nach dem heutigen
+      const damals = ['j1', 'j5'].includes(sek.feld) && zeilen.every((z) => !z.anteil || z['anteil_' + sek.feld] != null) ? 'anteil_' + sek.feld : null;
+      const groesse = (z) => damals ? z[damals] : z.anteil;
       const mit = zeilen.filter((z) => z.anteil);
       if (!mit.length) { el.replaceChildren(MU.neu('div', 'mu-fehler', 'Keine Sektorgewichte verfügbar')); return; }
       const breite = Math.max(300, el.clientWidth || 700), hoehe = breite < 560 ? 380 : 420;
       el.style.height = hoehe + 'px';
-      const wurzel = d3.hierarchy({kinder: mit}, (d) => d.kinder).sum((d) => d.anteil || 0).sort((a, b) => b.value - a.value);
+      const wurzel = d3.hierarchy({kinder: mit}, (d) => d.kinder).sum((d) => groesse(d) || 0).sort((a, b) => b.value - a.value);
       d3.treemap().size([breite, hoehe]).paddingInner(0).round(true)(wurzel);
       const max = d3.max(mit, (z) => Math.abs(z[sek.feld] || 0));
       const zeitname = SEKZEIT.find(([f]) => f === sek.feld)[1];
@@ -2181,14 +2187,20 @@
         const z = b.data, w = b.x1 - b.x0, h = b.y1 - b.y0;
         const k = MU.neu('div', 'mu-kk' + (w > 220 && h > 120 ? ' mu-gross' : w < 110 ? ' mu-klein' : ''));
         Object.assign(k.style, {left: b.x0 + 'px', top: b.y0 + 'px', width: w + 'px', height: h + 'px', background: farbe(z[sek.feld], max)});
-        k.title = z.name + ': ' + MU.anteil(z.anteil) + ' des Index, ' + zeitname + ' ' + MU.prozent(z[sek.feld]) + ' (' + z.symbol + ')';
+        const vorher = damals ? z[damals] : null, diff = vorher != null ? z.anteil - vorher : null;
+        const pp = (v) => (v > 0 ? '+' : v < 0 ? '−' : '±') + f1.format(Math.abs(v)) + ' Pp';
+        k.title = z.name + ': ' + (damals ? 'vor ' + zeitname + ' geschätzt ' + MU.anteil(vorher) + ' des Index, heute ' + MU.anteil(z.anteil) + ' (' + pp(diff) + ')' : MU.anteil(z.anteil) + ' des Index') + ', ' + zeitname + ' ' + MU.prozent(z[sek.feld]) + ' (' + z.symbol + ')';
         if (w > 34 && h > 24) {
           k.append(MU.neu('b', null, z.name));
           if (h > 40) k.append(MU.neu('span', null, MU.prozent(z[sek.feld])));
-          if (h > 58) k.append(MU.neu('span', null, MU.anteil(z.anteil) + (w > 130 ? ' des Index' : '')));
+          if (h > 58) k.append(MU.neu('span', null, damals ? MU.anteil(vorher) + (w > 130 ? ' (heute ' + MU.anteil(z.anteil) + ', ' + pp(diff) + ')' : ' (' + pp(diff) + ')') : MU.anteil(z.anteil) + (w > 130 ? ' des Index' : '')));
         }
         return k;
       }));
+    });
+    dash.draw('sektorhinweis', (el) => {
+      el.textContent = ['j1', 'j5'].includes(sek.feld) ? 'Fläche: geschätzter Anteil am Index vor ' + (sek.feld === 'j1' ? '1 Jahr' : '5 Jahren') + ', in Klammern der heutige Anteil und die Veränderung in Prozentpunkten (Pp). Zurückgerechnet aus der Kursentwicklung; Umgruppierungen und Wechsel im Index sind nicht berücksichtigt.'
+        : sek.feld === 'j10' ? 'Fläche: heutiger Anteil. Über 10 Jahre lässt sich der Anteil von damals nicht sinnvoll zurückrechnen, weil 2018 und 2023 grosse Firmen den Sektor gewechselt haben.' : 'Fläche: heutiger Anteil am Index.';
     });
     dash.draw('sektoren', (tbody) => {
       const zeilen = sektorZeilen(); if (!zeilen) { bereit(tbody, 'sektoren', true); return; }
@@ -2198,7 +2210,8 @@
       tbody.replaceChildren(...sortiere(zeilen, sek.sort).map((z) => {
         const tr = MU.neu('tr');
         const name = MU.neu('td', null, z.name); name.title = z.symbol;
-        tr.append(name, MU.neu('td', null, z.anteil == null ? '—' : MU.anteil(z.anteil)), ...felder.map((f) => {
+        const v5 = MU.neu('td', 'mu-klein', z.anteil_j5 == null ? '—' : MU.anteil(z.anteil_j5)); v5.title = 'Geschätzter Anteil vor 5 Jahren';
+        tr.append(name, MU.neu('td', null, z.anteil == null ? '—' : MU.anteil(z.anteil)), v5, ...felder.map((f) => {
           const td = MU.neu('td', 'mu-heat', MU.prozent(z[f]));
           if (z[f] != null) {
             const a = Math.min(1, Math.abs(z[f]) / max[f]) * 0.55 + 0.05;
@@ -2213,19 +2226,80 @@
     // Shiller-KGV des S&P 500 (nur auf der USA-Seite)
     const nurUsa = () => !!(MU.seite && MU.seite.id === 'aktien/usa');
     dash.draw('shillerkarte', (el) => { el.style.display = nurUsa() && teil('shiller') ? '' : 'none'; });
-    dash.draw('shillertext', (el) => {
-      const t = teil('shiller'); if (!t || !nurUsa()) { el.textContent = ''; return; }
-      const monat = (iso) => new Intl.DateTimeFormat('de-CH', {month: 'long', year: 'numeric', timeZone: 'UTC'}).format(new Date(iso + 'T00:00:00Z'));
-      el.replaceChildren(document.createTextNode('Aktuell '), MU.neu('b', null, f1.format(t.wert)), document.createTextNode(' (' + monat(t.stand) + '), '
-        + f1.format(t.wert / t.mittel) + '-mal so hoch wie der Durchschnitt seit 1881 (' + f1.format(t.mittel) + '). Höchststand ' + f1.format(t.hoch[1]) + ' im ' + monat(t.hoch[0])
-        + (/^(1999|2000)/.test(t.hoch[0]) ? ' (vor dem Platzen der Technologieblase)' : '') + ', Tiefststand ' + f1.format(t.tief[1]) + ' im ' + monat(t.tief[0]) + '.'));
+    // Bewertungsverlauf (USA): Gruppen Verhältnisse, Renditen, Buffett-Indikator; Reihen per Knopf zuschaltbar
+    const BV = {
+      verh: {name: 'Verhältnisse', reihen: [['cape', 'Shiller-KGV', '#5b9cf6'], ['kgv', 'KGV (12 Monate)', '#e8a33d']], start: ['cape'], einheit: ''},
+      rend: {name: 'Renditen in %', reihen: [['gewinn', 'Gewinnrendite', '#3fbf7f'], ['dividende', 'Dividendenrendite', '#ffd166'], ['zins', '10J US-Staatsanleihe', '#c678dd'], ['praemie', 'Risikoprämie', '#f0605d']], start: ['gewinn', 'zins'], einheit: ' %'},
+      buff: {name: 'Buffett-Indikator', reihen: [['buffett', 'Buffett-Indikator (Fed)', '#56b6c2']], start: ['buffett'], einheit: ' %'},
+    };
+    const bv = {gruppe: 'verh', jahre: 50, sichtbar: {verh: new Set(BV.verh.start), rend: new Set(BV.rend.start), buff: new Set(BV.buff.start)}};
+    const bvMonat = (iso) => new Intl.DateTimeFormat('de-CH', {month: 'short', year: 'numeric', timeZone: 'UTC'}).format(new Date(iso + 'T00:00:00Z'));
+    const bvDaten = (key) => {
+      const sh = teil('shiller'), u = dash.data('usa');
+      if (key === 'buffett') {
+        const b = u.status === 'ok' ? u.data.find((x) => x.teil === 'buffett') : null;
+        return b ? {reihe: b.reihe, wert: b.wert, stand: b.stand, mittel: b.mittel} : null;
+      }
+      if (!sh || !sh.kennzahlen) return null;
+      const k = sh.kennzahlen[key];
+      return k ? {reihe: key === 'cape' ? sh.reihe : sh.reihen[key], ...k} : null;
+    };
+    dash.draw('bvzeit', (el) => {
+      if (!teil('shiller') || !nurUsa()) { el.replaceChildren(); return; }
+      el.replaceChildren(...[[20, '20 J'], [50, '50 J'], [999, 'Alle']].map(([j, n]) => {
+        const b = MU.neu('button', null, n); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(bv.jahre === j));
+        b.addEventListener('click', () => { bv.jahre = j; dash.neuZeichnen(); });
+        return b;
+      }));
     });
-    dash.draw('shillerchart', (el) => {
-      const t = teil('shiller'); if (!t || !nurUsa()) { el.replaceChildren(); return; }
+    dash.draw('bvgruppe', (el) => {
+      if (!teil('shiller') || !nurUsa()) { el.replaceChildren(); return; }
+      el.replaceChildren(...Object.entries(BV).map(([k, g]) => {
+        const b = MU.neu('button', null, g.name); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(bv.gruppe === k));
+        b.addEventListener('click', () => { bv.gruppe = k; dash.neuZeichnen(); });
+        return b;
+      }));
+    });
+    dash.draw('bvknoepfe', (el) => {
+      const g = BV[bv.gruppe];
+      if (!teil('shiller') || !nurUsa() || g.reihen.length < 2) { el.replaceChildren(); return; }
+      const an = bv.sichtbar[bv.gruppe];
+      el.replaceChildren(...g.reihen.map(([k, n, f]) => {
+        const b = MU.neu('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(an.has(k)));
+        const p = MU.neu('i'); p.style.background = f; b.append(p, document.createTextNode(n));
+        b.addEventListener('click', () => { an.has(k) ? an.delete(k) : an.add(k); dash.neuZeichnen(); });
+        return b;
+      }));
+    });
+    dash.draw('bvtext', (el) => {
+      if (!teil('shiller') || !nurUsa()) { el.textContent = ''; return; }
+      const g = BV[bv.gruppe], teile = [];
+      g.reihen.forEach(([k, n]) => {
+        const d = bvDaten(k); if (!d) return;
+        if (teile.length) teile.push(document.createTextNode(' · '));
+        teile.push(document.createTextNode(n + ' '), MU.neu('b', null, f1.format(d.wert) + g.einheit),
+          document.createTextNode(' (' + bvMonat(d.stand) + '; Durchschnitt ' + f1.format(d.mittel) + g.einheit + ')'));
+      });
+      el.replaceChildren(...teile);
+    });
+    dash.draw('bvchart', (el) => {
+      if (!teil('shiller') || !nurUsa()) { el.replaceChildren(); return; }
       el.classList.remove('dash-skeleton');
-      requestAnimationFrame(() => MU.linien(el, [{name: 'Shiller-KGV', farbe: '#5b9cf6', punkte: t.reihe},
-        {name: 'Durchschnitt seit 1881', farbe: '#8794a6', gestrichelt: true, punkte: [[t.reihe[0][0], t.mittel], [t.reihe[t.reihe.length - 1][0], t.mittel]]}],
-        {fmt: (v) => v == null ? '—' : f1.format(v), achse: (v) => g0.format(v), datum: (d) => new Intl.DateTimeFormat('de-CH', {month: 'short', year: 'numeric', timeZone: 'UTC'}).format(new Date(d + 'T00:00:00Z')), links: 36}));
+      const g = BV[bv.gruppe], an = bv.sichtbar[bv.gruppe];
+      const ab = new Date(); ab.setUTCFullYear(ab.getUTCFullYear() - bv.jahre); const abIso = ab.toISOString().slice(0, 10);
+      const reihen = [];
+      g.reihen.filter(([k]) => an.has(k)).forEach(([k, n, f]) => {
+        const d = bvDaten(k); if (!d) return;
+        const p = d.reihe.filter(([t]) => t >= abIso); if (p.length < 2) return;
+        reihen.push({name: n, farbe: f, punkte: p});
+        if (an.size <= 2) reihen.push({name: 'Durchschnitt ' + n, farbe: f, gestrichelt: true, punkte: [[p[0][0], d.mittel], [p[p.length - 1][0], d.mittel]]});
+      });
+      if (!reihen.length) { el.replaceChildren(MU.neu('div', 'mu-fehler', bv.gruppe === 'buff' ? 'Buffett-Verlauf noch nicht geladen' : 'Keine Reihe eingeblendet; oben eine anklicken.')); return; }
+      el._versteckt = new Set();
+      requestAnimationFrame(() => {
+        MU.linien(el, reihen, {fmt: (v) => v == null ? '—' : f1.format(v) + g.einheit, achse: (v) => g0.format(v) + g.einheit, datum: bvMonat, links: bv.gruppe === 'verh' ? 36 : 48, ohneNull: bv.gruppe === 'verh'});
+        el.querySelectorAll('.mu-umschalter').forEach((sp) => { sp.classList.remove('mu-umschalter'); sp.removeAttribute('role'); sp.removeAttribute('tabindex'); sp.removeAttribute('title'); sp.replaceWith(sp.cloneNode(true)); });
+      });
     });
 
     // Risiko: VIX über bis zu 20 Jahre, weitere Schwankungsindizes per Knopf dazuschalten

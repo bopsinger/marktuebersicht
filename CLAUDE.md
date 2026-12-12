@@ -15,8 +15,8 @@ Diese Datei liest jede neue Sitzung zuerst. Sie beschreibt, wie das Projekt aufg
 
 Finanz-Übersicht, öffentlich unter https://bopsinger.github.io/marktuebersicht/ (GitHub Pages). Statische Seite; Daten als JSON-Dateien.
 
-- **Startseite**: Sektionen news, anlageklassen, indizes, titel, umsatz, rohstoffe, zinsen, makro, laender (Länderübersicht USA), krypto.
-- **Unterseiten** (Adresse mit `#/`): `#/aktien` (indizes, weltmarkt, titel, bewertung, stress; Reihenfolge = Reihenfolge im HTML) mit 11 Marktseiten `#/aktien/usa` usw.; `#/immobilien` (immowelt, wohnpreise, gewerbepreise, reits); `#/rohstoffe` (rohwelt, terminkurven, verhaeltnisse, rohstoffe); `#/anleihen` (anleihewelt, zinsen, staatsrenditen, zinsvergleich, kreditrisiko) mit 14 Länderseiten `#/anleihen/usa` usw. (Sektion anleiheland); `#/gold`, `#/silber`, `#/krypto` zeigen vorerst die Sektionen der Startseite.
+- **Startseite**: Sektionen news, anlageklassen, indizes, titel, umsatz, rohstoffe, zinsen, krypto; Knopf „Makro ›“ führt zur Makro-Seite.
+- **Unterseiten** (Adresse mit `#/`): `#/aktien` (indizes, weltmarkt, titel, bewertung, stress; Reihenfolge = Reihenfolge im HTML) mit 11 Marktseiten `#/aktien/usa` usw. (USA ist die Vorlage für die übrigen Märkte: indizes mit Dow und S&P 500 gleich gewichtet, sektoren als Kachelkarte, titel, umsatz, bewertung mit Verlaufsdiagramm aus Shiller-Daten und Fed-Buffett-Indikator (Teil `buffett` in usa.json), stress); `#/immobilien` (immowelt, wohnpreise, gewerbepreise, reits); `#/rohstoffe` (rohwelt, terminkurven, verhaeltnisse, rohstoffe); `#/makro` (makro: IWF-Tabelle, laender: Länderübersicht USA); `#/anleihen`, `#/gold`, `#/silber`, `#/krypto` zeigen vorerst die Sektionen der Startseite.
 - Sektionen mit dem Attribut `data-unterseite` erscheinen nur auf Unterseiten.
 - **Einbettung** auf fremden Websites: `?einbetten=1&abschnitte=id,id#/seite` bzw. `einbetten.js`; Anleitung in `EINBETTUNG.md`.
 - **Lizenzstatus der Datenquellen**: `QUELLEN.md`. Grundsatz bis zum MVP: weiter ausbauen, neue Bausteine bevorzugt aus offenen Quellen (Status „offen“); gesperrte Quellen (Yahoo, CNBC) nur für den Prototyp.
