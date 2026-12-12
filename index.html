@@ -2587,7 +2587,7 @@
     });
 
     // 2 Wohnpreise: nominal oder real, Tabelle und Verlauf mit ein- und ausblendbaren Ländern
-    const wohn = {art: 'real', sichtbar: new Set(['XW', 'US', 'CN', 'DE', 'CH', 'GB', 'ES'])};
+    const wohn = {art: 'real', sichtbar: new Set(['XW', 'US', 'CN'])};
     const LFARBE = ['#e4e9f0', '#a0a8ff', '#c678dd', '#ffd166', '#5b9cf6', '#f0605d', '#3fbf7f', '#e8a33d', '#56b6c2', '#e06c9f', '#98c379', '#d19a66', '#8ecae6', '#b8b8b8', '#f78fb3', '#7bdff2', '#b5e48c', '#cdb4db', '#ff8a5b', '#c3e88d'];
     dash.draw('wohnreiter', (el) => {
       if (!teil('wohnpreise')) { el.replaceChildren(); return; }
@@ -2649,7 +2649,7 @@
       MU.linien(chart, reihen.filter((r) => sichtbar.has(r.key)), opt);
     }
     const ab20 = () => { const d = new Date(); d.setUTCFullYear(d.getUTCFullYear() - 20); return d.toISOString().slice(0, 10); };
-    const gewerbeSichtbar = new Set(['US', 'XM', 'DE', 'JP', 'HK']);
+    const gewerbeSichtbar = new Set(['US', 'XM', 'JP']);
     dash.draw('gewerbechart', (el) => {
       const t = bereit(el, 'gewerbepreise'); if (!t) return;
       const grenze = ab20();
@@ -2676,7 +2676,7 @@
         return tr;
       }));
     });
-    const reitSichtbar = new Set(['welt', 'usa', 'europa', 'japan', 'schweiz']);
+    const reitSichtbar = new Set(['welt', 'usa', 'europa']);
     dash.draw('reitchart', (el) => {
       const t = bereit(el, 'reits'); if (!t) return;
       const farben = {welt: '#e4e9f0', usa: '#5b9cf6', international: '#c678dd', europa: '#ffd166', japan: '#f0605d', schweiz: '#3fbf7f'};
