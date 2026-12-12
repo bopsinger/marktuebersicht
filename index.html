@@ -348,6 +348,9 @@
   .mu-einbetten .mu { padding-block: var(--cds-pad-md); padding-inline: var(--cds-pad-sm); gap: var(--cds-gap-lg); border-radius: 0; }
   .mu-einbetten .mu-quellen { font-size: 11px; }
   .mu-transparent, .mu-transparent body, .mu-transparent .mu { background: transparent !important; }
+  .mu-hervor-kachel { border-color: var(--color-fg-muted) !important; box-shadow: 0 4px 18px rgba(0, 0, 0, .45); transform: translateY(-3px); }
+  .mu-kachel { transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+  [data-draw="kacheln"][data-klasse="Anlageklasse"] { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
   [data-dash-source-state=empty] { color: transparent; }
   [data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
 </style>
@@ -1025,6 +1028,16 @@
 
   // Kuchen: Fahren über eine Legendenzeile hebt das Kuchenstück hervor (und umgekehrt)
   // Optional: mitte und unter sind die Texte in der Ringmitte; beim Hervorheben zeigen sie Anteil und Name
+  MU.kachelZiel = new Map();
+  const kachelUmschalten = (ev, an) => {
+    const k = ev.target.closest && ev.target.closest('.mu-kachel[id]');
+    if (!k || (ev.relatedTarget && k.contains(ev.relatedTarget))) return;
+    const f = MU.kachelZiel.get(k.id); if (f) f(an);
+  };
+  document.addEventListener('mouseover', (ev) => kachelUmschalten(ev, true));
+  document.addEventListener('mouseout', (ev) => kachelUmschalten(ev, false));
+  document.addEventListener('focusin', (ev) => kachelUmschalten(ev, true));
+  document.addEventListener('focusout', (ev) => kachelUmschalten(ev, false));
   MU.verknuepfe = (teile, mitte, unter) => {
     const ruhe = mitte && unter ? [mitte.textContent, unter.textContent, mitte.getAttribute('font-size')] : null;
     const setzen = (t, an) => {
@@ -1038,9 +1051,11 @@
       [t.pfad, t.text].forEach((e) => { if (e) { e.style.transition = 'transform .15s ease, filter .15s ease'; e.style.transform = tr; } });
       t.pfad.style.filter = an ? 'brightness(1.2) drop-shadow(0 2px 6px rgba(0, 0, 0, .55))' : '';
       if (t.zeile) t.zeile.classList.toggle('mu-hervor', an);
+      (t.kacheln || []).forEach((id) => { const k = document.getElementById(id); if (k) k.classList.toggle('mu-hervor-kachel', an); });
     };
     teile.forEach((t) => {
       const ein = () => setzen(t, true), aus = () => setzen(t, false);
+      (t.kacheln || []).forEach((id) => MU.kachelZiel.set(id, (an) => setzen(t, an)));
       [t.pfad, t.zeile].forEach((e) => {
         if (!e) return;
         e.addEventListener('mouseenter', ein); e.addEventListener('mouseleave', aus);
@@ -1054,6 +1069,11 @@
     if (w.status !== 'ok') { MU.fehler(el, 'werte', 'verlauf'); return; }
     el.classList.remove('dash-skeleton');
     const zeilen = w.data.filter((r) => r.klasse === el.dataset.klasse && (!el.dataset.gruppe || r.gruppe === el.dataset.gruppe));
+    if (el.dataset.klasse === 'Anlageklasse') {
+      // gleiche Reihenfolge wie im Kuchen, zwei Reihen zu drei: Immobilien, Aktien, Anleihen / Gold, Silber, Krypto
+      const folge = ['ak-immobilien', 'ak-aktien', 'ak-anleihen', 'ak-gold', 'ak-silber', 'ak-krypto'];
+      zeilen.sort((a, b) => (folge.indexOf(a.id) + 99) % 99 - (folge.indexOf(b.id) + 99) % 99);
+    }
     const nurIndizes = el.closest('#indizes') && MU.seite && MU.seite.filter && MU.seite.filter.indizes;
     if (nurIndizes) zeilen.splice(0, zeilen.length, ...zeilen.filter((r) => nurIndizes.includes(r.id)));
     const verlauf = v.status === 'ok' ? d3.group(v.data, (p) => p.id) : new Map();
@@ -1137,7 +1157,8 @@
     const teile = [];
     d3.pie().sort(null).value(groesse)(zeilen).forEach((s, i) => {
       const p = document.createElementNS(NS, 'path');
-      teile[i] = {pfad: p, s, name: s.data.name, prozent: MU.anteil(s.data[feld])};
+      teile[i] = {pfad: p, s, name: s.data.name, prozent: MU.anteil(s.data[feld]),
+        kacheln: s.data.id === 'ak-rohstoffe' ? ['k-ak-gold', 'k-ak-silber'] : ['k-' + s.data.id]};
       p.setAttribute('d', bogen(s));
       p.setAttribute('fill', dash.colors[i % dash.colors.length]);
       if (s.data.klasse === 'Anlageklasse') { p.dataset.seite = s.data.id.replace(/^ak-/, ''); p.classList.add('mu-klickbar'); }
