@@ -25,6 +25,11 @@ Status:
 | BIZ | Wohn- und Gewerbepreise, Schuldendienstquoten | bedingt | frei mit Quellenangabe; in kommerziellen Produkten nur ohne Zusatzgebühr für die Nutzer, sonst Erlaubnis nötig | – |
 | IWF (World Economic Outlook) | Makro-Tabelle und -Verlauf | bedingt | systematische Weiterverwendung nur mit schriftlicher Erlaubnis | Weltbank WDI, OECD |
 | EZB und Bundesbank (ESZB-Statistik) | deutsche Renditen; Börsenwert und BIP der Eurozone (Buffett-Indikator) | offen | frei auch kommerziell, Quellenangabe, Daten unverändert; Daten Dritter ausgenommen | – |
+| OECD (Finanzmarktstatistik) | Renditen 10-jähriger Staatsanleihen seit 2006 (Anleihenseite) | offen (zu bestätigen) | Nutzungsbedingungen vom März 2024 erlauben Weiterverwendung mit Quellenangabe, auch kommerziell; Daten Dritter ausgenommen, Kennzeichnung je Datensatz prüfen | – |
+| BIZ (Schuldtitel, Inflation, Leitzinsen) | Weltanleihenmarkt, Inflation und Leitzinsen (Anleihenseite) | bedingt | wie BIZ oben | – |
+| US-Notenbank (GZ-Aufschlag, Überschussprämie) | Kreditaufschlag von US-Firmenanleihen seit 1973 | offen (zu bestätigen) | Veröffentlichung der Fed (FEDS Notes); Werke der US-Regierung gelten in der Regel als gemeinfrei | – |
+| Aswath Damodaran (NYU Stern) | Typischer Aufschlag je Ratingstufe | unklar | frei abrufbar, keine ausdrückliche Lizenz; einmal im Jahr (Januar) | – |
+| Anleihen-ETF über Yahoo (IEF, LQD, HYBB, HYG, IEAC, IHYG, EMB) | Ratingleiter Kreditrisiko | gesperrt | wie Yahoo oben; ICE-BofA-Indizes je Ratingstufe sind lizenzpflichtig (auf FRED seit April 2026 nur 3 Jahre, Weitergabe verboten) | kein offener Ersatz je Ratingstufe bekannt; offen nur der GZ-Aufschlag der Fed |
 | SNB | Schweizer Renditen | bedingt | laut Drittquelle nur nicht kommerziell frei; offizielle Bedingungen prüfen | – |
 | Reserve Bank of Australia | australische Renditen | offen | CC BY 4.0 mit Ausnahmen, Quellenangabe | – |
 | Bank of England, Bank of Canada, japanisches Finanzministerium | Renditen | unklar | Bedingungen noch nicht geprüft | – |
