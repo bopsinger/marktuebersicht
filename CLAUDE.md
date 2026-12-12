@@ -15,8 +15,8 @@ Diese Datei liest jede neue Sitzung zuerst. Sie beschreibt, wie das Projekt aufg
 
 Finanz-Übersicht, öffentlich unter https://bopsinger.github.io/marktuebersicht/ (GitHub Pages). Statische Seite; Daten als JSON-Dateien.
 
-- **Startseite**: Sektionen news, anlageklassen, indizes, titel, umsatz, rohstoffe, zinsen, makro, laender (Länderübersicht USA), krypto.
-- **Unterseiten** (Adresse mit `#/`): `#/aktien` (indizes, weltmarkt, titel, bewertung, stress; Reihenfolge = Reihenfolge im HTML) mit 11 Marktseiten `#/aktien/usa` usw.; `#/immobilien` (immowelt, wohnpreise, gewerbepreise, reits); `#/rohstoffe` (rohwelt, terminkurven, verhaeltnisse, rohstoffe); `#/anleihen`, `#/gold`, `#/silber`, `#/krypto` zeigen vorerst die Sektionen der Startseite.
+- **Startseite**: Sektionen news, anlageklassen, indizes, titel, umsatz, rohstoffe, zinsen, krypto; Knopf „Makro ›“ führt zur Makro-Seite.
+- **Unterseiten** (Adresse mit `#/`): `#/aktien` (indizes, weltmarkt, titel, bewertung, stress; Reihenfolge = Reihenfolge im HTML) mit 11 Marktseiten `#/aktien/usa` usw. (USA ist die Vorlage für die übrigen Märkte: indizes mit Dow und S&P 500 gleich gewichtet, sektoren als Kachelkarte, titel, umsatz, bewertung mit Shiller-KGV, stress); `#/immobilien` (immowelt, wohnpreise, gewerbepreise, reits); `#/rohstoffe` (rohwelt, terminkurven, verhaeltnisse, rohstoffe); `#/makro` (makro: IWF-Tabelle, laender: Länderübersicht USA); `#/anleihen`, `#/gold`, `#/silber`, `#/krypto` zeigen vorerst die Sektionen der Startseite.
 - Sektionen mit dem Attribut `data-unterseite` erscheinen nur auf Unterseiten.
 - **Einbettung** auf fremden Websites: `?einbetten=1&abschnitte=id,id#/seite` bzw. `einbetten.js`; Anleitung in `EINBETTUNG.md`.
 - **Lizenzstatus der Datenquellen**: `QUELLEN.md`. Grundsatz bis zum MVP: weiter ausbauen, neue Bausteine bevorzugt aus offenen Quellen (Status „offen“); gesperrte Quellen (Yahoo, CNBC) nur für den Prototyp.
@@ -26,7 +26,7 @@ Finanz-Übersicht, öffentlich unter https://bopsinger.github.io/marktuebersicht
 - `index.html`: die ganze Seite (Stile, HTML-Sektionen, Zeichenskripte). Gebaut wird daraus mit `baue_seite.py`.
 - `baue_seite.py`: legt ein Gerüst um `index.html` (Ersatz für das `dash`-Objekt: `dash.data`, `dash.draw`, `dash.neuZeichnen`, Laden der JSON-Dateien) und kopiert `d3.min.js`, `einbetten.js`, `beispiel-einbettung.html`. Datenadresse per Umgebungsvariable `DATEN_URL` (Standard: GitHub-Zweig `live`; leer = nur `daten/` neben der Seite).
 - `abruf.py`: holt alle Daten (nur Python-Standardbibliothek), schreibt JSON-Dateien. Aufruf `python3 abruf.py <ziel> [daten/aktien.json]` oder `--nachrichten <ziel>`.
-- Zusatzmodule, von `abruf.py` aufgerufen: `land_usa.py` (usa.json: Fed, BIZ, US-Finanzministerium), `aktien_markt.py` (aktienmarkt.json: Märkte, Sektoren, Bewertung, Buffett-Indikator, Indexverläufe über 10 Jahre mit MSCI World, Schwankungsindizes VIX und Verwandte), `immobilien.py` (immobilien.json: Savills, BIZ, REITs), `rohstoffe_seite.py` (rohstoffseite.json: Produktionswert, Terminkurven, Verhältnisse). Jedes Modul liefert eine Liste von Teilen `{"teil": ...}`; fällt ein Teil aus, bleibt sein letzter Stand (`mit_vorstand` in `abruf.py`, erlaubte Teile in `TEILE`).
+- Zusatzmodule, von `abruf.py` aufgerufen: `land_usa.py` (usa.json: Fed, BIZ, US-Finanzministerium), `aktien_markt.py` (aktienmarkt.json: Märkte, Sektoren, Bewertung, Buffett-Indikator, Indexverläufe über 10 Jahre mit MSCI World, Schwankungsindizes VIX und Verwandte, Sektoren mit Gewichten, Shiller-KGV über `xls_lesen.py`, einen eigenen Leser für alte Excel-Dateien), `immobilien.py` (immobilien.json: Savills, BIZ, REITs), `rohstoffe_seite.py` (rohstoffseite.json: Produktionswert, Terminkurven, Verhältnisse). Jedes Modul liefert eine Liste von Teilen `{"teil": ...}`; fällt ein Teil aus, bleibt sein letzter Stand (`mit_vorstand` in `abruf.py`, erlaubte Teile in `TEILE`).
 - `uebernehmen.py`: übernimmt neue Dateien nach `daten/` nur mit Mindestzahl Zeilen (`MINDEST`).
 - `zweig_schreiben.sh`: schreibt `daten/*.json` in den Zweig `live`.
 - `.github/workflows/aktualisieren.yml`: bei jedem Push auf `main` und auf Knopfdruck: Daten holen, sichern, Seite bauen, veröffentlichen (mit zweitem Versuch, falls GitHub das Seitenpaket nicht findet).
@@ -56,5 +56,6 @@ Finanz-Übersicht, öffentlich unter https://bopsinger.github.io/marktuebersicht
 
 - Hosting: GitHub Pages ist für kommerzielle Angebote nicht zugelassen. Geplant: Seite beim Hoster der bestehenden Website in einem Unterordner (Upload per SFTP aus GitHub Actions). Für Vertraulichkeit: Repository privat, Daten mit hochladen, Datenabruf auf den Server verlegen.
 - Unterseiten Anleihen, Gold, Silber und Krypto sind noch nicht ausgebaut.
+- Übrige Marktseiten nach dem Muster der USA-Seite ausbauen (Sektoren je Markt, Bewertung, Titel).
 - Weitere Länderübersichten (Makro) geplant, Grundlage BIZ-Daten.
 - Am Projektende nicht mehr benötigte Netzadressen aus der Sitzungsumgebung entfernen.

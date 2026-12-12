@@ -16,9 +16,10 @@
   .mu-kopf { display: grid; gap: var(--cds-gap-sm); }
   .mu-titel { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
   .mu-nav { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); }
-  .mu-nav button { font: inherit; font-size: var(--cds-font-size-caption); padding: var(--cds-pad-xs) var(--cds-pad-sm); border: 1px solid var(--color-border-line); border-radius: 999px; background: var(--color-panel); color: var(--color-fg); cursor: pointer; }
-  .mu-nav button:hover { border-color: var(--color-fg-muted); }
-  .mu-nav button:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+  .mu-nav a { order: 100; text-decoration: none; }
+  .mu-nav button, .mu-nav a { font: inherit; font-size: var(--cds-font-size-caption); padding: var(--cds-pad-xs) var(--cds-pad-sm); border: 1px solid var(--color-border-line); border-radius: 999px; background: var(--color-panel); color: var(--color-fg); cursor: pointer; }
+  .mu-nav button:hover, .mu-nav a:hover { border-color: var(--color-fg-muted); }
+  .mu-nav button:focus-visible, .mu-nav a:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
 
   .mu-abschnitt { display: grid; gap: var(--cds-gap-md); scroll-margin-top: var(--cds-gap-lg); }
   .mu-abschnitt h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; }
@@ -242,6 +243,15 @@
   .mu-regiontab, .mu-sektortab { min-width: 40rem; font-size: var(--cds-font-size-body); }
   .mu-spalteninfo { display: inline-grid; width: .95rem; height: .95rem; font-size: .6rem; vertical-align: 1px; margin-left: 2px; }
   .mu-hinweis { position: fixed; z-index: 20; width: min(22rem, calc(100vw - 16px)); background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-sm) var(--cds-pad-md); color: var(--color-fg); font-size: var(--cds-font-size-caption); font-weight: 400; line-height: 1.5; text-align: left; white-space: normal; pointer-events: none; }
+  .mu-kachelkarte { position: relative; width: 100%; }
+  .mu-kachelkarte .mu-kk { position: absolute; box-sizing: border-box; border: 2px solid var(--color-panel); border-radius: 6px; padding: 8px 10px; overflow: hidden; color: #fff; display: flex; flex-direction: column; gap: 2px; }
+  .mu-kachelkarte .mu-kk b { font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-body); line-height: 1.2; text-shadow: 0 1px 2px rgba(0, 0, 0, .4); }
+  .mu-kachelkarte .mu-kk span { font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; text-shadow: 0 1px 2px rgba(0, 0, 0, .4); }
+  .mu-kachelkarte .mu-kk b, .mu-kachelkarte .mu-kk span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mu-kachelkarte .mu-kk.mu-klein { padding: 4px 6px; }
+  .mu-kachelkarte .mu-kk.mu-klein b, .mu-kachelkarte .mu-kk.mu-klein span { font-size: 11px; }
+  .mu-kachelkarte .mu-kk.mu-gross b { font-size: 1.15rem; }
+  .mu-kachelkarte .mu-kk.mu-gross span { font-size: var(--cds-font-size-body); }
   .mu-indextab { min-width: 40rem; font-size: var(--cds-font-size-body); }
   .mu-indextab td { padding-block: 7px; }
   .mu-indextab td:first-child { font-weight: var(--cds-font-weight-medium); }
@@ -337,9 +347,8 @@
       <button type="button" data-ziel="umsatz">Meistgehandelt</button>
       <button type="button" data-ziel="rohstoffe">Rohstoffe</button>
       <button type="button" data-ziel="zinsen">Zinsen</button>
-      <button type="button" data-ziel="makro">Makro</button>
-      <button type="button" data-ziel="laender">Länder</button>
       <button type="button" data-ziel="krypto">Krypto</button>
+      <a class="mu-navseite" href="#/makro">Makro ›</a>
     </nav>
     <div class="mu-seitenkopf" data-draw="seitenkopf" data-source="werte aktienmarkt" hidden></div>
   </header>
@@ -370,7 +379,7 @@
   <section class="mu-abschnitt" id="indizes">
     <div class="mu-h2">
       <h2>Aktienindizes</h2>
-      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Aktienindizes">i<span class="mu-info-text" role="tooltip">Wertentwicklung der wichtigsten Aktienindizes in einem Diagramm, jeweils in Prozent seit Beginn des gewählten Zeitraums (1, 5 oder 10 Jahre). Zu Beginn ist nur der MSCI World eingeblendet, der Weltindex von rund 1300 grossen und mittleren Firmen aus 23 Industrieländern; die übrigen Indizes lassen sich per Klick auf ihren Knopf oder ihre Tabellenzeile dazuschalten. Ein Klick auf eine Spaltenüberschrift sortiert die Tabelle (erst absteigend, dann aufsteigend, dann wieder in der Grundordnung). Alle Werte in Lokalwährung und ohne Dividenden, ausser beim DAX, der sie als Performanceindex enthält; der MSCI World ist in US-Dollar gerechnet. Deshalb sind die Kurven nur bedingt vergleichbar: Eine Währung, die an Wert verliert, treibt den Index in Lokalwährung nach oben. „p.a. 10J“ ist die durchschnittliche jährliche Veränderung über zehn Jahre. China: Shanghai Composite, da für den CSI 300 keine Kurshistorie verfügbar ist. Wochenschlusskurse von Yahoo Finance.</span></span>
+      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Aktienindizes">i<span class="mu-info-text" role="tooltip">Wertentwicklung der wichtigsten Aktienindizes in einem Diagramm, jeweils in Prozent seit Beginn des gewählten Zeitraums (1, 5 oder 10 Jahre). Zu Beginn ist nur der MSCI World eingeblendet, der Weltindex von rund 1300 grossen und mittleren Firmen aus 23 Industrieländern; die übrigen Indizes lassen sich per Klick auf ihren Knopf oder ihre Tabellenzeile dazuschalten. Ein Klick auf eine Spaltenüberschrift sortiert die Tabelle (erst absteigend, dann aufsteigend, dann wieder in der Grundordnung). Alle Werte in Lokalwährung und ohne Dividenden, ausser beim DAX, der sie als Performanceindex enthält; der MSCI World ist in US-Dollar gerechnet. Deshalb sind die Kurven nur bedingt vergleichbar: Eine Währung, die an Wert verliert, treibt den Index in Lokalwährung nach oben. „p.a. 10J“ ist die durchschnittliche jährliche Veränderung über zehn Jahre. China: Shanghai Composite, da für den CSI 300 keine Kurshistorie verfügbar ist. Auf den Marktseiten startet das Diagramm mit dem wichtigsten Index des Markts; auf der USA-Seite sind zusätzlich der Dow Jones und der S&amp;P 500 gleich gewichtet zuschaltbar. Letzterer gibt jeder der 500 Firmen dasselbe Gewicht: Bleibt er hinter dem normalen S&amp;P 500 zurück, tragen nur wenige Grosskonzerne den Anstieg. Wochenschlusskurse von Yahoo Finance.</span></span>
       <span class="mu-schieben" aria-label="Abschnitt verschieben"><button type="button" data-schritt="-1" aria-label="Nach oben">▲</button><button type="button" data-schritt="1" aria-label="Nach unten">▼</button></span>
     </div>
     <div class="mu-karte">
@@ -396,27 +405,20 @@
   <section class="mu-abschnitt" id="sektoren" data-unterseite>
     <div class="mu-h2">
       <h2>Sektoren</h2>
-      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Sektoren">i<span class="mu-info-text" role="tooltip">Wertentwicklung der Branchen über 1 Tag, 1 Woche, 1 Monat, seit Jahresbeginn, 1 und 5 Jahre, einschliesslich Dividenden. Je kräftiger die Farbe, desto stärker die Bewegung im Vergleich zu den anderen Sektoren derselben Spalte. Welt: iShares-Global-Sektor-ETF (in USD). USA: Select-Sector-SPDR-ETF des S&amp;P 500 (Kommunikation erst ab Juni 2018, deshalb ohne 10 Jahre). Europa: iShares-STOXX-Europe-600-Sektor-ETF (in EUR); STOXX teilt die Branchen etwas anders ein, etwa Banken und Versicherungen getrennt. Ein Klick auf eine Spaltenüberschrift sortiert.</span></span>
+      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Sektoren">i<span class="mu-info-text" role="tooltip">Die Branchen des S&amp;P 500 in einer Kachelkarte: Die Fläche jeder Kachel zeigt den Anteil des Sektors am Börsenwert des Index, die Farbe seine Wertentwicklung im gewählten Zeitraum (grün gestiegen, rot gefallen; je kräftiger, desto stärker im Vergleich zu den anderen Sektoren). Anteile: Sektorgewichte des SPDR S&amp;P 500 ETF laut Yahoo Finance. Wertentwicklung einschliesslich Dividenden, gemessen an den Select-Sector-SPDR-ETF (Kommunikation erst ab Juni 2018, deshalb ohne 10 Jahre). Die Tabelle darunter zeigt alle Zahlen; ein Klick auf eine Spaltenüberschrift sortiert (erst absteigend, dann aufsteigend, dann wieder nach Anteil).</span></span>
       <span class="mu-schieben" aria-label="Abschnitt verschieben"><button type="button" data-schritt="-1" aria-label="Nach oben">▲</button><button type="button" data-schritt="1" aria-label="Nach unten">▼</button></span>
     </div>
-    <div class="mu-reiter" role="tablist" aria-label="Region der Sektoren" data-draw="sektorreiter" data-source="aktienmarkt"></div>
-    <div class="mu-zinsen mu-rollen"><table class="mu-tab mu-sektortab"><thead><tr><th data-feld="name">Sektor</th><th data-feld="t1">1T</th><th data-feld="w1">1W</th><th data-feld="m1">1M</th><th data-feld="ytd">YTD</th><th data-feld="j1">1J</th><th data-feld="j5">5J</th></tr></thead><tbody data-draw="sektoren" data-source="aktienmarkt"></tbody></table></div>
-  </section>
-
-  <section class="mu-abschnitt" id="breite" data-unterseite>
-    <div class="mu-h2">
-      <h2>Marktbreite (USA)</h2>
-      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Marktbreite (USA)">i<span class="mu-info-text" role="tooltip">Drei Verhältnisse, die zeigen, wie breit ein Anstieg getragen ist. Jede Linie teilt einen Index durch einen anderen und startet vor fünf Jahren bei 100: Steigt sie, läuft der erste besser. Gleich gewichtet gegen Börsenwert: S&amp;P 500 Equal Weight geteilt durch den normalen S&amp;P 500; fällt die Linie, ziehen wenige Grosskonzerne den Index, der Markt ist eng. Klein gegen gross: Russell 2000 geteilt durch S&amp;P 500. Wachstum gegen Substanz: iShares Russell 1000 Growth geteilt durch Russell 1000 Value. Indizes ohne, ETF mit Dividenden.</span></span>
-      <span class="mu-schieben" aria-label="Abschnitt verschieben"><button type="button" data-schritt="-1" aria-label="Nach oben">▲</button><button type="button" data-schritt="1" aria-label="Nach unten">▼</button></span>
+    <div class="mu-karte">
+      <div class="mu-karte-kopf"><h3>Fläche nach Anteil am Index, Farbe nach Wertentwicklung</h3><div class="mu-reiter" role="tablist" aria-label="Zeitraum" data-draw="sektorzeit" data-source="aktienmarkt"></div></div>
+      <div class="mu-kachelkarte" data-draw="sektorkarte" data-source="aktienmarkt">—</div>
     </div>
-    <div class="mu-kacheln" data-draw="breitekacheln" data-source="aktienmarkt">—</div>
-    <div class="mu-karte"><h3>Verhältnisse über fünf Jahre (Start = 100)</h3><div class="mu-linienchart" data-draw="breitechart" data-source="aktienmarkt">—</div></div>
+    <div class="mu-zinsen mu-rollen"><table class="mu-tab mu-sektortab"><thead><tr><th data-sort="name">Sektor</th><th data-sort="anteil">Anteil</th><th data-sort="t1">1T</th><th data-sort="w1">1W</th><th data-sort="m1">1M</th><th data-sort="ytd">YTD</th><th data-sort="j1">1J</th><th data-sort="j5">5J</th><th data-sort="j10">10J</th></tr></thead><tbody data-draw="sektoren" data-source="aktienmarkt"></tbody></table></div>
   </section>
 
   <section class="mu-abschnitt" id="titel">
     <div class="mu-h2">
       <h2>Grösste Titel je Index</h2>
-      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Grösste Titel je Index">i<span class="mu-info-text" role="tooltip">Die fünf Titel mit dem höchsten Börsenwert, ausgewählt aus einer Kandidatenliste je Index. Börsenwert in US-Dollar umgerechnet (Yahoo-Wechselkurse), Veränderungen in Lokalwährung. Rechts oben der Anteil der fünf grössten Firmen am Index. SMI, DAX, IBEX 35 und FTSE MIB: aus vollständigen Mitgliederlisten (Stand 2025/26) und den Börsenwerten, ohne Bereinigung um den Streubesitz. S&amp;P 500: aus den täglichen Gewichten des SPDR S&amp;P 500 ETF (State Street), der den Index vollständig nachbildet; Aktienklassen derselben Firma (Alphabet A und C) zusammengezählt. Nasdaq Composite: Näherung aus dem Börsenwert aller an der Nasdaq kotierten Aktien laut nasdaq.com; ausländische Firmen zählen dort mit ihrem ganzen Börsenwert, der Anteil ist deshalb eher etwas zu tief. Für Russell 2000, FTSE 100, Nikkei 225, Shanghai Composite, KOSPI und Nifty 50 gibt es keine frei abrufbare vollständige Liste; die Bestandsliste des Russell-2000-Fonds von iShares lässt sich nicht automatisch abrufen. Der Nikkei 225 wird zudem nach Kurs und nicht nach Börsenwert gewichtet. Nifty 50: Kurse der Nationalen Börse (NSE), Börsenwerte teils von der Börse Bombay (BSE). Lange Namen sind gekürzt; der Mauszeiger zeigt Name und Kürzel, ein Klick öffnet die Seite bei Yahoo Finance.</span></span>
+      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Grösste Titel je Index">i<span class="mu-info-text" role="tooltip">Die fünf Titel mit dem höchsten Börsenwert, ausgewählt aus einer Kandidatenliste je Index. Börsenwert in US-Dollar umgerechnet (Yahoo-Wechselkurse), Veränderungen in Lokalwährung. Rechts oben der Anteil der fünf grössten Firmen am Index. SMI, DAX, IBEX 35 und FTSE MIB: aus vollständigen Mitgliederlisten (Stand 2025/26) und den Börsenwerten, ohne Bereinigung um den Streubesitz. S&amp;P 500: aus den täglichen Gewichten des SPDR S&amp;P 500 ETF (State Street), der den Index vollständig nachbildet; Aktienklassen derselben Firma (Alphabet A und C) zusammengezählt. Nasdaq Composite: Näherung aus dem Börsenwert aller an der Nasdaq kotierten Aktien laut nasdaq.com; ausländische Firmen zählen dort mit ihrem ganzen Börsenwert, der Anteil ist deshalb eher etwas zu tief. Dow Jones (nur auf der USA-Seite): Der Dow ist nach Kurs gewichtet; der Anteil ist die Summe der Kurse der fünf grössten Firmen geteilt durch die Summe aller 30 Kurse (Mitglieder seit dem Wechsel von Verizon zu Alphabet am 29. Juni 2026). Für Russell 2000, FTSE 100, Nikkei 225, Shanghai Composite, KOSPI und Nifty 50 gibt es keine frei abrufbare vollständige Liste; die Bestandsliste des Russell-2000-Fonds von iShares lässt sich nicht automatisch abrufen. Der Nikkei 225 wird zudem nach Kurs und nicht nach Börsenwert gewichtet. Nifty 50: Kurse der Nationalen Börse (NSE), Börsenwerte teils von der Börse Bombay (BSE). Lange Namen sind gekürzt; der Mauszeiger zeigt Name und Kürzel, ein Klick öffnet die Seite bei Yahoo Finance.</span></span>
       <span class="mu-schieben" aria-label="Abschnitt verschieben"><button type="button" data-schritt="-1" aria-label="Nach oben">▲</button><button type="button" data-schritt="1" aria-label="Nach unten">▼</button></span>
     </div>
     <details class="mu-mehr" open>
@@ -458,10 +460,15 @@
   <section class="mu-abschnitt" id="bewertung" data-unterseite>
     <div class="mu-h2">
       <h2>Bewertung</h2>
-      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Bewertung">i<span class="mu-info-text" role="tooltip">Wie teuer die Aktienmärkte im Moment sind, aus mehreren Blickwinkeln. Jede Spaltenüberschrift hat ein eigenes i mit einer kurzen Erklärung; ein Klick auf die Überschrift selbst sortiert die Tabelle (erst absteigend, dann aufsteigend, dann wieder in der Grundordnung). Zuerst KGV und Dividendenrendite, dann der Vergleich mit einer sicheren Staatsanleihe (lohnt sich das Risiko von Aktien gegenüber dem festen Zins?), ganz rechts der Buffett-Indikator. KGV und Dividende sind an Länder-ETF gemessen (Name beim Darüberfahren über den Markt). Nur aktuelle Werte; einen frei abrufbaren Verlauf gibt es nicht.</span></span>
+      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Bewertung">i<span class="mu-info-text" role="tooltip">Wie teuer die Aktienmärkte im Moment sind, aus mehreren Blickwinkeln. Jede Spaltenüberschrift hat ein eigenes i mit einer kurzen Erklärung; ein Klick auf die Überschrift selbst sortiert die Tabelle (erst absteigend, dann aufsteigend, dann wieder in der Grundordnung). Zuerst KGV und Dividendenrendite, dann der Vergleich mit einer sicheren Staatsanleihe (lohnt sich das Risiko von Aktien gegenüber dem festen Zins?), ganz rechts der Buffett-Indikator. KGV und Dividende sind an Länder-ETF gemessen (Name beim Darüberfahren über den Markt). Auf der USA-Seite kommen Dow Jones (DIA), Russell 2000 (IWM) und der gleich gewichtete S&amp;P 500 (RSP) dazu sowie das Shiller-KGV seit 1881. Beim Russell 2000 schreiben viele kleine Firmen Verluste; Yahoo lässt sie beim KGV weg, deshalb wirkt es tiefer als bei Anbietern, die sie einrechnen. Nur aktuelle Werte; einen frei abrufbaren Verlauf gibt es nicht.</span></span>
       <span class="mu-schieben" aria-label="Abschnitt verschieben"><button type="button" data-schritt="-1" aria-label="Nach oben">▲</button><button type="button" data-schritt="1" aria-label="Nach unten">▼</button></span>
     </div>
     <div class="mu-zinsen mu-rollen"><table class="mu-tab mu-bewertab"><thead><tr><th data-sort="name">Markt</th><th data-sort="kgv">KGV <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu KGV" data-hinweis="Kurs-Gewinn-Verhältnis: wie viele Jahresgewinne der heutige Kurs kostet. Ein KGV von 20 heisst, für 1 Dollar Gewinn zahlt man 20 Dollar. Je höher, desto teurer. Gewinne der letzten zwölf Monate laut Yahoo Finance, gemessen am Länder-ETF; andere Anbieter rechnen teils mit erwarteten Gewinnen und kommen auf andere Werte.">i</span></th><th data-sort="dividende">Dividendenrendite <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Dividendenrendite" data-hinweis="Was die Firmen in den letzten zwölf Monaten bar an die Aktionäre ausgeschüttet haben, geteilt durch den Kurs. Selbst berechnet aus den Ausschüttungen des Länder-ETF. Für Indien fehlen die Angaben.">i</span></th><th data-sort="gewinn">Gewinnrendite <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Gewinnrendite" data-hinweis="Das KGV umgedreht und in Prozent ausgedrückt: 100 geteilt durch das KGV. Sie zeigt, wie viel Gewinn die Firmen je 100 Dollar Börsenwert im Jahr erzielen; ein KGV von 20 ergibt 5 %. So lässt sich eine Aktie wie ein Zins lesen und direkt mit einer Anleihe vergleichen. Nur ein Teil des Gewinns wird ausgeschüttet (Dividende), der Rest bleibt in der Firma.">i</span></th><th data-sort="anl">10J Staatsanleihe <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu 10J Staatsanleihe" data-hinweis="Der Zins, den der Staat für zehn Jahre bezahlt. Er gilt als fast sicher und ist deshalb der Massstab, an dem sich Aktien messen lassen müssen. Jeweils im selben Währungsraum: USA und Welt mit US-Staatsanleihe, Eurozone mit deutscher Bundesanleihe, sonst die des Landes. Für Taiwan, Indien und Südkorea fehlt eine frei abrufbare Rendite.">i</span></th><th data-sort="praemie">Risikoprämie <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Risikoprämie" data-hinweis="Gewinnrendite minus Zins der Staatsanleihe, in Prozentpunkten (Pp): der Mehrertrag, den Aktien gegenüber der sicheren Anleihe bieten, als Lohn für ihr höheres Risiko. Je kleiner die Prämie, desto teurer sind Aktien im Vergleich; ist sie negativ, bringt die Anleihe mehr als die Gewinne der Firmen. Grün ab 1,5 Pp, rot unter null.">i</span></th><th data-sort="buffett">Buffett-Indikator <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Buffett-Indikator" data-hinweis="Börsenwert aller kotierten Firmen eines Landes geteilt durch seine jährliche Wirtschaftsleistung (BIP). Warren Buffett nannte ihn 2001 das wohl beste Einzelmass dafür, wie hoch ein Markt bewertet ist. Über 100 % heisst: Die Börse ist mehr wert als ein ganzes Jahr Wirtschaftsleistung. Zwischen Ländern nur bedingt vergleichbar: Die Schweiz oder die USA haben viele Weltkonzerne, die ihr Geld grösstenteils im Ausland verdienen; anderswo sind viele Firmen gar nicht an der Börse. Aussagekräftiger ist der Vergleich mit früheren Werten desselben Landes. Grundlage: Weltbank (Stand Jahresende) und EZB für die Eurozone (monatlich), seither mit der Kursänderung eines breiten Index fortgeschrieben (Stichtag und Index beim Darüberfahren über den Wert). Das Wachstum des BIP seit dem Stichtag ist nicht berücksichtigt, der Wert deshalb eher etwas zu hoch. Für Grossbritannien und Taiwan gibt es keinen frei abrufbaren Wert, für den Nasdaq 100 keinen eigenen (er gehört zum US-Markt). Indien beruht auf Ende 2024: Die Weltbank nennt für 2025 267 %, etwa doppelt so viel wie andere Quellen (CEIC, GuruFocus: rund 120 bis 135 %).">i</span></th></tr></thead><tbody data-draw="bewertung" data-source="aktienmarkt zinsen"></tbody></table></div>
+    <div class="mu-karte mu-shiller" data-draw="shillerkarte" data-source="aktienmarkt">
+      <h3>Shiller-KGV des S&amp;P 500 seit 1881 <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zum Shiller-KGV" data-hinweis="Kurs des S&amp;P 500 geteilt durch den Durchschnitt der Gewinne der letzten zehn Jahre, alles um die Teuerung bereinigt (englisch CAPE, entwickelt von Robert Shiller und John Campbell). Der Durchschnitt über zehn Jahre glättet die Schwankungen der Gewinne über einen ganzen Konjunkturzyklus; so lässt sich die Bewertung über mehr als ein Jahrhundert vergleichen. Hohe Werte gingen in der Vergangenheit eher tieferen Renditen in den folgenden zehn Jahren voraus, eignen sich aber nicht, um den Zeitpunkt eines Rückgangs vorherzusagen. Monatswerte aus Robert Shillers Datentabelle (shillerdata.com); der laufende Monat beruht auf einem einzelnen Tageskurs und geschätzter Teuerung.">i</span></h3>
+      <p class="mu-karte-text" data-draw="shillertext" data-source="aktienmarkt">—</p>
+      <div class="mu-linienchart" data-draw="shillerchart" data-source="aktienmarkt">—</div>
+    </div>
   </section>
 
   <section class="mu-abschnitt" id="stress" data-unterseite>
@@ -614,7 +621,7 @@
     </details>
   </section>
 
-  <section class="mu-abschnitt" id="makro">
+  <section class="mu-abschnitt" id="makro" data-unterseite>
     <div class="mu-h2">
       <h2>Makro</h2>
       <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Makro">i<span class="mu-info-text" role="tooltip">Zuoberst die Welt, darunter die wichtigsten Volkswirtschaften nach Region mit ihrem Anteil am Welt-BIP (in der Regionszeile die Summe der aufgeführten Länder). Im Europa-Block steht zuoberst der IWF-Gesamtwert der Eurozone (kursiv); er zählt nicht zur Regionssumme. „Weitere G20“ ergänzt die übrigen G20-Staaten, sodass alle G20-Länder enthalten sind. Werte für das laufende Jahr laut World Economic Outlook des Internationalen Währungsfonds (IWF), also Schätzungen. BIP und BIP pro Kopf in US-Dollar zu aktuellen Preisen, Wachstum real. Inflation: Durchschnitt der Verbraucherpreise im Jahr, in Klammern das Vorjahr. Staatsschulden: Bruttoschulden des Gesamtstaats; in US-Dollar aus der Schuldenquote und dem BIP berechnet. „Δ 5J“: Veränderung der Schuldenquote gegenüber vor fünf Jahren in Prozentpunkten. Die Schuldenquote der Welt weist der IWF hier nicht aus; sie ist aus Industrie- und Schwellenländern nach BIP gewichtet berechnet. Ebenso das BIP pro Kopf der Welt: Welt-BIP geteilt durch die Summe der Bevölkerung aller Länder laut IWF. Der IWF aktualisiert diese Daten zweimal im Jahr (April und Oktober). Ein Klick auf eine Spaltenüberschrift sortiert die Länder (erst absteigend, dann aufsteigend, dann wieder nach Regionen); Welt und Eurozone bleiben oben. Der Chart zeigt die Zeitreihen ab 2000; Prognosejahre sind hinterlegt und gestrichelt. Länder lassen sich per Klick ein- und ausblenden, das Fahren über den Chart zeigt die Werte eines Jahres.</span></span>
@@ -653,7 +660,7 @@
     </div>
   </section>
 
-  <section class="mu-abschnitt" id="laender">
+  <section class="mu-abschnitt" id="laender" data-unterseite>
     <div class="mu-h2">
       <h2>Länderübersicht</h2>
       <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Länderübersicht">i<span class="mu-info-text" role="tooltip">Wie viel Geld ist im Umlauf, wie viele Schulden stehen ihm gegenüber, wie entwickelt sich das Vermögen der Haushalte und wie schwer wiegen die Zinsen? Vorerst für die USA. Quellen: US-Notenbank (Finanzierungsrechnung Z.1, vierteljährlich, rund zehn Wochen nach Quartalsende; Geldmenge H.6, monatlich), BIZ (Schuldendienstquoten, vierteljährlich) und US-Finanzministerium (Monatsbericht und tagesaktueller Schuldenstand). Verläufe über die letzten zehn Jahre. Kacheln: aktueller Wert, darunter die Veränderung über 1, 5 und 10 Jahre (bei Quoten in Prozentpunkten) und der Höchststand der zehn Jahre. Jeder Baustein lässt sich über seinen Titel ein- und ausklappen.</span></span>
@@ -725,7 +732,7 @@
 
   <div class="mu-h2 mu-quellen">
     <span>Datenquellen</span>
-    <span class="mu-info" tabindex="0" role="button" aria-label="Datenquellen">i<span class="mu-info-text" role="tooltip">Yahoo Finance (Kurse, Wechselkurse), CNBC und Investing.com (Nachrichten), CoinMarketCap (Krypto gesamt), US-Finanzministerium, Bundesbank, Bank of England, japanisches Finanzministerium, Bank of Canada, Reserve Bank of Australia, Schweizerische Nationalbank und CFETS (Renditen), SIFMA, Savills, World Gold Council und CPM Group (Marktwerte der Anlageklassen), Internationaler Währungsfonds (Makro), Weltbank und EZB (Buffett-Indikator), Federal Reserve und US-Finanzministerium (Länderübersicht USA), S&amp;P GSCI (Rohstoffgewichte). An Werktagen von 7 bis 23 Uhr (Winterzeit) werden Kurse und Renditen stündlich aktualisiert, Nachrichten alle 10 Minuten.</span></span>
+    <span class="mu-info" tabindex="0" role="button" aria-label="Datenquellen">i<span class="mu-info-text" role="tooltip">Yahoo Finance (Kurse, Wechselkurse), CNBC und Investing.com (Nachrichten), CoinMarketCap (Krypto gesamt), US-Finanzministerium, Bundesbank, Bank of England, japanisches Finanzministerium, Bank of Canada, Reserve Bank of Australia, Schweizerische Nationalbank und CFETS (Renditen), SIFMA, Savills, World Gold Council und CPM Group (Marktwerte der Anlageklassen), Internationaler Währungsfonds (Makro), Weltbank und EZB (Buffett-Indikator), Robert Shiller (Shiller-KGV), Federal Reserve und US-Finanzministerium (Länderübersicht USA), S&amp;P GSCI (Rohstoffgewichte). An Werktagen von 7 bis 23 Uhr (Winterzeit) werden Kurse und Renditen stündlich aktualisiert, Nachrichten alle 10 Minuten.</span></span>
   </div>
 </div>
 
@@ -1126,21 +1133,21 @@
 
 <script>
   // Grösste Titel: je Index eine kleine Tabelle.
-  const INDEXFOLGE = ['spx', 'rut', 'ixic', 'dax', 'ibex', 'mib', 'smi', 'ftse', 'n225', 'shcomp', 'kospi', 'nifty'];
+  const INDEXFOLGE = ['spx', 'dji', 'rut', 'ixic', 'dax', 'ibex', 'mib', 'smi', 'ftse', 'n225', 'shcomp', 'kospi', 'nifty'];
   dash.draw('titel', (el) => {
     const a = dash.data('aktien');
     if (a.status !== 'ok') { MU.fehler(el, 'aktien'); return; }
     el.classList.remove('dash-skeleton');
     const nachIndex = d3.group(a.data, (r) => r.index);
     const nurIndizes = MU.seite && MU.seite.filter && MU.seite.filter.indizes;
-    const karten = INDEXFOLGE.filter((id) => nachIndex.has(id) && (!nurIndizes || nurIndizes.includes(id))).map((id) => {
+    const karten = INDEXFOLGE.filter((id) => nachIndex.has(id) && (nurIndizes ? nurIndizes.includes(id) : id !== 'dji')).map((id) => {
       const zeilen = nachIndex.get(id).slice().sort((x, y) => x.rang - y.rang);
       const karte = MU.neu('article', 'mu-karte');
       const kk = MU.neu('div', 'mu-karte-kopf');
       const anteil = zeilen[0].anteil_top5;
       const info = MU.neu('span', null, anteil != null ? 'Top 5 = ' + MU.anteil(anteil) + ' des Index' : 'Top 5: Anteil nicht verfügbar');
       if (anteil == null) info.title = 'Für diesen Index gibt es keine frei abrufbare, vollständige Mitgliederliste; der Anteil lässt sich deshalb nicht berechnen.';
-      if (anteil != null) { info.dataset.source = 'aktien'; info.dataset.field = 'anteil_top5'; info.dataset.where = 'key=' + zeilen[0].key; info.title = id === 'spx' ? 'Summe der Indexgewichte der fünf grössten Firmen laut SPDR S&P 500 ETF' : id === 'ixic' ? 'Näherung: Anteil am Börsenwert aller an der Nasdaq kotierten Aktien (nasdaq.com)' : 'Anteil der fünf grössten Titel am Börsenwert aller Indexmitglieder'; }
+      if (anteil != null) { info.dataset.source = 'aktien'; info.dataset.field = 'anteil_top5'; info.dataset.where = 'key=' + zeilen[0].key; info.title = id === 'dji' ? 'Der Dow ist nach Kurs gewichtet: Summe der Kurse der fünf grössten Firmen geteilt durch die Summe aller 30 Kurse' : id === 'spx' ? 'Summe der Indexgewichte der fünf grössten Firmen laut SPDR S&P 500 ETF' : id === 'ixic' ? 'Näherung: Anteil am Börsenwert aller an der Nasdaq kotierten Aktien (nasdaq.com)' : 'Anteil der fünf grössten Titel am Börsenwert aller Indexmitglieder'; }
       kk.append(MU.neu('h3', null, zeilen[0].indexname), info);
       karte.appendChild(kk);
       const rollen = MU.neu('div', 'mu-rollen');
@@ -1649,7 +1656,8 @@
     function jahresachse(g, x, breite, hoehe) {
       const [a, b] = x.domain();
       const jahre = b.getUTCFullYear() - a.getUTCFullYear();
-      const schritt = jahre > 12 ? (breite < 560 ? 5 : 2) : (breite < 560 ? 2 : 1);
+      // höchstens etwa eine Jahreszahl je 60 Pixel
+      const schritt = [1, 2, 5, 10, 20, 25, 50].find((x) => jahre / x <= breite / 60) || 50;
       for (let j = a.getUTCFullYear() + 1; j <= b.getUTCFullYear(); j += 1) {
         const px = x(new Date(Date.UTC(j, 0, 1)));
         if ((j % schritt) === 0) g.append('text').attr('x', px).attr('y', hoehe - 6).attr('text-anchor', 'middle').attr('fill', 'var(--color-fg-muted)').attr('font-size', 11).text(j);
@@ -1814,11 +1822,12 @@
       gold: {name: 'Gold', abschnitte: ['rohstoffe']},
       silber: {name: 'Silber', abschnitte: ['rohstoffe']},
       krypto: {name: 'Krypto', abschnitte: ['krypto']},
+      makro: {name: 'Makro', abschnitte: ['makro', 'laender']},
     };
     // Märkte unter Aktien: welche Indizes, Sektoren, Bewertungszeilen und Zusatzsektionen gehören dazu
     const REGIONEN = {
-      usa: {name: 'USA', indizes: ['spx', 'rut', 'ixic'], sektoren: 'usa', bewertung: ['usa', 'nasdaq'],
-        abschnitte: ['indizes', 'sektoren', 'breite', 'titel', 'umsatz', 'bewertung', 'stress', 'laender']},
+      usa: {name: 'USA', indizes: ['spx', 'dji', 'ixic', 'rut', 'spxew'], sektoren: 'usa', bewertung: ['usa', 'nasdaq', 'dow', 'russell', 'gleich'],
+        abschnitte: ['indizes', 'sektoren', 'titel', 'umsatz', 'bewertung', 'stress']},
       eurozone: {name: 'Eurozone', indizes: ['dax', 'ibex', 'mib'], bewertung: ['eurozone']},
       japan: {name: 'Japan', indizes: ['n225'], bewertung: ['japan']},
       grossbritannien: {name: 'Grossbritannien', indizes: ['ftse'], bewertung: ['grossbritannien']},
@@ -2051,33 +2060,60 @@
         {titel: 'Sektor', mitte: '11 Sektoren', unter: 'Gewichte MSCI ACWI', fuss: 'Renditen über die iShares-Global-Sektor-ETF'});
     });
 
-    // Sektoren als Farbtabelle
-    const sektorZustand = {region: 'usa', feld: 'ytd', richtung: -1};
-    const sektorRegion = () => (MU.seite && MU.seite.filter && MU.seite.filter.sektoren) || sektorZustand.region;
-    dash.draw('sektorreiter', (el) => {
-      const t = teil('sektoren');
-      // nicht über hidden verbergen: verborgene Elemente zeichnet das Gerüst nicht neu
-      if (!t || (MU.seite && MU.seite.filter)) { el.replaceChildren(); el.style.display = 'none'; return; }
-      el.style.display = '';
-      const namen = {welt: 'Welt', usa: 'USA', europa: 'Europa'};
-      el.replaceChildren(...Object.keys(t.regionen).map((k) => {
-        const b = MU.neu('button', null, namen[k] || k); b.type = 'button'; b.setAttribute('role', 'tab');
-        b.setAttribute('aria-selected', String(k === sektorZustand.region));
-        b.addEventListener('click', () => { sektorZustand.region = k; dash.neuZeichnen(); });
+    // Sektoren: Kachelkarte (Fläche = Anteil am Index, Farbe = Wertentwicklung) und sortierbare Tabelle
+    const sek = {feld: 'ytd', sort: {feld: null, richtung: -1}};
+    const SEKZEIT = [['t1', '1T'], ['w1', '1W'], ['m1', '1M'], ['ytd', 'YTD'], ['j1', '1J'], ['j5', '5J']];
+    const sektorZeilen = () => {
+      const t = teil('sektoren'); if (!t) return null;
+      const region = (MU.seite && MU.seite.filter && MU.seite.filter.sektoren) || 'usa';
+      return (t.regionen[region] || []).slice().sort((a, b) => (b.anteil || 0) - (a.anteil || 0));
+    };
+    const farbe = (v, max) => {
+      if (v == null) return '#3a4250';
+      const a = Math.min(1, Math.abs(v) / (max || 1));
+      return v >= 0 ? d3.interpolateRgb('#2c3a33', '#2fa36b')(0.25 + 0.75 * a) : d3.interpolateRgb('#3d2c2c', '#d9534f')(0.25 + 0.75 * a);
+    };
+    dash.draw('sektorzeit', (el) => {
+      if (!teil('sektoren')) { el.replaceChildren(); return; }
+      el.replaceChildren(...SEKZEIT.map(([f, n]) => {
+        const b = MU.neu('button', null, n); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(sek.feld === f));
+        b.addEventListener('click', () => { sek.feld = f; dash.neuZeichnen(); });
         return b;
       }));
     });
+    dash.draw('sektorkarte', (el) => {
+      const zeilen = sektorZeilen(); if (!zeilen) { bereit(el, 'sektoren'); return; }
+      el.classList.remove('dash-skeleton');
+      const mit = zeilen.filter((z) => z.anteil);
+      if (!mit.length) { el.replaceChildren(MU.neu('div', 'mu-fehler', 'Keine Sektorgewichte verfügbar')); return; }
+      const breite = Math.max(300, el.clientWidth || 700), hoehe = breite < 560 ? 380 : 420;
+      el.style.height = hoehe + 'px';
+      const wurzel = d3.hierarchy({kinder: mit}, (d) => d.kinder).sum((d) => d.anteil || 0).sort((a, b) => b.value - a.value);
+      d3.treemap().size([breite, hoehe]).paddingInner(0).round(true)(wurzel);
+      const max = d3.max(mit, (z) => Math.abs(z[sek.feld] || 0));
+      const zeitname = SEKZEIT.find(([f]) => f === sek.feld)[1];
+      el.replaceChildren(...wurzel.leaves().map((b) => {
+        const z = b.data, w = b.x1 - b.x0, h = b.y1 - b.y0;
+        const k = MU.neu('div', 'mu-kk' + (w > 220 && h > 120 ? ' mu-gross' : w < 110 ? ' mu-klein' : ''));
+        Object.assign(k.style, {left: b.x0 + 'px', top: b.y0 + 'px', width: w + 'px', height: h + 'px', background: farbe(z[sek.feld], max)});
+        k.title = z.name + ': ' + MU.anteil(z.anteil) + ' des Index, ' + zeitname + ' ' + MU.prozent(z[sek.feld]) + ' (' + z.symbol + ')';
+        if (w > 34 && h > 24) {
+          k.append(MU.neu('b', null, z.name));
+          if (h > 40) k.append(MU.neu('span', null, MU.prozent(z[sek.feld])));
+          if (h > 58) k.append(MU.neu('span', null, MU.anteil(z.anteil) + (w > 130 ? ' des Index' : '')));
+        }
+        return k;
+      }));
+    });
     dash.draw('sektoren', (tbody) => {
-      const t = bereit(tbody, 'sektoren', true); if (!t) return;
-      const felder = ['t1', 'w1', 'm1', 'ytd', 'j1', 'j5'];
-      const zeilen = (t.regionen[sektorRegion()] || []).slice();
-      const {feld, richtung} = sektorZustand;
-      zeilen.sort((a, b) => feld === 'name' ? -richtung * a.name.localeCompare(b.name, 'de') : ((b[feld] ?? -1e9) - (a[feld] ?? -1e9)) * -richtung);
+      const zeilen = sektorZeilen(); if (!zeilen) { bereit(tbody, 'sektoren', true); return; }
+      sortierbar(tbody, sek.sort);
+      const felder = ['t1', 'w1', 'm1', 'ytd', 'j1', 'j5', 'j10'];
       const max = Object.fromEntries(felder.map((f) => [f, d3.max(zeilen, (z) => Math.abs(z[f] || 0)) || 1]));
-      tbody.replaceChildren(...zeilen.map((z) => {
+      tbody.replaceChildren(...sortiere(zeilen, sek.sort).map((z) => {
         const tr = MU.neu('tr');
         const name = MU.neu('td', null, z.name); name.title = z.symbol;
-        tr.append(name, ...felder.map((f) => {
+        tr.append(name, MU.neu('td', null, z.anteil == null ? '—' : MU.anteil(z.anteil)), ...felder.map((f) => {
           const td = MU.neu('td', 'mu-heat', MU.prozent(z[f]));
           if (z[f] != null) {
             const a = Math.min(1, Math.abs(z[f]) / max[f]) * 0.55 + 0.05;
@@ -2087,32 +2123,24 @@
         }));
         return tr;
       }));
-      tbody.closest('table').querySelectorAll('th[data-feld]').forEach((th) => {
-        th.setAttribute('aria-sort', th.dataset.feld === feld ? (richtung === -1 ? (feld === 'name' ? 'ascending' : 'descending') : (feld === 'name' ? 'descending' : 'ascending')) : 'none');
-        th.onclick = () => {
-          if (sektorZustand.feld === th.dataset.feld) sektorZustand.richtung *= -1; else { sektorZustand.feld = th.dataset.feld; sektorZustand.richtung = -1; }
-          dash.neuZeichnen();
-        };
-      });
     });
 
-    // Marktbreite: drei Kacheln und ein Chart
-    const BFARBE = {gleich: '#5b9cf6', klein: '#e8a33d', stil: '#c678dd'};
-    dash.draw('breitekacheln', (el) => {
-      const t = bereit(el, 'breite'); if (!t) return;
-      el.replaceChildren(...t.zeilen.map((z) => {
-        const k = MU.neu('article', 'mu-kachel');
-        const kopf = MU.neu('div', 'mu-kachel-kopf'); kopf.append(MU.neu('span', 'mu-kachel-name', z.name));
-        const c = MU.neu('div', 'mu-chips'); c.style.gridTemplateColumns = 'repeat(2, minmax(0, 1fr))';
-        [['1J', 'j1'], ['5J', 'j5']].forEach(([l, f]) => { const x = MU.neu('div', 'mu-chip'); x.append(MU.neu('span', 'mu-chip-label', l), MU.neu('span', 'mu-chip-wert ' + MU.klasse(z[f]), MU.prozent(z[f]))); c.append(x); });
-        k.append(kopf, c, MU.neu('span', 'mu-pa', z.text));
-        return k;
-      }));
+    // Shiller-KGV des S&P 500 (nur auf der USA-Seite)
+    const nurUsa = () => !!(MU.seite && MU.seite.id === 'aktien/usa');
+    dash.draw('shillerkarte', (el) => { el.style.display = nurUsa() && teil('shiller') ? '' : 'none'; });
+    dash.draw('shillertext', (el) => {
+      const t = teil('shiller'); if (!t || !nurUsa()) { el.textContent = ''; return; }
+      const monat = (iso) => new Intl.DateTimeFormat('de-CH', {month: 'long', year: 'numeric', timeZone: 'UTC'}).format(new Date(iso + 'T00:00:00Z'));
+      el.replaceChildren(document.createTextNode('Aktuell '), MU.neu('b', null, f1.format(t.wert)), document.createTextNode(' (' + monat(t.stand) + '), '
+        + f1.format(t.wert / t.mittel) + '-mal so hoch wie der Durchschnitt seit 1881 (' + f1.format(t.mittel) + '). Höchststand ' + f1.format(t.hoch[1]) + ' im ' + monat(t.hoch[0])
+        + (/^(1999|2000)/.test(t.hoch[0]) ? ' (vor dem Platzen der Technologieblase)' : '') + ', Tiefststand ' + f1.format(t.tief[1]) + ' im ' + monat(t.tief[0]) + '.'));
     });
-    dash.draw('breitechart', (el) => {
-      const t = bereit(el, 'breite'); if (!t) return;
-      MU.linien(el, t.zeilen.map((z) => ({name: z.name, farbe: BFARBE[z.key], punkte: z.reihe})),
-        {fmt: (v) => v == null ? '—' : f1.format(v), achse: (v) => f1.format(v).replace(/\.0$/, ''), datum: MU.datum, ohneNull: true, linien: [100], links: 44});
+    dash.draw('shillerchart', (el) => {
+      const t = teil('shiller'); if (!t || !nurUsa()) { el.replaceChildren(); return; }
+      el.classList.remove('dash-skeleton');
+      requestAnimationFrame(() => MU.linien(el, [{name: 'Shiller-KGV', farbe: '#5b9cf6', punkte: t.reihe},
+        {name: 'Durchschnitt seit 1881', farbe: '#8794a6', gestrichelt: true, punkte: [[t.reihe[0][0], t.mittel], [t.reihe[t.reihe.length - 1][0], t.mittel]]}],
+        {fmt: (v) => v == null ? '—' : f1.format(v), achse: (v) => g0.format(v), datum: (d) => new Intl.DateTimeFormat('de-CH', {month: 'short', year: 'numeric', timeZone: 'UTC'}).format(new Date(d + 'T00:00:00Z')), links: 36}));
     });
 
     // Risiko: VIX über bis zu 20 Jahre, weitere Schwankungsindizes per Knopf dazuschalten
@@ -2159,14 +2187,18 @@
 
     // Aktienindizes: ein Diagramm über 1, 5 oder 10 Jahre, Indizes per Knopf oder Tabellenzeile ein- und ausblenden
     const IFARBE = {welt: '#e4e9f0', spx: '#5b9cf6', rut: '#a0a8ff', ixic: '#c678dd', dax: '#ffd166', ibex: '#e8a33d', mib: '#98c379',
-      smi: '#f0605d', ftse: '#d19a66', n225: '#e06c9f', shcomp: '#56b6c2', kospi: '#3fbf7f', nifty: '#8ecae6'};
+      smi: '#f0605d', dji: '#ff8a5b', spxew: '#8794a6', ftse: '#d19a66', n225: '#e06c9f', shcomp: '#56b6c2', kospi: '#3fbf7f', nifty: '#8ecae6'};
     const ix = {jahre: 10, sichtbar: new Set(['welt']), fuer: null};
+    const NUR_MARKTSEITE = ['dji', 'spxew'];  // nur auf der USA-Seite, nicht in der Gesamtübersicht
     const indexZeilen = () => {
       const t = teil('indizes'); if (!t) return null;
       const nur = MU.seite && MU.seite.filter && MU.seite.filter.indizes;
       const fuer = nur ? nur.join(',') : '';
-      if (ix.fuer !== fuer) { ix.fuer = fuer; ix.sichtbar = new Set(['welt']); }
-      return t.zeilen.filter((z) => !nur || z.key === 'welt' || nur.includes(z.key));
+      // Marktseite: startet mit ihrem ersten Index (USA: S&P 500); Übersicht: mit dem MSCI World
+      if (ix.fuer !== fuer) { ix.fuer = fuer; ix.sichtbar = new Set([nur && nur.length ? nur[0] : 'welt']); }
+      if (!nur) return t.zeilen.filter((z) => !NUR_MARKTSEITE.includes(z.key));
+      const rang = (k) => k === 'welt' ? 99 : nur.indexOf(k);
+      return t.zeilen.filter((z) => z.key === 'welt' || nur.includes(z.key)).sort((a, b) => rang(a.key) - rang(b.key));
     };
     const umschalten = (key) => { ix.sichtbar.has(key) ? ix.sichtbar.delete(key) : ix.sichtbar.add(key); dash.neuZeichnen(); };
     dash.draw('indexreiter', (el) => {
@@ -2217,7 +2249,7 @@
 
     // Bewertung: KGV, Gewinnrendite, Anleiherendite, Risikoprämie, Dividende
     const monat = new Intl.DateTimeFormat('de-CH', {month: 'long', year: 'numeric', timeZone: 'UTC'});
-    const ANLEIHE = {welt: 'US-10J', usa: 'US-10J', nasdaq: 'US-10J', eurozone: 'DE-10J', japan: 'JP-10J', kanada: 'CA-10J',
+    const ANLEIHE = {welt: 'US-10J', usa: 'US-10J', nasdaq: 'US-10J', dow: 'US-10J', russell: 'US-10J', gleich: 'US-10J', eurozone: 'DE-10J', japan: 'JP-10J', kanada: 'CA-10J',
       grossbritannien: 'GB-10J', china: 'CN-10J', schweiz: 'CH-10J', australien: 'AU-10J'};
     dash.draw('bewertung', (tbody) => {
       const t = bereit(tbody, 'bewertung', true); if (!t) return;
@@ -2225,7 +2257,7 @@
       const rendite = (key) => { const r = z.status === 'ok' ? z.data.find((x) => x.key === ANLEIHE[key]) : null; return r ? r.rendite : null; };
       const nur = MU.seite && MU.seite.filter && MU.seite.filter.bewertung;
       const bt = teil('buffett'), buffett = Object.fromEntries(((bt && bt.zeilen) || []).map((z) => [z.key, z]));
-      const zeilen = t.zeilen.filter((r) => !nur || nur.includes(r.key)).map((r) => {
+      const zeilen = t.zeilen.filter((r) => nur ? nur.includes(r.key) : !['dow', 'russell', 'gleich'].includes(r.key)).map((r) => {
         const gewinn = r.kgv ? 100 / r.kgv : null, anl = rendite(r.key);
         return {...r, gewinn, anl, praemie: gewinn != null && anl != null ? gewinn - anl : null, buffett: buffett[r.key] ? buffett[r.key].wert : null};
       });

@@ -38,8 +38,7 @@ Auf Marktseiten (z. B. `aktien/schweiz`) zeigen Indizes, Titel und Bewertung nur
 | `news` | Nachrichten | Startseite |
 | `anlageklassen` | Anlageklassen | Startseite |
 | `weltmarkt` | Weltaktienmarkt | Unterseite |
-| `sektoren` | Sektoren | Unterseite |
-| `breite` | Marktbreite (USA) | Unterseite |
+| `sektoren` | Sektoren (Kachelkarte USA) | Unterseite |
 | `bewertung` | Bewertung | Unterseite |
 | `indizes` | Aktienindizes | Startseite |
 | `titel` | Grösste Titel je Index | Startseite |
@@ -54,8 +53,8 @@ Auf Marktseiten (z. B. `aktien/schweiz`) zeigen Indizes, Titel und Bewertung nur
 | `verhaeltnisse` | Preisverhältnisse | Unterseite |
 | `rohstoffe` | Rohstoffe | Startseite |
 | `zinsen` | Zinsen: Staatsanleihen | Startseite |
-| `makro` | Makro | Startseite |
-| `laender` | Länderübersicht | Startseite |
+| `makro` | Makro | Unterseite (Makro) |
+| `laender` | Länderübersicht | Unterseite (Makro) |
 | `krypto` | Krypto | Startseite |
 
 ## Anderes Hosting

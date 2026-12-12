@@ -1,4 +1,4 @@
-"""Aktienseite: Weltmarkt nach Märkten und Sektoren, Bewertung, Risiko, dazu Sektoren und Marktbreite für die USA.
+"""Aktienseite: Weltmarkt nach Märkten und Sektoren, Bewertung, Risiko, dazu Sektoren und Shiller-KGV für die USA.
 
 Quellen: State Street (Bestandsliste des SPDR Portfolio MSCI Global Stock Market ETF, für die Anteile der Märkte)
 und Yahoo Finance (Kurse, Sektorgewichte des iShares MSCI ACWI, KGV). Renditen aus den um Dividenden bereinigten
@@ -16,7 +16,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 
-TEILE = ("maerkte", "sektorgewichte", "sektoren", "breite", "stress", "bewertung", "buffett", "indizes")
+TEILE = ("maerkte", "sektorgewichte", "sektoren", "stress", "bewertung", "buffett", "indizes", "shiller")
 SSGA = "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spgm.xlsx"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 
@@ -51,22 +51,16 @@ SEKTORNAMEN = {"technology": ("Technologie", "IXN"), "financial_services": ("Fin
                "consumer_defensive": ("Basiskonsum", "KXI"), "energy": ("Energie", "IXC"),
                "basic_materials": ("Grundstoffe", "MXI"), "utilities": ("Versorger", "JXI"), "realestate": ("Immobilien", "REET")}
 
+SEKTOR_INDEX_ETF = {"usa": "SPY"}  # Sektorgewichte des Index laut Yahoo
 SEKTOREN = {
     "usa": [("Technologie", "XLK"), ("Finanzen", "XLF"), ("Gesundheit", "XLV"), ("Zyklischer Konsum", "XLY"),
             ("Basiskonsum", "XLP"), ("Energie", "XLE"), ("Industrie", "XLI"), ("Grundstoffe", "XLB"),
             ("Versorger", "XLU"), ("Kommunikation", "XLC"), ("Immobilien", "XLRE")],
 }
 
-BREITE = [
-    ("gleich", "Gleich gewichtet gegen Börsenwert", "^SPXEW", "^GSPC",
-     "S&P 500 gleich gewichtet geteilt durch S&P 500. Fällt die Linie, tragen wenige Grosskonzerne den Markt."),
-    ("klein", "Klein gegen gross", "^RUT", "^GSPC",
-     "Russell 2000 geteilt durch S&P 500. Steigt die Linie, laufen kleinere Firmen besser."),
-    ("stil", "Wachstum gegen Substanz", "IWF", "IWD",
-     "Russell 1000 Growth geteilt durch Russell 1000 Value. Steigt die Linie, sind Wachstumswerte gefragt."),
-]
-
-BEWERTUNG = [("welt", "Welt", "ACWI"), ("usa", "USA (S&P 500)", "SPY"), ("nasdaq", "USA (Nasdaq 100)", "QQQ")] + \
+BEWERTUNG = [("welt", "Welt", "ACWI"), ("usa", "USA (S&P 500)", "SPY"), ("nasdaq", "USA (Nasdaq 100)", "QQQ"),
+             ("dow", "USA (Dow Jones)", "DIA"), ("russell", "USA (Russell 2000)", "IWM"),
+             ("gleich", "USA (S&P 500 gleich gewichtet)", "RSP")] + \
     [(k, n, e) for k, n, _, e, _ in MAERKTE if k != "usa"]
 
 
@@ -263,26 +257,66 @@ def sektorgewichte(hole, crumb, daten):
     return {"teil": "sektorgewichte", "zeilen": zeilen}
 
 
-def sektoren(daten):
+def sektoren(daten, hole=None, crumb=None):
+    """Sektoren je Region mit Wertentwicklung (Sektor-ETF) und Anteil am Index (Sektorgewichte des Index-ETF laut Yahoo)."""
+    gewichte = {}
+    for region, etf in SEKTOR_INDEX_ETF.items():
+        try:
+            url = f"https://query2.finance.yahoo.com/v10/finance/quoteSummary/{etf}?modules=topHoldings&crumb={urllib.parse.quote(crumb)}"
+            th = hole(url)["quoteSummary"]["result"][0]["topHoldings"]
+            gewichte[region] = {SEKTORNAMEN.get(k, (k,))[0]: round((v.get("raw") or 0) * 100, 2)
+                                for e in th.get("sectorWeightings", []) for k, v in e.items()}
+        except Exception:  # noqa: BLE001
+            gewichte[region] = {}
     aus = {"teil": "sektoren", "regionen": {}}
     for region, liste in SEKTOREN.items():
         zeilen = []
         for name, sym in liste:
             if sym in daten:
                 k = _kennzahlen(daten[sym]["reihe"])
-                zeilen.append({"name": name, "symbol": sym, **{f: k[f] for f in ("t1", "w1", "m1", "ytd", "j1", "j5")}})
+                zeilen.append({"name": name, "symbol": sym, "anteil": gewichte.get(region, {}).get(name),
+                               **{f: k[f] for f in ("t1", "w1", "m1", "ytd", "j1", "j5", "j10")}})
         aus["regionen"][region] = zeilen
+    if not any(aus["regionen"].values()):
+        raise RuntimeError("keine Sektordaten")
     return aus
 
 
-def breite(daten):
-    zeilen = []
-    for key, name, a, b, text in BREITE:
-        ra, rb = dict(daten[a]["reihe"]), dict(daten[b]["reihe"])
-        verh = [(d, ra[d] / rb[d]) for d in sorted(set(ra) & set(rb)) if rb[d]]
-        zeilen.append({"key": key, "name": name, "zaehler": a, "nenner": b, "text": text,
-                       "j1": _rendite(verh, 365), "j5": _rendite(verh, 365 * 5 + 1), "reihe": _wochen(verh)})
-    return {"teil": "breite", "zeilen": zeilen}
+# Shiller-KGV (CAPE): Kurs des S&P 500 geteilt durch den Durchschnitt der realen Gewinne über zehn Jahre.
+# Monatswerte seit 1881 aus Robert Shillers Datentabelle (shillerdata.com, ie_data.xls).
+SHILLER = "https://shillerdata.com/"
+
+
+def shiller():
+    import xls_lesen
+    def lies(url):
+        for versuch in range(4):
+            try:
+                return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60).read()
+            except Exception:  # noqa: BLE001
+                if versuch == 3:
+                    raise
+                time.sleep(3 * (versuch + 1))
+    seite = lies(SHILLER).decode("utf-8", "replace")
+    link = re.search(r'(?:https?:)?//[^"\s]+/ie_data\.xls[^"\s]*', seite)
+    if not link:
+        raise RuntimeError("Shiller: kein Download-Link")
+    url = link.group(0)
+    zellen = xls_lesen.blatt(lies(("https:" + url) if url.startswith("//") else url), "Data")
+    kopf = next(r for (r, c), v in zellen.items() if c == 0 and v == "Date")  # Kopfzeile der Datentabelle
+    spalte = next(c for (r, c), v in zellen.items() if r == kopf and v == "CAPE")
+    reihe = []
+    for r in sorted({r for r, _ in zellen if r > kopf}):
+        d, w = zellen.get((r, 0)), zellen.get((r, spalte))
+        if isinstance(d, float) and isinstance(w, float):
+            jahr, monat = int(d), round((d - int(d)) * 100)
+            if 1 <= monat <= 12:
+                reihe.append((f"{jahr}-{monat:02d}-01", round(w, 2)))
+    if len(reihe) < 1000:
+        raise RuntimeError("Shiller: zu wenige Werte")
+    werte = [w for _, w in reihe]
+    return {"teil": "shiller", "stand": reihe[-1][0], "wert": reihe[-1][1], "mittel": round(sum(werte) / len(werte), 1),
+            "hoch": max(reihe, key=lambda x: x[1]), "tief": min(reihe, key=lambda x: x[1]), "reihe": reihe}
 
 
 def _wochenreihe20(hole, symbol):
@@ -412,7 +446,8 @@ def buffett(hole):
 # Aktienindizes über zehn Jahre: Kursindizes in Lokalwährung (DAX als Performanceindex mit Dividenden), dazu der MSCI World
 INDEXVERLAUF = [  # key, Name, Region, Yahoo-Symbol, Währung
     ("welt", "MSCI World", "Welt", "^990100-USD-STRD", "USD"),
-    ("spx", "S&P 500", "USA", "^GSPC", "USD"), ("rut", "Russell 2000", "USA", "^RUT", "USD"),
+    ("spx", "S&P 500", "USA", "^GSPC", "USD"), ("dji", "Dow Jones", "USA", "^DJI", "USD"),
+    ("spxew", "S&P 500 gleich gewichtet", "USA", "^SPXEW", "USD"), ("rut", "Russell 2000", "USA", "^RUT", "USD"),
     ("ixic", "Nasdaq Composite", "USA", "^IXIC", "USD"), ("dax", "DAX", "Deutschland", "^GDAXI", "EUR"),
     ("ibex", "IBEX 35", "Spanien", "^IBEX", "EUR"), ("mib", "FTSE MIB", "Italien", "FTSEMIB.MI", "EUR"),
     ("smi", "SMI", "Schweiz", "^SSMI", "CHF"), ("ftse", "FTSE 100", "Grossbritannien", "^FTSE", "GBP"),
@@ -463,7 +498,7 @@ def indizes(hole):
 
 def aktienmarkt(hole, crumb_fn, sicher):
     symbole = sorted({e for _, _, _, e, _ in MAERKTE} | {"ACWI"} | {e for _, e in SEKTORNAMEN.values()}
-                     | {s for l in SEKTOREN.values() for _, s in l} | {x for _, _, a, b, _ in BREITE for x in (a, b)}
+                     | {s for l in SEKTOREN.values() for _, s in l}
                      | {s for _, _, s in BEWERTUNG})
     daten = {}
 
@@ -475,8 +510,10 @@ def aktienmarkt(hole, crumb_fn, sicher):
             if r and r["reihe"]:
                 daten[s] = r
     crumb = crumb_fn()
-    teile = [sicher(lambda _, fn=fn: fn(daten), f"Aktienseite {fn.__name__}") for fn in (maerkte, sektoren, breite)]
+    teile = [sicher(lambda _, fn=fn: fn(daten), f"Aktienseite {fn.__name__}") for fn in (maerkte,)]
+    teile.append(sicher(lambda _: sektoren(daten, hole, crumb), "Aktienseite sektoren"))
     teile.append(sicher(lambda _: sektorgewichte(hole, crumb, daten), "Aktienseite sektorgewichte"))
+    teile.append(sicher(lambda _: shiller(), "Aktienseite shiller"))
     teile.append(sicher(lambda _: stress(hole), "Aktienseite stress"))
     teile.append(sicher(lambda _: bewertung(hole, crumb, daten), "Aktienseite bewertung"))
     teile.append(sicher(lambda _: buffett(hole), "Aktienseite buffett"))

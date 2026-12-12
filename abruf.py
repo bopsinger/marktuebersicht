@@ -38,6 +38,7 @@ FEHLER = []
 INDIZES = [
     # id, Name, Region, Yahoo-Symbol
     ("spx", "S&P 500", "USA", "^GSPC"),
+    ("dji", "Dow Jones", "USA", "^DJI"),
     ("rut", "Russell 2000", "USA", "^RUT"),
     ("ixic", "Nasdaq Composite", "USA", "^IXIC"),
     ("dax", "DAX", "Deutschland", "^GDAXI"),
@@ -90,6 +91,11 @@ MITGLIEDER = {
             "SPM.MI", "SRG.MI", "STLAM.MI", "STMMI.MI", "TEN.MI", "TIT.MI", "TRN.MI", "UCG.MI", "UNI.MI", "AVIO.MI"],
 }
 
+# Dow Jones: 30 Mitglieder (Stand: Alphabet ersetzt Verizon ab 29.6.2026). Der Dow ist nach Kurs gewichtet:
+# Gewicht eines Titels = sein Kurs geteilt durch die Summe aller 30 Kurse.
+DOW = ["AAPL", "AMGN", "AMZN", "AXP", "BA", "CAT", "CRM", "CSCO", "CVX", "DIS", "GOOGL", "GS", "HD", "HON", "IBM",
+       "JNJ", "JPM", "KO", "MCD", "MMM", "MRK", "MSFT", "NKE", "NVDA", "PG", "SHW", "TRV", "UNH", "V", "WMT"]
+
 # Anlageklassen von oben. Ausgangswerte (Mrd. USD) aus den breitesten frei verfügbaren Schätzungen,
 # seit ihrem Stichtag mit einem Stellvertreter fortgeschrieben (Wert heute = Ausgangswert × Kursveränderung seither).
 #   Aktien, Anleihen: SIFMA Capital Markets Fact Book 2026 (Stand Ende 2025)
@@ -141,6 +147,7 @@ US_GROSS = ["NVDA", "AAPL", "MSFT", "GOOGL", "AMZN", "META", "AVGO", "TSLA", "BR
 NASDAQ = ["NVDA", "AAPL", "MSFT", "GOOGL", "AMZN", "META", "AVGO", "TSLA", "NFLX", "COST", "PLTR", "AMD", "ASML"]
 KANDIDATEN = {
     "spx": [s for s in US_GROSS if s != "V"] + ["V"],
+    "dji": ["NVDA", "AAPL", "MSFT", "GOOGL", "AMZN", "JPM", "WMT", "V", "UNH", "HD", "JNJ", "CSCO", "IBM"],
     # Russell 2000: grösste Positionen der Russell-2000-ETFs (iShares, Vanguard, Xtrackers; Stand Februar bis Mai 2026)
     # plus weitere grosse Nebenwerte. Nach der jährlichen Neuzusammensetzung im Juni prüfen.
     "rut": ["BE", "CRDO", "FN", "GH", "CDE", "IONQ", "HIMS", "KTOS", "ASTS", "OKLO", "HL", "AEIS", "SATS", "RGTI"],
@@ -329,7 +336,8 @@ def yahoo_kapitalisierung(symbole):
                f"&crumb={urllib.parse.quote(crumb)}")
         try:
             for q in hole(url)["quoteResponse"]["result"]:
-                aus[q["symbol"]] = {"cap": q.get("marketCap"), "name": q.get("longName") or q.get("shortName")}
+                aus[q["symbol"]] = {"cap": q.get("marketCap"), "name": q.get("longName") or q.get("shortName"),
+                                    "kurs": q.get("regularMarketPrice")}
         except Exception as e:  # noqa: BLE001
             FEHLER.append(f"Kapitalisierung: {e}")
     # Indische Titel: Yahoo meldet den Börsenwert an der NSE (.NS) teils nicht, an der Börse Bombay (.BO) schon
@@ -1010,7 +1018,7 @@ def main(ziel, vorher=None):
 
     # Grösste Titel je Index
     alle = sorted({s for liste in KANDIDATEN.values() for s in liste})
-    kap = yahoo_kapitalisierung(alle + [s for liste in MITGLIEDER.values() for s in liste])
+    kap = yahoo_kapitalisierung(alle + [s for liste in MITGLIEDER.values() for s in liste] + DOW)
     stueck, anteil_vorher = vorherige_aktienzahl(vorher) if vorher else ({}, {})
     fx = {"USD": 1.0}
     for whg, sym in FX.items():
@@ -1043,6 +1051,13 @@ def main(ziel, vorher=None):
             if sum(caps) and fehlend <= len(caps) // 10:
                 top = sorted(caps, reverse=True)[:TOP_N]
                 anteil = round(sum(top) / sum(caps) * 100, 1)
+            else:
+                anteil = anteil_vorher.get(rid)
+        elif rid == "dji":
+            kurse = {m: (kap.get(m) or {}).get("kurs") for m in DOW}
+            if all(kurse.values()):
+                top = sorted(DOW, key=lambda m: -((kap.get(m) or {}).get("cap") or 0))[:TOP_N]
+                anteil = round(sum(kurse[m] for m in top) / sum(kurse.values()) * 100, 1)
             else:
                 anteil = anteil_vorher.get(rid)
         elif rid in ("spx", "ixic"):

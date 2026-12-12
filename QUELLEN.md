@@ -14,6 +14,7 @@ Status:
 |---|---|---|---|---|
 | Yahoo Finance | Kurse aller Indizes, Aktien, Rohstoffe, Krypto, ETF; KGV; Sektorgewichte; meistgehandelt | gesperrt | Bedingungen schränken automatisierten Abruf und kommerzielle Weitergabe ein; Schnittstellen inoffiziell | keiner für Börsenkurse; Lizenz eines Datenanbieters nötig. Für Rohstoffe monatlich: Weltbank Pink Sheet |
 | CNBC, Investing.com (RSS) | Nachrichten | gesperrt | Schlagzeilen in kommerziellem Produkt nur mit Lizenz (Bedingungen der Feeds nicht im Detail geprüft) | Pressemitteilungen von Notenbanken und Statistikämtern (meist offen) |
+| Robert Shiller (shillerdata.com, ie_data.xls) | Shiller-KGV (CAPE) des S&P 500 seit 1881 | unklar | Auf der Seite sind keine Nutzungsbedingungen genannt; frei herunterladbar, in Forschung und Medien breit zitiert. Vor kommerziellem Einsatz Erlaubnis einholen | – |
 | nasdaq.com (Aktienliste) | Anteil der Top 5 am Nasdaq Composite (Näherung) | unklar | Bedingungen noch nicht geprüft; inoffizielle Schnittstelle | Nasdaq-Indexdaten nur mit Lizenz |
 | CoinMarketCap | Krypto gesamt, Krypto-Gewinner | bedingt | Quellen widersprechen sich, ob der Gratisplan kommerziell erlaubt ist; keine Weitergabe als eigenständiger Dienst | prüfen: CoinGecko (Quellenangabe Pflicht) |
 | State Street (Bestandslisten SPGM und SPY) | Anteile der Märkte am Weltaktienmarkt; Anteil der Top 5 am S&P 500 | unklar | Bedingungen nicht geprüft | Weltbank Börsenwert je Land (offen, aber lückenhaft) |
