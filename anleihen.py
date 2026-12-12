@@ -12,7 +12,7 @@ from collections import Counter, defaultdict
 
 import aktien_markt as am
 
-TEILE = ("welt", "renditen", "aufschlaege", "etf", "gz", "ratings")
+TEILE = ("welt", "renditen", "aufschlaege", "kredit", "gz", "ratings")
 AB = "2006-01"
 
 OECD = ("https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_FINMARK,/{laender}.M.IRLT.PA.....?"
@@ -24,6 +24,8 @@ DAMODARAN = "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/rating
 # Seite, Name, OECD-Code, BIZ-Code (Inflation), BIZ-Code (Leitzins), Kürzel in zinsen.json
 LAENDER = [
     ("usa", "USA", "USA", "US", "US", "US"),
+    ("kanada", "Kanada", "CAN", "CA", "CA", "CA"),
+    ("brasilien", "Brasilien", "BRA", "BR", "BR", None),
     ("deutschland", "Deutschland", "DEU", "DE", "XM", "DE"),
     ("frankreich", "Frankreich", "FRA", "FR", "XM", None),
     ("italien", "Italien", "ITA", "IT", "XM", None),
@@ -31,12 +33,10 @@ LAENDER = [
     ("grossbritannien", "Grossbritannien", "GBR", "GB", "GB", "GB"),
     ("schweiz", "Schweiz", "CHE", "CH", "CH", "CH"),
     ("japan", "Japan", "JPN", "JP", "JP", "JP"),
-    ("kanada", "Kanada", "CAN", "CA", "CA", "CA"),
-    ("australien", "Australien", "AUS", "AU", "AU", "AU"),
     ("china", "China", "CHN", "CN", "CN", "CN"),
     ("indien", "Indien", "IND", "IN", "IN", None),
-    ("brasilien", "Brasilien", "BRA", "BR", "BR", None),
     ("suedkorea", "Südkorea", "KOR", "KR", "KR", None),
+    ("australien", "Australien", "AUS", "AU", "AU", "AU"),
 ]
 # Aufschläge gegenüber der deutschen Bundesanleihe (Eurozone)
 EURO_AUFSCHLAG = [("ITA", "Italien"), ("FRA", "Frankreich"), ("ESP", "Spanien"), ("GRC", "Griechenland"), ("PRT", "Portugal")]
@@ -52,14 +52,15 @@ LANDNAME = {"US": "USA", "CN": "China", "JP": "Japan", "GB": "Grossbritannien", 
             "IT": "Italien", "CA": "Kanada", "BR": "Brasilien", "ES": "Spanien", "AU": "Australien", "NL": "Niederlande",
             "KR": "Südkorea", "MX": "Mexiko", "LU": "Luxemburg", "IE": "Irland", "BE": "Belgien", "CH": "Schweiz", "SE": "Schweden"}
 
-# Anleihen-ETF als Ratingleiter (Symbol, Name, Stufe, Vergleichsanleihe in zinsen.json)
-ETF = [("staat", "US-Staatsanleihen 7 bis 10 Jahre", "IEF", "AAA/AA+ (Staat)", "US-10J"),
-       ("ig_us", "Firmen guter Bonität USA", "LQD", "überwiegend A und BBB", "US-10J"),
-       ("bb_us", "Firmen BB USA", "HYBB", "BB (beste Junk-Stufe)", "US-10J"),
-       ("hy_us", "Hochzins USA", "HYG", "BB bis CCC", "US-10J"),
-       ("ig_eu", "Firmen guter Bonität Euro", "IEAC.L", "überwiegend A und BBB", "DE-10J"),
-       ("hy_eu", "Hochzins Euro", "IHYG.L", "BB bis CCC", "DE-10J"),
-       ("em", "Schwellenländer-Staaten in USD", "EMB", "gemischt, rund BB", "US-10J")]
+# Drei Bonitätsstufen, je gemessen an einem Anleihen-ETF in den USA und im Euroraum (Schlüssel, Name, Ratings, USA, Euro)
+STUFEN = [("staat", "Staatsanleihen", "AAA bis AA", "IEF", "EUNH.DE"),
+          ("anlage", "Firmen mit Anlagequalität", "AAA bis BBB", "LQD", "IEAC.L"),
+          ("hochzins", "Firmen mit Hochzins (Junk)", "BB und tiefer", "HYG", "IHYG.L")]
+ETF_TEXT = {"IEF": "iShares 7-10 Year Treasury Bond (US-Staatsanleihen 7 bis 10 Jahre)",
+            "EUNH.DE": "iShares Core € Govt Bond (Staatsanleihen der Euroländer)",
+            "LQD": "iShares iBoxx $ Investment Grade Corporate Bond",
+            "IEAC.L": "iShares Core € Corp Bond", "HYG": "iShares iBoxx $ High Yield Corporate Bond",
+            "IHYG.L": "iShares € High Yield Corp Bond"}
 
 
 def _csv(hole, url):
@@ -221,16 +222,54 @@ def renditen(hole):
 # ---------------------------------------------------------------- Kreditrisiko
 
 
-def etf(hole):
-    zeilen = []
-    for key, name, sym, stufe, anleihe in ETF:
-        r = am._reihe(hole, sym)
-        k = am._kennzahlen(r["reihe"])
-        rendite = r["dividende12"] / r["kurs"] * 100 if r.get("dividende12") and r.get("kurs") else None
-        zeilen.append({"key": key, "name": name, "symbol": sym, "stufe": stufe, "text": r["name"], "waehrung": r["waehrung"],
-                       "anleihe": anleihe, "ausschuettung": round(rendite, 2) if rendite else None, **k,
-                       "reihe": am._wochen(r["reihe"], jahre=20)})
-    return {"teil": "etf", "zeilen": zeilen}
+def _ausschuettungsreihe(hole, symbol):
+    """Wöchentliche Ausschüttungsrendite: Ausschüttungen der letzten 365 Tage geteilt durch den Kurs (nicht bereinigt)."""
+    start = int((dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=7305 + 400)).timestamp())
+    url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?period1={start}"
+           f"&period2={int(dt.datetime.now().timestamp()) + 86400}&interval=1wk&events=div")
+    j = hole(url)["chart"]["result"][0]
+    kurse = [(dt.date.fromtimestamp(t), float(w)) for t, w in zip(j.get("timestamp") or [], j["indicators"]["quote"][0].get("close") or [])
+             if w is not None]
+    divs = sorted((dt.date.fromtimestamp(d["date"]), float(d["amount"])) for d in ((j.get("events") or {}).get("dividends") or {}).values())
+    if not kurse or not divs:
+        raise RuntimeError(f"{symbol}: keine Kurse oder Ausschüttungen")
+    erste = max(kurse[0][0], divs[0][0]) + dt.timedelta(days=365)
+    aus = []
+    for d, k in kurse:
+        if d < erste or not k:
+            continue
+        summe = sum(a for t, a in divs if d - dt.timedelta(days=365) < t <= d)
+        if summe:
+            aus.append((d.isoformat(), round(summe / k * 100, 2)))
+    return aus
+
+
+def kredit(hole):
+    """Drei Stufen (Staat, Anlagequalität, Hochzins) in USA und Euroraum, dazu der Aufschlag gegenüber dem Staat über die Zeit."""
+    reihen, zeilen = {}, []
+    for key, name, ratings, us, eu in STUFEN:
+        z = {"key": key, "name": name, "ratings": ratings}
+        for raum, sym in (("usa", us), ("euro", eu)):
+            r = am._reihe(hole, sym)
+            k = am._kennzahlen(r["reihe"])
+            reihe = _ausschuettungsreihe(hole, sym)
+            reihen[(key, raum)] = dict(reihe)
+            z[raum] = {"symbol": sym, "text": ETF_TEXT.get(sym, r["name"]), "waehrung": r["waehrung"],
+                       "rendite": reihe[-1][1], "j1": k.get("j1"), "pa10": k.get("pa10"), "reihe": reihe}
+        zeilen.append(z)
+    aufschlag = {}
+    # Verlauf nur für die USA: Die Euro-ETF schütten selten aus und hinken den Marktzinsen stark nach
+    for key in ("anlage", "hochzins"):
+        for raum in ("usa",):
+            basis, stufe = reihen[("staat", raum)], reihen[(key, raum)]
+            # Wochen können um einen Tag versetzt liegen (US- und Euro-Handelsplätze): je Woche abgleichen
+            b_woche = {dt.date.fromisoformat(d).isocalendar()[:2]: w for d, w in basis.items()}
+            reihe = [(d, round(w - b_woche[dt.date.fromisoformat(d).isocalendar()[:2]], 2)) for d, w in sorted(stufe.items())
+                     if dt.date.fromisoformat(d).isocalendar()[:2] in b_woche]
+            hoch = max(reihe, key=lambda x: x[1])
+            aufschlag[f"{key}_{raum}"] = {"aktuell": reihe[-1][1], "stand": reihe[-1][0], "hoch": hoch,
+                                          "schnitt": round(sum(x[1] for x in reihe) / len(reihe), 2), "reihe": reihe}
+    return {"teil": "kredit", "zeilen": zeilen, "aufschlag": aufschlag}
 
 
 def gz(hole):
@@ -270,7 +309,7 @@ def ratings(hole):
 def anleihen(hole, sicher):
     teile = [sicher(lambda _: welt(hole), "Anleihen Weltmarkt")]
     teile += sicher(lambda _: renditen(hole), "Anleihen Renditen") or []
-    teile += [sicher(lambda _: etf(hole), "Anleihen ETF"), sicher(lambda _: gz(hole), "Anleihen GZ-Aufschlag"),
+    teile += [sicher(lambda _: kredit(hole), "Anleihen Kreditstufen"), sicher(lambda _: gz(hole), "Anleihen GZ-Aufschlag"),
               sicher(lambda _: ratings(hole), "Anleihen Ratings")]
     return [t for t in teile if t]
 

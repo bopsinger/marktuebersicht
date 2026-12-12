@@ -89,15 +89,17 @@
   .mu-karte { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); display: grid; gap: var(--cds-gap-sm); align-content: start; min-width: 0; }
   .mu-karte h3 { color: var(--color-fg); text-transform: none; letter-spacing: 0; font-size: var(--cds-font-size-body); }
   .mu-rollen { overflow-x: auto; min-width: 0; }
-  .mu-tab { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  /* Standard für alle Tabellen (Vorlage: Indextabelle der Aktienseite): Fliesstextgrösse, Zeilen 7 px hoch gepolstert, erste Spalte halbfett */
+  .mu-tab { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; }
   .mu-tab th { text-align: right; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: var(--cds-pad-xs); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
   .mu-tab td { text-align: right; padding: var(--cds-pad-xs); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
   .mu-tab th:first-child, .mu-tab td:first-child { text-align: left; }
+  .mu-tab td { padding-block: 7px; }
+  .mu-tab td:first-child { font-weight: var(--cds-font-weight-medium); }
   .mu-ytd { font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; white-space: nowrap; }
   /* Titeltabellen: Zahlenspalten haben feste Breite und Vorrang, der Name bekommt den Rest und wird gekürzt. */
   .mu-titeltab { table-layout: fixed; min-width: 19rem; }
   @media (max-width: 560px) {
-    .mu-titeltab { font-size: 11px; }
     .mu-titeltab col.mu-col-wert { width: 3.9rem; }
     .mu-titeltab col.mu-col-pz { width: 3.15rem; }
     .mu-karte, .mu-kachel, .mu-zinsen, .mu-kuchen { padding: var(--cds-pad-sm); }
@@ -176,6 +178,9 @@
   .mu-tab tr:last-child td { border-bottom: 0; }
   .mu-tab tr.mu-landanfang td { border-top: 1px solid var(--color-fg-muted); }
   .mu-tab .mu-klein { color: var(--color-fg-muted); }
+  /* Zwischenzeilen nach Region in Tabellen und Kachelrastern */
+  .mu-tab tr.mu-regionzeile td { padding-top: var(--cds-pad-md); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); text-transform: uppercase; letter-spacing: .06em; text-align: left; }
+  .mu-kachelgruppe { grid-column: 1 / -1; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); text-transform: uppercase; letter-spacing: .06em; margin-top: var(--cds-gap-xs); }
 
   .mu-zinsen { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); min-height: 12rem; }
 
@@ -325,12 +330,12 @@
   .mu-kuchen path { transform-box: view-box; }
   .mu-unterwahl { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); align-items: center; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
   .mu-renditetab, .mu-vergleichtab { min-width: 40rem; }
-  .mu-etftab { min-width: 44rem; }
+  .mu-stufentab { min-width: 44rem; }
+  #kreditrisiko .mu-zinsen { min-height: 0; }
   .mu-ratingtab { min-width: 30rem; }
   .mu-renditetab td:first-child, .mu-vergleichtab td:first-child { white-space: nowrap; font-weight: var(--cds-font-weight-medium); }
   .mu-renditetab tr.mu-klickbar:hover, .mu-vergleichtab tr.mu-klickbar:hover { background: rgba(255, 255, 255, .04); }
   .mu-punkt { display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; margin-right: 6px; }
-  .mu-ratingtab tr.mu-grenze td { border-top: 2px solid var(--color-fg-muted); }
   .mu-landchips { grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); margin-bottom: var(--cds-gap-xs); }
   .mu-landchips .mu-chip-label:last-child { font-size: 11px; }
   /* Einbettungsmodus */
@@ -660,8 +665,8 @@
       <span class="mu-schieben" aria-label="Abschnitt verschieben"><button type="button" data-schritt="-1" aria-label="Nach oben">▲</button><button type="button" data-schritt="1" aria-label="Nach unten">▼</button></span>
     </div>
     <div class="mu-reiter" role="tablist" aria-label="Messart" data-draw="renditereiter" data-source="anleihen"></div>
-    <div class="mu-zinsen mu-rollen"><table class="mu-tab mu-renditetab"><thead><tr><th data-sort="name">Land</th><th data-sort="wert">Rendite</th><th>Stand</th><th data-sort="j1">1J</th><th data-sort="j5">5J</th><th data-sort="j10">10J</th><th data-sort="j20">20J</th><th>Hoch</th><th>Tief</th></tr></thead><tbody data-draw="renditetab" data-source="anleihen"></tbody></table></div>
     <div class="mu-karte"><h3 data-draw="renditetitel" data-source="anleihen">Rendite in Prozent</h3><div data-draw="renditechart" data-source="anleihen">—</div></div>
+    <div class="mu-zinsen mu-rollen"><table class="mu-tab mu-renditetab"><thead><tr><th data-sort="name">Land</th><th data-sort="wert">Rendite</th><th>Stand</th><th data-sort="j1">1J</th><th data-sort="j5">5J</th><th data-sort="j10">10J</th><th data-sort="j20">20J</th><th>Hoch</th><th>Tief</th></tr></thead><tbody data-draw="renditetab" data-source="anleihen"></tbody></table></div>
   </section>
 
   <section class="mu-abschnitt" id="zinsvergleich" data-unterseite>
@@ -670,22 +675,24 @@
       <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Zinsvergleich">i<span class="mu-info-text" role="tooltip">Leitzins: Zins, den die Notenbank für kurzfristiges Geld festlegt (BIZ, Monatsende); für die Euroländer der Einlagezins der EZB. 10J: Monatsdurchschnitt der 10-jährigen Staatsanleihe (OECD). Steilheit: 10J minus Leitzins. Ist sie negativ (inverse Zinskurve), erwarten die Anleger meist sinkende Leitzinsen, oft weil sie mit einer Abschwächung der Wirtschaft rechnen; das ging in den USA vielen Rezessionen voraus. Inflation: Teuerung der Konsumentenpreise gegenüber dem Vorjahr (BIZ). Realzins: 10J minus Inflation. Realer Leitzins: Leitzins minus Inflation; ist er positiv, bremst die Notenbank die Wirtschaft, ist er negativ, stützt sie sie. Abstand: 10J minus US-Rendite, bei Euroländern minus deutsche Bundesanleihe. Grün bzw. rot markiert sind positive und negative Realzinsen.</span></span>
       <span class="mu-schieben" aria-label="Abschnitt verschieben"><button type="button" data-schritt="-1" aria-label="Nach oben">▲</button><button type="button" data-schritt="1" aria-label="Nach unten">▼</button></span>
     </div>
+    <div class="mu-reiter" role="tablist" aria-label="Grösse" data-draw="vergleichreiter" data-source="anleihen"></div>
+    <div class="mu-karte"><h3 data-draw="vergleichtitel" data-source="anleihen">Realzins</h3><p class="mu-karte-text" data-draw="vergleichtext" data-source="anleihen"></p><div data-draw="vergleichchart" data-source="anleihen">—</div></div>
     <div class="mu-zinsen mu-rollen"><table class="mu-tab mu-vergleichtab"><thead><tr><th data-sort="name">Land</th><th data-sort="leitzins">Leitzins</th><th data-sort="rendite">10J</th><th data-sort="steil">Steilheit</th><th data-sort="inflation">Inflation</th><th data-sort="real">Realzins</th><th data-sort="realleit">Realer Leitzins</th><th data-sort="abstand">Abstand</th></tr></thead><tbody data-draw="vergleichtab" data-source="anleihen"></tbody></table></div>
-    <div class="mu-karte"><h3>Aufschläge in der Eurozone gegenüber der Bundesanleihe</h3><p class="mu-karte-text">Wie viel mehr Zins ein Euroland für 10 Jahre zahlt als Deutschland, in Basispunkten. Der Ausschlag 2010 bis 2012 ist die Euro-Schuldenkrise; Griechenland erreichte im Februar 2012 über 27 Prozentpunkte. Länder per Klick ein- und ausblenden.</p><div data-draw="aufschlagchart" data-source="anleihen">—</div></div>
+    <div class="mu-karte"><h3>Aufschläge in der Eurozone gegenüber der Bundesanleihe</h3><p class="mu-karte-text">Wie viel mehr Zins ein Euroland für 10 Jahre zahlt als Deutschland, in Basispunkten (100 Basispunkte = 1 Prozentpunkt). Der Ausschlag 2010 bis 2012 ist die Euro-Schuldenkrise; Griechenland erreichte im Februar 2012 über 27 Prozentpunkte. Länder per Klick ein- und ausblenden.</p><div data-draw="aufschlagchart" data-source="anleihen">—</div></div>
   </section>
 
   <section class="mu-abschnitt" id="kreditrisiko" data-unterseite>
     <div class="mu-h2">
-      <h2>Kreditrisiko: von AAA bis CCC</h2>
-      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Kreditrisiko">i<span class="mu-info-text" role="tooltip">Ratingagenturen stufen Schuldner von AAA (beste Bonität) bis D (Zahlungsausfall) ein. Bis BBB gilt eine Anleihe als „Anlagequalität“ (Investment Grade), darunter als Hochzins- oder Ramschanleihe (High Yield, „Junk“). Je schlechter das Rating, desto höher der Zinsaufschlag gegenüber dem Staat als Lohn für das Ausfallrisiko. Eine frei verfügbare Renditereihe je Ratingstufe gibt es nicht (die Indizes von ICE sind lizenzpflichtig). Deshalb drei Blickwinkel: 1) Anleihen-ETF je Bonitätsstufe (Kurse von Yahoo Finance): Ausschüttungsrendite = Ausschüttungen der letzten zwölf Monate geteilt durch den Kurs, selbst berechnet. Sie folgt den Marktzinsen mit Verzögerung und ist nicht dasselbe wie die Rendite bis zur Fälligkeit. Aufschlag: Ausschüttungsrendite minus 10-jährige Staatsanleihe (USA bzw. Deutschland). 2) Typische Aufschläge je Ratingstufe nach Aswath Damodaran (NYU Stern), abgeleitet aus gehandelten Anleihen US-amerikanischer Firmen, einmal im Jahr im Januar aktualisiert; geschätzte Rendite = aktuelle 10-jährige US-Rendite plus Aufschlag. 3) Kreditaufschlag der US-Notenbank (GZ-Aufschlag nach Gilchrist und Zakrajšek): durchschnittlicher Aufschlag von Anleihen US-amerikanischer Firmen aller Bonitätsstufen gegenüber Staatsanleihen gleicher Laufzeit, monatlich seit 1973. Die Überschussprämie ist der Teil davon, der sich nicht durch das erwartete Ausfallrisiko erklären lässt, ein Mass für die Angst am Markt; positive Werte gingen oft Abschwüngen voraus.</span></span>
+      <h2>Kreditrisiko: Aufschläge nach Bonität</h2>
+      <span class="mu-info" tabindex="0" role="button" aria-label="Erläuterung zu Kreditrisiko">i<span class="mu-info-text" role="tooltip">Ratingagenturen stufen Schuldner von AAA (beste Bonität) bis D (Zahlungsausfall) ein. Hier in drei Stufen zusammengefasst: Staatsanleihen (USA AAA bzw. AA+, Euroländer gemischt), Firmen mit Anlagequalität (AAA bis BBB, englisch „Investment Grade“) und Firmen mit Hochzins (BB und tiefer, englisch „High Yield“ oder „Junk“). Gemessen wird jede Stufe an einem grossen Anleihen-ETF (Kurse und Ausschüttungen von Yahoo Finance): Staat USA iShares 7-10 Year Treasury, Staat Euro iShares Core € Govt Bond, Anlagequalität iShares iBoxx $ Investment Grade bzw. iShares Core € Corp Bond, Hochzins iShares iBoxx $ High Yield bzw. iShares € High Yield. Rendite = Ausschüttungen der letzten zwölf Monate geteilt durch den Kurs, selbst berechnet. Das ist eine Näherung: Sie folgt den Marktzinsen mit Verzögerung und liegt deshalb unter den Aufschlägen, die Indexanbieter ausweisen (der Hochzins-Index von ICE erreichte Ende 2008 rund 20 Prozentpunkte, hier rund 9,5). Den Verlauf der Krisen bildet sie aber ab, weil fallende Kurse die Rendite sofort erhöhen. Eine frei verfügbare Renditereihe je Ratingstufe gibt es nicht; die Indizes von ICE sind lizenzpflichtig. Den Verlauf gibt es nur für die USA: Die Euro-ETF schütten nur zwei- bis viermal im Jahr aus, ihre Werte springen deshalb und hinken stärker nach.</span></span>
       <span class="mu-schieben" aria-label="Abschnitt verschieben"><button type="button" data-schritt="-1" aria-label="Nach oben">▲</button><button type="button" data-schritt="1" aria-label="Nach unten">▼</button></span>
     </div>
-    <div class="mu-gruppe"><h3>Anleihen-ETF nach Bonität</h3></div>
-    <div class="mu-zinsen mu-rollen"><table class="mu-tab mu-etftab"><thead><tr><th>Anlage</th><th>Rating</th><th>Ausschüttung</th><th>Aufschlag <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Aufschlag" data-hinweis="Ausschüttungsrendite minus Rendite der 10-jährigen Staatsanleihe im selben Währungsraum (USA bzw. Deutschland), in Prozentpunkten. Bei den US-Staatsanleihen selbst zeigt er nur den Unterschied zwischen Ausschüttung und Marktrendite.">i</span></th><th>1J</th><th>5J</th><th>10J</th><th>p.a. 10J</th></tr></thead><tbody data-draw="etftab" data-source="anleihen zinsen"></tbody></table></div>
-    <div class="mu-karte"><h3>Gesamtrendite seit 2006</h3><p class="mu-karte-text">Kurs einschliesslich wieder angelegter Ausschüttungen, Start = 100 vor 20 Jahren bzw. bei Auflage des ETF; in der Handelswährung. Einbrüche wie 2008 und 2020 zeigen, wie stark Hochzinsanleihen in Krisen fallen. Reihen per Klick ein- und ausblenden.</p><div data-draw="etfchart" data-source="anleihen">—</div></div>
+    <div class="mu-reiter" role="tablist" aria-label="Ansicht" data-draw="kreditreiter" data-source="anleihen"></div>
+    <div class="mu-karte"><h3 data-draw="kredittitel" data-source="anleihen">Aufschlag gegenüber US-Staatsanleihen</h3><p class="mu-karte-text" data-draw="kredittext" data-source="anleihen"></p><div data-draw="kreditchart" data-source="anleihen">—</div></div>
+    <div class="mu-zinsen mu-rollen"><table class="mu-tab mu-stufentab"><thead><tr><th>Stufe</th><th>Rating</th><th>Rendite USA</th><th>Aufschlag USA <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Aufschlag" data-hinweis="Rendite der Stufe minus Rendite der Staatsanleihen im selben Währungsraum, in Prozentpunkten. So viel mehr Zins erhalten Anleger als Lohn für das Ausfallrisiko.">i</span></th><th>Rendite Euro</th><th>Aufschlag Euro</th><th>Ertrag pro Jahr, 10 Jahre <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Pro Jahr seit 10 Jahren" data-hinweis="Durchschnittlicher jährlicher Gesamtertrag des US-ETF über die letzten zehn Jahre, mit wieder angelegten Ausschüttungen.">i</span></th></tr></thead><tbody data-draw="stufentab" data-source="anleihen"></tbody></table></div>
     <div class="mu-gruppe"><h3 data-draw="ratingtitel" data-source="anleihen">Typischer Aufschlag je Ratingstufe</h3></div>
     <div class="mu-zinsen mu-rollen"><table class="mu-tab mu-ratingtab"><thead><tr><th>S&amp;P / Fitch</th><th>Moody’s</th><th>Aufschlag</th><th>Geschätzte Rendite <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu geschätzter Rendite" data-hinweis="Aktuelle Rendite der 10-jährigen US-Staatsanleihe plus typischer Aufschlag der Ratingstufe. Eine grobe Richtgrösse für die Zinskosten einer US-Firma dieser Bonität; einzelne Anleihen weichen je nach Laufzeit und Branche ab.">i</span></th><th>Zinsdeckung ab <span class="mu-info mu-spalteninfo" tabindex="0" role="button" aria-label="Erläuterung zu Zinsdeckung" data-hinweis="Betriebsgewinn geteilt durch Zinskosten, für grosse Firmen ausserhalb des Finanzsektors. Ab diesem Wert entspricht eine Firma laut Damodaran typischerweise der Ratingstufe. Ein Wert von 2 heisst: Der Gewinn deckt die Zinsen zweimal.">i</span></th></tr></thead><tbody data-draw="ratingtab" data-source="anleihen zinsen"></tbody></table></div>
-    <div class="mu-karte"><h3>Kreditaufschlag von US-Firmenanleihen seit 1973</h3><p class="mu-karte-text" data-draw="gztext" data-source="anleihen"></p><div data-draw="gzchart" data-source="anleihen">—</div></div>
+    <div class="mu-karte"><h3>Kreditaufschlag aller US-Firmenanleihen seit 1973 (US-Notenbank)</h3><p class="mu-karte-text" data-draw="gztext" data-source="anleihen"></p><div data-draw="gzchart" data-source="anleihen">—</div></div>
   </section>
 
   <section class="mu-abschnitt" id="anleiheland" data-unterseite>
@@ -1493,7 +1500,10 @@
 
 <script>
   // Kacheln der 10-jährigen Renditen mit Verlauf über 12 Monate; Veränderungen in Basispunkten.
-  const ZINS_LAENDER = ['US', 'DE', 'GB', 'JP', 'CA', 'AU', 'CH', 'CN'];
+  // Länder der Zinsen nach Regionen gruppiert (gilt für Kacheln und Tabelle)
+  const ZINS_REGIONEN = [['Amerika', ['US', 'CA']], ['Europa', ['DE', 'GB', 'CH']], ['Asien und Pazifik', ['JP', 'CN', 'AU']]];
+  const ZINS_LAENDER = ZINS_REGIONEN.flatMap((r) => r[1]);
+  const zinsRegion = (k) => (ZINS_REGIONEN.find((r) => r[1].includes(k)) || ['Übrige'])[0];
   dash.draw('zinskacheln', (el) => {
     const z = dash.data('zinsen'), v = dash.data('verlauf');
     if (z.status !== 'ok') { MU.fehler(el, 'zinsen', 'verlauf'); return; }
@@ -1501,8 +1511,10 @@
     const verlauf = v.status === 'ok' ? d3.group(v.data, (p) => p.id) : new Map();
     const zeilen = z.data.filter((r) => r.laufzeit === '10J')
       .sort((a, b) => ZINS_LAENDER.indexOf(a.kuerzel) - ZINS_LAENDER.indexOf(b.kuerzel));
-    el.replaceChildren(...zeilen.map((r) => {
+    let region = null;
+    el.replaceChildren(...zeilen.flatMap((r) => {
       const k = MU.neu('article', 'mu-kachel');
+      const titel = zinsRegion(r.kuerzel) !== region ? MU.neu('div', 'mu-kachelgruppe', (region = zinsRegion(r.kuerzel))) : null;
       const kopf = MU.neu('div', 'mu-kachel-kopf');
       kopf.append(MU.neu('span', 'mu-kachel-name', r.land), MU.neu('span', 'mu-kachel-region', 'Stand ' + MU.tag(r.stand)));
       const kurs = MU.neu('div', 'mu-kurs');
@@ -1529,14 +1541,14 @@
         box.appendChild(MU.spark(k, punkte, farbe, MU.rendite));
         k.appendChild(box);
       }
-      return k;
+      return titel ? [titel, k] : [k];
     }));
   });
 </script>
 
 <script>
   // Zinstabelle: Länder untereinander, Laufzeiten aufsteigend.
-  const LAND_FOLGE = ['US', 'DE', 'GB', 'JP', 'CA', 'AU', 'CH', 'CN'];
+  const LAND_FOLGE = ZINS_LAENDER;
   const LZ_FOLGE = ['1J', '5J', '10J', '20J', '30J'];
   dash.draw('zinsen', (tbody) => {
     const z = dash.data('zinsen');
@@ -1550,6 +1562,8 @@
     tbody.replaceChildren(...zeilen.map((r) => {
       const tr = MU.neu('tr'); tr.dataset.key = r.key;
       if (vorher && vorher !== r.kuerzel) tr.className = 'mu-landanfang';
+      const kopf = !vorher || zinsRegion(vorher) !== zinsRegion(r.kuerzel) ? MU.neu('tr', 'mu-regionzeile') : null;
+      if (kopf) { const td = MU.neu('td', null, zinsRegion(r.kuerzel)); td.colSpan = 9; kopf.append(td); tr.className = ''; }
       tr.append(
         MU.neu('td', vorher === r.kuerzel ? 'mu-klein' : null, r.land),
         MU.neu('td', null, r.laufzeit),
@@ -1558,8 +1572,8 @@
         MU.neu('td', 'mu-klein', MU.tag(r.stand)),
       );
       vorher = r.kuerzel;
-      return tr;
-    }));
+      return kopf ? [kopf, tr] : [tr];
+    }).flat());
   });
 </script>
 
@@ -1935,9 +1949,9 @@
     });
     MU.REGIONEN = REGIONEN;
     // Länder unter Anleihen (#/anleihen/usa); Schlüssel wie in anleihen.json
-    const ANLEIHELAENDER = {usa: 'USA', deutschland: 'Deutschland', frankreich: 'Frankreich', italien: 'Italien', spanien: 'Spanien',
-      grossbritannien: 'Grossbritannien', schweiz: 'Schweiz', japan: 'Japan', kanada: 'Kanada', australien: 'Australien', china: 'China',
-      indien: 'Indien', brasilien: 'Brasilien', suedkorea: 'Südkorea'};
+    const ANLEIHELAENDER = {usa: 'USA', kanada: 'Kanada', brasilien: 'Brasilien', deutschland: 'Deutschland', frankreich: 'Frankreich',
+      italien: 'Italien', spanien: 'Spanien', grossbritannien: 'Grossbritannien', schweiz: 'Schweiz', japan: 'Japan', china: 'China',
+      indien: 'Indien', suedkorea: 'Südkorea', australien: 'Australien'};
     Object.entries(ANLEIHELAENDER).forEach(([k, name]) => {
       SEITEN['anleihen/' + k] = {name, eltern: 'anleihen', land: k, abschnitte: ['anleiheland']};
     });
@@ -2625,6 +2639,21 @@
       grossbritannien: '#c678dd', schweiz: '#f0605d', japan: '#e06c9f', kanada: '#d19a66', australien: '#56b6c2', china: '#ff8a5b',
       indien: '#98c379', brasilien: '#b5e48c', suedkorea: '#8ecae6'};
 
+    // Länder nach Regionen; in der Grundordnung stehen Zwischenzeilen je Region
+    const REGION = {usa: 'Amerika', kanada: 'Amerika', brasilien: 'Amerika', deutschland: 'Europa', frankreich: 'Europa', italien: 'Europa',
+      spanien: 'Europa', grossbritannien: 'Europa', schweiz: 'Europa', japan: 'Asien und Pazifik', china: 'Asien und Pazifik',
+      indien: 'Asien und Pazifik', suedkorea: 'Asien und Pazifik', australien: 'Asien und Pazifik'};
+    function mitRegionen(zeilen, id, spalten, key) {
+      if (sortZustand[id] && sortZustand[id].feld) return zeilen.map((z) => z[1]);
+      let vorher = null;
+      return zeilen.flatMap(([x, tr]) => {
+        const r = REGION[key(x)];
+        if (r === vorher) return [tr];
+        vorher = r;
+        const kopf = MU.neu('tr', 'mu-regionzeile'), td = MU.neu('td', null, r); td.colSpan = spalten; kopf.append(td);
+        return [kopf, tr];
+      });
+    }
     // Sortierbare Spalten: erst absteigend, dann aufsteigend, dann Grundordnung (Zustand je Tabelle)
     const sortZustand = {};
     function sortKopf(tbody, id) {
@@ -2718,14 +2747,14 @@
         return {z, r, wert: real ? z.real : z.rendite, stand: real ? z.real_stand : z.rendite_stand,
           j1: bpVor(r, 1), j5: bpVor(r, 5), j10: bpVor(r, 10), j20: bpVor(r, 20), hoch: extrem(r, true), tief: extrem(r, false)};
       });
-      tbody.replaceChildren(...sortiert(zeilen, 'rendite', (x, f) => f === 'name' ? x.z.name : x[f]).map((x) => {
+      tbody.replaceChildren(...mitRegionen(sortiert(zeilen, 'rendite', (x, f) => f === 'name' ? x.z.name : x[f]).map((x) => {
         const tr = MU.neu('tr', 'mu-klickbar'); tr.dataset.seite = 'anleihen/' + x.z.key; tr.title = x.z.name + ' im Detail ansehen';
         const name = MU.neu('td'); const i = MU.neu('i', 'mu-punkt'); i.style.background = FARBE[x.z.key]; name.append(i, document.createTextNode(x.z.name + ' ›'));
         const ext = (p) => { const td = MU.neu('td', 'mu-klein', p ? pct(p[1]) : '—'); if (p) td.title = mon(p[0]); return td; };
         tr.append(name, MU.neu('td', real ? vz(x.wert) : null, pct(x.wert)), MU.neu('td', 'mu-klein', mon(x.stand)),
           bpTd(x.j1), bpTd(x.j5), bpTd(x.j10), bpTd(x.j20), ext(x.hoch), ext(x.tief));
-        return tr;
-      }));
+        return [x, tr];
+      }), 'rendite', 9, (x) => x.z.key));
     });
     dash.draw('renditechart', (el) => {
       const t = bereit(el, 'renditen'); if (!t) return;
@@ -2746,15 +2775,38 @@
           inflation: z.inflation, real: z.real, realleit: z.leitzins == null || z.inflation == null ? null : z.leitzins - z.inflation,
           abstand, basis: z.euro ? 'Deutschland' : 'USA'};
       });
-      tbody.replaceChildren(...sortiert(zeilen, 'vergleich', (x, f) => x[f]).map((x) => {
+      tbody.replaceChildren(...mitRegionen(sortiert(zeilen, 'vergleich', (x, f) => x[f]).map((x) => {
         const tr = MU.neu('tr', 'mu-klickbar'); tr.dataset.seite = 'anleihen/' + x.z.key; tr.title = x.z.name + ' im Detail ansehen';
         const td = (v, klasse, titel) => { const c = MU.neu('td', klasse || null, v); if (titel) c.title = titel; return c; };
         tr.append(td(x.name + ' ›'), td(pct(x.leitzins), null, 'Stand ' + mon(x.z.leitzins_stand) + (x.z.euro ? ', Einlagezins der EZB' : '')),
           td(pct(x.rendite), null, 'Stand ' + mon(x.z.rendite_stand)), td(pp(x.steil), vz(x.steil)),
           td(pct(x.inflation), 'mu-klein', 'Stand ' + mon(x.z.inflation_stand)), td(pct(x.real), vz(x.real)), td(pct(x.realleit), vz(x.realleit)),
           td(x.abstand == null ? '—' : pp(x.abstand), 'mu-klein', x.abstand == null ? null : 'gegenüber ' + x.basis));
-        return tr;
-      }));
+        return [x, tr];
+      }), 'vergleich', 8, (x) => x.z.key));
+    });
+    const VERGLEICH = {
+      real: ['Realzins', 'Realzins in Prozent: Rendite der 10-jährigen Staatsanleihe minus Inflation. Unter null verlieren Anleger trotz Zins an Kaufkraft.'],
+      realleit: ['Realer Leitzins', 'Leitzins minus Inflation, in Prozent. Über null bremst die Notenbank die Wirtschaft, unter null stützt sie sie.'],
+      leitzins: ['Leitzins', 'Leitzins der Notenbank am Monatsende in Prozent; für die Euroländer der Einlagezins der EZB.'],
+      steil: ['Steilheit der Zinskurve', 'Rendite der 10-jährigen Staatsanleihe minus Leitzins, in Prozentpunkten. Unter null (inverse Zinskurve) erwarten Anleger sinkende Leitzinsen, oft vor einem Abschwung.'],
+      inflation: ['Inflation', 'Teuerung der Konsumentenpreise gegenüber dem Vorjahr in Prozent.'],
+    };
+    const vergl = {art: 'real', sichtbar: new Set(['usa', 'deutschland', 'japan', 'grossbritannien', 'schweiz', 'china'])};
+    dash.draw('vergleichreiter', (el) => {
+      if (!teil('renditen')) { el.replaceChildren(); return; }
+      reiter(el, vergl, Object.entries(VERGLEICH).map(([k, v]) => [k, v[0]]));
+    });
+    dash.draw('vergleichtitel', (el) => { el.textContent = VERGLEICH[vergl.art][0] + ' seit 2006'; });
+    dash.draw('vergleichtext', (el) => { el.textContent = VERGLEICH[vergl.art][1] + ' Länder per Knopf ein- und ausblenden.'; });
+    const differenz = (a, b) => { const m = new Map(b); return a.filter((p) => m.has(p[0])).map((p) => [p[0], Math.round((p[1] - m.get(p[0])) * 100) / 100]); };
+    dash.draw('vergleichchart', (el) => {
+      const t = bereit(el, 'renditen'); if (!t) return;
+      const reihe = (z) => ({real: z.real_reihe, leitzins: z.leitzins_reihe, inflation: z.inflation_reihe,
+        realleit: differenz(z.leitzins_reihe, z.inflation_reihe), steil: differenz(z.reihe, z.leitzins_reihe)})[vergl.art];
+      const fmt = vergl.art === 'steil' ? (v) => v == null ? '—' : (v > 0 ? '+' : '') + f2.format(v) + ' Prozentpunkte' : pct;
+      umschaltChart(el, t.zeilen.map((z) => ({key: z.key, name: z.name, farbe: FARBE[z.key], punkte: reihe(z)})), vergl.sichtbar,
+        {fmt, achse: pctAchse, datum: mon, ohneNull: true, linien: [0], links: 40});
     });
     const aufSichtbar = new Set(['ITA', 'FRA', 'ESP', 'GRC', 'PRT']);
     dash.draw('aufschlagchart', (el) => {
@@ -2764,26 +2816,48 @@
         {fmt: (v) => v == null ? '—' : f0.format(v) + ' Bp', achse: (v) => f0.format(v), datum: mon, linien: [0], links: 46});
     });
 
-    // 4 Kreditrisiko
+    // 4 Kreditrisiko: drei Stufen, Aufschlag über die Zeit, Ratingtabelle, Kreditaufschlag der US-Notenbank
     const zinsVon = (key) => { const z = dash.data('zinsen'); const r = z.status === 'ok' ? z.data.find((x) => x.key === key) : null; return r ? r.rendite : null; };
-    dash.draw('etftab', (tbody) => {
-      const t = bereit(tbody, 'etf', true, 8); if (!t) return;
-      tbody.replaceChildren(...t.zeilen.map((r) => {
-        const anl = zinsVon(r.anleihe), auf = r.ausschuettung != null && anl != null ? r.ausschuettung - anl : null;
+    const STUFENFARBE = {staat: '#e4e9f0', anlage: '#5b9cf6', hochzins: '#f0605d'};
+    const ppLang = (v) => v == null ? '—' : f2.format(v) + ' Prozentpunkte';
+    const kred = {art: 'aufschlag', sichtbar: new Set(['hochzins', 'anlage', 'staat'])};
+    dash.draw('kreditreiter', (el) => {
+      if (!teil('kredit')) { el.replaceChildren(); return; }
+      reiter(el, kred, [['aufschlag', 'Aufschlag gegenüber dem Staat'], ['rendite', 'Rendite der drei Stufen']]);
+    });
+    dash.draw('kredittitel', (el) => {
+      el.textContent = kred.art === 'aufschlag' ? 'Aufschlag von US-Firmenanleihen gegenüber US-Staatsanleihen' : 'Rendite der drei Stufen in den USA';
+    });
+    dash.draw('kredittext', (el) => {
+      const t = teil('kredit'); if (!t) { el.textContent = ''; return; }
+      const h = t.aufschlag.hochzins_usa;
+      if (kred.art === 'rendite') { el.textContent = 'Ausschüttungsrendite der US-ETF in Prozent. Je schlechter die Bonität, desto höher die Rendite; in Krisen springt sie bei Hochzinsanleihen nach oben, weil die Kurse fallen.'; return; }
+      el.replaceChildren(document.createTextNode('So viel mehr Zins bringen Firmenanleihen als US-Staatsanleihen, in Prozentpunkten. Hochzins heute '),
+        MU.neu('b', null, ppLang(h.aktuell)), document.createTextNode(', Durchschnitt seit 2008 ' + ppLang(h.schnitt) + ', Höchststand ' + ppLang(h.hoch[1]) + ' im ' + mon(h.hoch[0]) + ' (Finanzkrise). Ein tiefer Aufschlag heisst: Anleger sind sorglos und werden für das Risiko kaum entschädigt.'));
+    });
+    dash.draw('kreditchart', (el) => {
+      const t = bereit(el, 'kredit'); if (!t) return;
+      let reihen;
+      if (kred.art === 'aufschlag') {
+        reihen = [{key: 'hochzins', name: 'Hochzins (BB und tiefer)', farbe: STUFENFARBE.hochzins, punkte: t.aufschlag.hochzins_usa.reihe},
+          {key: 'anlage', name: 'Anlagequalität (AAA bis BBB)', farbe: STUFENFARBE.anlage, punkte: t.aufschlag.anlage_usa.reihe}];
+      } else {
+        reihen = t.zeilen.map((z) => ({key: z.key, name: z.name, farbe: STUFENFARBE[z.key], punkte: z.usa.reihe}));
+      }
+      umschaltChart(el, reihen, kred.sichtbar, {fmt: kred.art === 'aufschlag' ? ppLang : pct, achse: (v) => f0.format(v) + (kred.art === 'aufschlag' ? '' : ' %'),
+        datum: MU.datum, ohneNull: kred.art !== 'aufschlag', linien: [0], links: 36});
+    });
+    dash.draw('stufentab', (tbody) => {
+      const t = bereit(tbody, 'kredit', true, 7); if (!t) return;
+      const staat = t.zeilen.find((z) => z.key === 'staat');
+      tbody.replaceChildren(...t.zeilen.map((z) => {
         const tr = MU.neu('tr');
-        const name = MU.neu('td', null, r.name); name.title = r.text + ' (' + r.symbol + ', ' + r.waehrung + ')';
-        const a = MU.neu('td', auf == null ? 'mu-null' : null, pp(auf)); if (anl != null) a.title = r.anleihe.replace('-10J', '') + ' 10 Jahre: ' + pct(anl);
-        const pz = (v) => MU.neu('td', MU.klasse(v), MU.prozent(v));
-        tr.append(name, MU.neu('td', 'mu-klein', r.stufe), MU.neu('td', null, pct(r.ausschuettung)), a, pz(r.j1), pz(r.j5), pz(r.j10), pz(r.pa10));
+        const name = MU.neu('td'); const i = MU.neu('i', 'mu-punkt'); i.style.background = STUFENFARBE[z.key]; name.append(i, document.createTextNode(z.name));
+        const wert = (raum) => { const td = MU.neu('td', null, pct(z[raum].rendite)); td.title = z[raum].text + ' (' + z[raum].symbol + ')'; return td; };
+        const auf = (raum) => z === staat ? MU.neu('td', 'mu-klein', 'Basis') : MU.neu('td', null, pp(z[raum].rendite - staat[raum].rendite));
+        tr.append(name, MU.neu('td', 'mu-klein', z.ratings), wert('usa'), auf('usa'), wert('euro'), auf('euro'), MU.neu('td', MU.klasse(z.usa.pa10), MU.prozent(z.usa.pa10)));
         return tr;
       }));
-    });
-    const etfSichtbar = new Set(['staat', 'ig_us', 'hy_us', 'hy_eu']);
-    dash.draw('etfchart', (el) => {
-      const t = bereit(el, 'etf'); if (!t) return;
-      const farben = {staat: '#e4e9f0', ig_us: '#5b9cf6', bb_us: '#56b6c2', hy_us: '#f0605d', ig_eu: '#ffd166', hy_eu: '#e8a33d', em: '#3fbf7f'};
-      umschaltChart(el, t.zeilen.map((r) => ({key: r.key, name: r.name, farbe: farben[r.key], punkte: r.reihe})), etfSichtbar,
-        {fmt: (v) => v == null ? '—' : f1.format(v), achse: (v) => f0.format(v), datum: MU.datum, ohneNull: true, linien: [100], links: 40});
     });
     dash.draw('ratingtitel', (el) => {
       const t = teil('ratings');
@@ -2792,29 +2866,32 @@
     dash.draw('ratingtab', (tbody) => {
       const t = bereit(tbody, 'ratings', true, 5); if (!t) return;
       const us = zinsVon('US-10J');
-      tbody.replaceChildren(...t.stufen.map((s) => {
+      const gruppe = (sp) => /^(AAA|AA|A|BBB)[+-]?$/.test(sp) ? 'Anlagequalität (AAA bis BBB)' : /^(BB|B|CCC)[+-]?$/.test(sp) ? 'Hochzins (BB bis CCC)' : 'Ausfall droht oder eingetreten (CC bis D)';
+      let vorher = null;
+      tbody.replaceChildren(...t.stufen.flatMap((s) => {
         const junk = !/^(AAA|AA|A|BBB)[+-]?$/.test(s.sp);
-        const tr = MU.neu('tr', s.sp === 'BB+' ? 'mu-grenze' : null);
+        const tr = MU.neu('tr');
+        const g = gruppe(s.sp), kopf = g !== vorher ? MU.neu('tr', 'mu-regionzeile') : null;
+        if (kopf) { const td = MU.neu('td', null, g); td.colSpan = 5; kopf.append(td); vorher = g; }
         const r = MU.neu('td', null, s.sp); r.style.fontWeight = '600';
-        if (s.sp === 'BB+') r.title = 'Ab hier Hochzins (Junk)';
         tr.append(r, MU.neu('td', 'mu-klein', s.moodys), MU.neu('td', junk ? 'mu-minus' : null, '+' + f2.format(s.aufschlag) + ' Pp'),
           MU.neu('td', null, us == null ? '—' : pct(us + s.aufschlag)),
-          MU.neu('td', 'mu-klein', s.deckung_ab == null ? 'unter 0,2' : f2.format(s.deckung_ab)));
-        return tr;
+          MU.neu('td', 'mu-klein', s.deckung_ab == null ? 'unter 0.2' : f2.format(s.deckung_ab)));
+        return kopf ? [kopf, tr] : [tr];
       }));
     });
     dash.draw('gztext', (el) => {
       const t = teil('gz'); if (!t) { el.textContent = ''; return; }
-      el.replaceChildren(document.createTextNode('Aufschlag in Prozentpunkten gegenüber US-Staatsanleihen gleicher Laufzeit (US-Notenbank). Aktuell '),
-        MU.neu('b', null, f2.format(t.aktuell) + ' Pp'), document.createTextNode(' (' + mon(t.stand) + '), Durchschnitt seit 1973 ' + f2.format(t.schnitt) + ' Pp, Höchststand ' + f2.format(t.hoch[1]) + ' Pp im ' + mon(t.hoch[0]) + '. Überschussprämie aktuell '),
-        MU.neu('b', null, (t.ebp > 0 ? '+' : t.ebp < 0 ? '−' : '') + f2.format(Math.abs(t.ebp)) + ' Pp'), document.createTextNode(t.ebp < 0 ? ': Anleger verlangen weniger als das Ausfallrisiko rechtfertigt, die Stimmung ist entspannt.' : ': Anleger verlangen mehr als das Ausfallrisiko rechtfertigt, ein Zeichen von Vorsicht.'));
+      el.replaceChildren(document.createTextNode('Wie viel mehr Zins US-Firmen aller Bonitätsstufen im Durchschnitt zahlen als der Staat für gleich lange Anleihen, in Prozentpunkten. Berechnet von der US-Notenbank nach der Methode der Ökonomen Gilchrist und Zakrajšek. Heute '),
+        MU.neu('b', null, ppLang(t.aktuell)), document.createTextNode(' (' + mon(t.stand) + '), Durchschnitt seit 1973 ' + ppLang(t.schnitt) + ', Höchststand ' + ppLang(t.hoch[1]) + ' im ' + mon(t.hoch[0]) + '. Die zweite Linie zeigt den Teil des Aufschlags, der sich nicht durch das erwartete Ausfallrisiko erklären lässt, also wie vorsichtig oder sorglos Anleger sind (Fachbegriff: Überschussprämie). Heute '),
+        MU.neu('b', null, (t.ebp > 0 ? '+' : t.ebp < 0 ? '−' : '') + ppLang(Math.abs(t.ebp))), document.createTextNode(t.ebp < 0 ? ': Anleger verlangen weniger, als das Ausfallrisiko rechtfertigt, die Stimmung ist entspannt. Werte über null gingen oft einem Abschwung voraus.' : ': Anleger verlangen mehr, als das Ausfallrisiko rechtfertigt, ein Zeichen von Vorsicht. Werte über null gingen oft einem Abschwung voraus.'));
     });
     const gzSichtbar = new Set(['gz', 'ebp']);
     dash.draw('gzchart', (el) => {
       const t = bereit(el, 'gz'); if (!t) return;
-      umschaltChart(el, [{key: 'gz', name: 'GZ-Aufschlag', farbe: '#f0605d', punkte: t.reihe.map((p) => [p[0], p[1]])},
-        {key: 'ebp', name: 'Überschussprämie', farbe: '#56b6c2', punkte: t.reihe.map((p) => [p[0], p[2]])}], gzSichtbar,
-        {fmt: (v) => v == null ? '—' : f2.format(v) + ' Pp', achse: (v) => f0.format(v), datum: mon, linien: [0], links: 34});
+      umschaltChart(el, [{key: 'gz', name: 'Kreditaufschlag gesamt', farbe: '#f0605d', punkte: t.reihe.map((p) => [p[0], p[1]])},
+        {key: 'ebp', name: 'Teil ohne Ausfallrisiko (Stimmung)', farbe: '#56b6c2', punkte: t.reihe.map((p) => [p[0], p[2]])}], gzSichtbar,
+        {fmt: ppLang, achse: (v) => f0.format(v), datum: mon, linien: [0], links: 34});
     });
 
     // 5 Länderseite
